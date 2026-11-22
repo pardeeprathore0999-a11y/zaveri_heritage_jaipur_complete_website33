@@ -130,6 +130,71 @@
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
+  
+    /* 3D Search Bar & 3D Luxury Girls Handbag Icon */
+    .search-3d-bar {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      box-shadow:
+        0 6px 14px -4px rgba(15, 23, 42, 0.10),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(148, 163, 184, 0.25);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .search-3d-bar:hover, .search-3d-bar:focus-within {
+      transform: translateY(-1.5px);
+      border-color: #64748b;
+      box-shadow:
+        0 12px 22px -6px rgba(15, 23, 42, 0.16),
+        inset 0 2px 4px rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(100, 116, 139, 0.3);
+    }
+
+    .bag-3d-btn {
+      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      box-shadow:
+        0 8px 18px -5px rgba(15, 23, 42, 0.14),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(148, 163, 184, 0.35);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bag-3d-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: #475569;
+      box-shadow:
+        0 14px 26px -6px rgba(15, 23, 42, 0.22),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
+    .bag-3d-purse-svg {
+      filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.28));
+      transition: transform 0.35s ease;
+    }
+    .bag-3d-btn:hover .bag-3d-purse-svg {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+  
+    @keyframes waPulsePop {
+      0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 12px 26px -4px rgba(15, 23, 42, 0.28); }
+      50% { transform: translateY(-4px) scale(1.04); box-shadow: 0 18px 32px -4px rgba(15, 23, 42, 0.40); }
+    }
+    .wa-float-btn {
+      animation: waPulsePop 2.8s ease-in-out infinite;
+    }
+
+  
+    @keyframes popperBounce {
+      0% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .cute-popper-badge {
+      animation: popperBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-pearl text-obsidian pb-16 lg:pb-0">
@@ -152,35 +217,51 @@
   <!-- 2. STICKY FROSTED STERLING SILVER HEADER -->
   <header class="sticky top-0 z-40 silver-glass-header">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-3 items-center h-20">
+      <div class="flex items-center justify-between gap-3 h-20">
         <!-- Left Menu & Links -->
-        <div class="flex items-center gap-4">
-          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="w-10 h-10 rounded-full bg-silverMist border border-slate-300 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition">
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="w-10 h-10 rounded-full bg-silverMist border border-slate-300 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition shrink-0">
             <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]"></i>
           </button>
-          <nav class="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.15em] font-medium text-slate-700">
+          <nav class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-[0.14em] font-medium text-slate-700 whitespace-nowrap">
             <button type="button" onclick="window.filterAndJump('All')" class="hover:text-obsidian transition">Collection</button>
-            <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="hover:text-obsidian transition">Bulk / Wholesale</button>
-            <button type="button" onclick="window.navigateToSection('craft-faq-section')" class="hover:text-obsidian transition">Silver &amp; Care</button>
+            <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="hover:text-obsidian transition">Bulk</button>
+            <button type="button" onclick="window.navigateToSection('craft-faq-section')" class="hover:text-obsidian transition">Care</button>
           </nav>
         </div>
 
         <!-- Center Brand Crest -->
-        <div class="text-center">
+        <div class="text-center shrink-0">
           <button type="button" onclick="window.switchMainView('storefront')" class="inline-flex flex-col items-center group">
-            <span id="header-brand-title" class="royal-display text-xl sm:text-2xl font-semibold tracking-[0.26em] uppercase text-obsidian group-hover:text-slate-600 transition">ZAVERI</span>
-            <span id="header-brand-sub" class="text-[7px] sm:text-[8px] tracking-[0.26em] uppercase text-silverSlate font-medium mt-1">JAIPUR • 92.5 SILVER & COUTURE</span>
+            <span id="header-brand-title" class="royal-display text-lg sm:text-2xl font-semibold tracking-[0.24em] uppercase text-obsidian group-hover:text-slate-600 transition whitespace-nowrap">ZAVERI</span>
+            <span id="header-brand-sub" class="text-[7px] sm:text-[8px] tracking-[0.24em] uppercase text-silverSlate font-medium mt-0.5 whitespace-nowrap">JAIPUR • 92.5 SILVER & COUTURE</span>
           </button>
         </div>
 
-        <!-- Right Controls -->
-        <div class="flex items-center justify-end gap-2 sm:gap-3 text-[11px] tracking-[0.12em]">
-          <div class="hidden xl:flex items-center bg-silverMist border border-slate-300 rounded-full p-0.5 text-[9px] uppercase tracking-widest">
-            <button type="button" id="mode-btn-c2c" onclick="window.setCommerceMode('C2C')" class="px-3 py-1 rounded-full bg-obsidian text-white font-semibold transition">Retail (1 Pc)</button>
-            <button type="button" id="mode-btn-b2b" onclick="window.setCommerceMode('B2B')" class="px-3 py-1 rounded-full text-slate-700 hover:text-obsidian font-semibold transition">Bulk (-35%)</button>
+        <!-- Right Controls: Long 3D Search Bar + Currency + Saved + 3D Girls Luxury Handbag -->
+        <div class="flex items-center justify-end gap-2 sm:gap-2.5 text-[11px] shrink-0">
+          <div class="hidden 2xl:flex items-center bg-silverMist border border-slate-300 rounded-full p-0.5 text-[9px] uppercase tracking-wider shrink-0 whitespace-nowrap">
+            <button type="button" id="mode-btn-c2c" onclick="window.setCommerceMode('C2C')" class="px-3 py-1.5 rounded-full bg-obsidian text-white font-semibold transition whitespace-nowrap">Retail (1 Pc)</button>
+            <button type="button" id="mode-btn-b2b" onclick="window.setCommerceMode('B2B')" class="px-3 py-1.5 rounded-full text-slate-700 hover:text-obsidian font-semibold transition whitespace-nowrap">Bulk (-35%)</button>
           </div>
 
-          <select id="header-country-select" onchange="window.setCountryCurrency(this.value)" aria-label="Currency" class="bg-white text-obsidian text-[11px] font-medium uppercase tracking-wider border border-slate-300 rounded-full px-2.5 py-1 hover:border-slate-600 focus:outline-none cursor-pointer">
+          <!-- Elongated 3D Search Bar -->
+          <button type="button" onclick="window.openModal('search-modal')" aria-label="Search Jewellery"
+            class="search-3d-bar hidden md:flex items-center gap-2.5 px-4 h-10 w-52 lg:w-64 xl:w-72 text-left text-slate-500 hover:text-obsidian shrink-0">
+            <span class="w-6 h-6 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="search" class="w-3.5 h-3.5 stroke-[2]"></i>
+            </span>
+            <span class="text-[11px] tracking-wide truncate font-medium">Search silver, chokers, rings...</span>
+          </button>
+
+          <!-- Mobile 3D Search Icon -->
+          <button type="button" onclick="window.openModal('search-modal')" aria-label="Search"
+            class="search-3d-bar md:hidden w-10 h-10 flex items-center justify-center text-obsidian shrink-0">
+            <i data-lucide="search" class="w-4 h-4 stroke-[2]"></i>
+          </button>
+
+          <select id="header-country-select" onchange="window.setCountryCurrency(this.value)" aria-label="Currency"
+            class="bg-white text-obsidian text-[11px] font-semibold uppercase tracking-wider border border-slate-300 rounded-full px-3 h-10 hover:border-slate-600 focus:outline-none cursor-pointer shrink-0 whitespace-nowrap">
             <option value="IN">IN / ₹</option>
             <option value="US">US / $</option>
             <option value="UK">UK / £</option>
@@ -190,19 +271,50 @@
             <option value="EU">EU / €</option>
           </select>
 
-          <button type="button" onclick="window.openModal('search-modal')" aria-label="Search" class="w-9 h-9 rounded-full bg-silverMist border border-slate-300 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition">
-            <i data-lucide="search" class="w-4 h-4 stroke-[1.75]"></i>
+          <button type="button" onclick="window.toggleDrawer('wishlist-drawer', true)" aria-label="Saved"
+            class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full bg-silverMist border border-slate-300 text-obsidian hover:bg-obsidian hover:text-white transition shrink-0 whitespace-nowrap">
+            <i data-lucide="heart" class="w-3.5 h-3.5 stroke-[1.8]"></i>
+            <span id="wishlist-count-badge" class="text-[11px] font-bold">0</span>
           </button>
 
-          <button type="button" onclick="window.toggleDrawer('wishlist-drawer', true)" aria-label="Saved" class="hidden sm:flex px-3 h-9 rounded-full bg-silverMist border border-slate-300 text-obsidian hover:bg-obsidian hover:text-white transition items-center gap-1">
-            <i data-lucide="heart" class="w-3.5 h-3.5 stroke-[1.75]"></i>
-            <span id="wishlist-count-badge" class="text-[10px] font-semibold">0</span>
-          </button>
-
-          <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" aria-label="Bag" class="btn-silver-primary px-4 py-2 flex items-center gap-1.5 uppercase font-medium">
-            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
-            <span class="hidden md:inline text-[10px] tracking-[0.15em]">Bag</span>
-            <span class="text-[11px]">(<span id="cart-count-badge">0</span>)</span>
+          <!-- 3D Luxury Girls Handbag Button -->
+          <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" aria-label="Luxury Shopping Handbag"
+            class="bag-3d-btn relative inline-flex items-center gap-2 pl-2.5 pr-3.5 h-10 shrink-0 whitespace-nowrap group">
+            <span class="relative flex items-center justify-center">
+              <!-- Realistic 3D Illustrated Luxury Girls Tote Handbag SVG -->
+              <svg class="bag-3d-purse-svg w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="purseBody" x1="12" y1="22" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#334155"/>
+                    <stop offset="50%" stop-color="#0F172A"/>
+                    <stop offset="100%" stop-color="#020617"/>
+                  </linearGradient>
+                  <linearGradient id="purseFlap" x1="16" y1="22" x2="48" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#64748B"/>
+                    <stop offset="100%" stop-color="#1E293B"/>
+                  </linearGradient>
+                  <linearGradient id="silverClasp" x1="26" y1="30" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="50%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#64748B"/>
+                  </linearGradient>
+                </defs>
+                <!-- Curved Arch Handle -->
+                <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M23.5 22V17C23.5 12.306 27.306 8.5 32 8.5C36.694 8.5 40.5 12.306 40.5 17V22" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- 3D Trapezoid Luxury Handbag Body -->
+                <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="url(#purseBody)"/>
+                <!-- Side Gusset 3D Shading -->
+                <path d="M51 24L55 52C55.2 53.8 54 55.6 52.3 56.4L49.5 22.5L51 24Z" fill="#020617" fill-opacity="0.65"/>
+                <!-- Top Structured Flap -->
+                <path d="M13 23.5C13 22.1 14.1 21 15.5 21H48.5C49.9 21 51 22.1 51 23.5L49 33.5C48.7 35 47.4 36 45.9 36H18.1C16.6 36 15.3 35 15 33.5L13 23.5Z" fill="url(#purseFlap)"/>
+                <!-- Metallic Silver Turn-Lock Clasp -->
+                <rect x="27" y="31" width="10" height="8" rx="2.5" fill="url(#silverClasp)"/>
+                <circle cx="32" cy="35" r="1.6" fill="#0F172A"/>
+              </svg>
+            </span>
+            <span class="hidden xl:inline text-[10px] font-bold uppercase tracking-[0.14em] text-obsidian">Bag</span>
+            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-obsidian text-white text-[10px] font-bold shadow-sm">0</span>
           </button>
         </div>
       </div>
@@ -211,6 +323,13 @@
     <!-- Mobile Navigation Drawer (No Admin Link) -->
     <div id="mobile-nav-menu" class="hidden bg-white border-b border-slate-200 px-6 py-6 shadow-xl">
       <div class="max-w-3xl mx-auto space-y-4">
+        <button type="button" onclick="window.toggleMobileNav(); window.openModal('search-modal');"
+          class="search-3d-bar w-full flex items-center gap-3 px-4 py-2.5 text-left text-slate-600">
+          <span class="w-7 h-7 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          </span>
+          <span class="text-xs font-medium">Search 92.5 Silver, Chokers, Rings, Chandbalis...</span>
+        </button>
         <div class="flex items-center justify-center bg-silverMist border border-slate-300 rounded-full p-1 text-[10px] uppercase tracking-widest max-w-sm mx-auto">
           <button type="button" id="mob-mode-c2c" onclick="window.setCommerceMode('C2C')" class="flex-1 py-1.5 rounded-full bg-obsidian text-white font-semibold transition">Retail (1 Pc)</button>
           <button type="button" id="mob-mode-b2b" onclick="window.setCommerceMode('B2B')" class="flex-1 py-1.5 rounded-full text-slate-700 font-semibold transition">Bulk (-35%)</button>
@@ -483,9 +602,12 @@
         <p id="footer-address-text" class="text-xs text-slate-600 leading-relaxed max-w-sm">
           42 Johari Bazaar, Jaipur 302003, Rajasthan, India. Direct manufacturer of 92.5 Sterling Silver, 22K Gold-Polished & Artificial Couture Jewellery.
         </p>
-        <form onsubmit="window.handleNewsletter(event)" class="pt-2 flex max-w-sm">
-          <input type="email" required placeholder="ENTER EMAIL FOR CATALOGS" class="flex-1 bg-white border border-slate-300 rounded-l-full px-4 py-3 text-[11px] text-obsidian placeholder-slate-400 tracking-wider focus:outline-none focus:border-obsidian" />
-          <button type="submit" class="btn-silver-primary px-6 py-3 !rounded-l-none rounded-r-full text-[10px] font-semibold uppercase tracking-[0.18em]">Join</button>
+        <form onsubmit="window.handleCatalogWhatsAppJoin(event)" class="pt-2 flex items-center max-w-sm p-1 rounded-full border border-slate-300 bg-white shadow-sm focus-within:border-obsidian transition">
+          <span class="pl-3 pr-1 text-[11px] font-semibold text-slate-500 select-none shrink-0">+91</span>
+          <input type="tel" id="footer-wa-input" required placeholder="WhatsApp Number..." class="flex-1 bg-transparent px-1.5 py-1.5 text-[11px] text-obsidian placeholder-slate-400 focus:outline-none min-w-0" />
+          <button type="submit" class="btn-silver-primary px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 shadow-sm">
+            Contact on WhatsApp
+          </button>
         </form>
       </div>
 
@@ -530,7 +652,12 @@
       <i data-lucide="heart" class="w-4 h-4"></i><span>Saved</span>
     </button>
     <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" class="flex flex-col items-center gap-0.5 text-obsidian font-semibold">
-      <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Bag</span>
+      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="#0F172A"/>
+        <rect x="27" y="31" width="10" height="8" rx="2.5" fill="#E2E8F0"/>
+      </svg>
+      <span>Bag</span>
     </button>
   </nav>
 
@@ -539,25 +666,67 @@
   <!-- ===================================================================== -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="window.toggleDrawer('cart-drawer', false)" class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
-    <div class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-slate-200 flex flex-col">
-      <div class="px-6 py-5 bg-obsidian text-white flex items-center justify-between">
+    <div class="absolute top-0 right-0 bottom-0 w-full max-w-lg bg-white border-l border-slate-200 flex flex-col">
+      <div class="px-6 py-4 bg-obsidian text-white flex items-center justify-between">
         <div>
-          <span class="royal-display text-xs uppercase tracking-[0.2em] block">Shopping Bag (<span id="drawer-cart-count">0</span> Pcs)</span>
-          <span id="cart-tier-status" class="text-[9px] uppercase tracking-[0.16em] text-slate-300">Add 10+ pcs for 15%–35% Wholesale Savings</span>
+          <span class="royal-display text-xs uppercase tracking-[0.2em] block">Shopping Bag • <span id="drawer-cart-count">0</span> Pcs (<span id="drawer-unique-count">0</span> Designs)</span>
+          <span id="cart-tier-status" class="text-[9px] uppercase tracking-[0.15em] text-slate-300">Add 10+ pcs for 15%–35% Wholesale Savings</span>
         </div>
         <button type="button" onclick="window.toggleDrawer('cart-drawer', false)" class="p-1 text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
-      <div class="p-6 border-t border-slate-200 bg-silverMist space-y-3">
-        <div id="cart-bulk-savings-row" class="hidden flex items-center justify-between text-xs uppercase tracking-[0.15em] text-slate-700 font-semibold">
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="cart-items-list" class="space-y-4"></div>
+
+        <!-- Mandatory Customer Delivery & Notification Details Form -->
+        <form id="checkout-customer-form" onsubmit="window.handleCheckout(event)" class="bg-silverMist border border-slate-300 rounded-2xl p-4 space-y-3 text-xs">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-bold text-obsidian">Delivery &amp; Order Confirmation Details</span>
+            <span class="text-[9px] text-emerald-700 font-semibold">Required *</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+              <input type="text" id="cust-name" required placeholder="Your Full Name" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">WhatsApp / Mobile Number *</label>
+              <input type="tel" id="cust-mobile" required placeholder="+91 98XXXXXXXX" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">City &amp; State / Country *</label>
+              <input type="text" id="cust-city" required oninput="window.updateDeliveryEtaPreview()" placeholder="e.g. Jaipur, Delhi, Mumbai, NYC" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">PIN / ZIP Code *</label>
+              <input type="text" id="cust-pincode" required placeholder="e.g. 302003" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Full House / Street Address *</label>
+            <input type="text" id="cust-address" required placeholder="House No, Street, Landmark" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+          </div>
+          <div id="delivery-eta-banner" class="p-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-700 flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-obsidian shrink-0"></i>
+            <span id="delivery-eta-text">Enter City to check estimated insured delivery time from Jaipur.</span>
+          </div>
+        </form>
+      </div>
+
+      <div class="p-5 border-t border-slate-200 bg-silverMist space-y-2.5">
+        <div id="cart-bulk-savings-row" class="hidden flex items-center justify-between text-xs uppercase tracking-[0.15em] text-emerald-700 font-semibold">
           <span>Wholesale Volume Savings</span>
           <span id="cart-savings-display">-₹0</span>
         </div>
         <div class="flex items-center justify-between text-xs uppercase tracking-[0.16em]">
-          <span class="text-slate-600">Total</span>
-          <span id="cart-subtotal-display" class="font-semibold text-base text-obsidian">₹0</span>
+          <span class="text-slate-600">Total (<span id="footer-cart-qty">0</span> Pcs)</span>
+          <span id="cart-subtotal-display" class="font-bold text-base text-obsidian">₹0</span>
         </div>
-        <button type="button" onclick="window.handleCheckout()" class="btn-silver-primary w-full py-4 text-[11px] uppercase tracking-[0.2em]">Confirm Order</button>
+        <button type="submit" form="checkout-customer-form" class="btn-silver-primary w-full py-3.5 text-[11px] font-bold uppercase tracking-[0.2em]">
+          Confirm Order &amp; Get Order ID
+        </button>
       </div>
     </div>
   </div>
@@ -591,9 +760,12 @@
   <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-20 p-4">
     <div onclick="window.closeModal('search-modal')" class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
     <div class="relative bg-white border border-slate-300 rounded-2xl max-w-2xl w-full p-6 sm:p-8 z-10 space-y-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <input type="text" id="live-search-input" oninput="window.handleLiveSearch(this.value)" placeholder="SEARCH 92.5 SILVER, CHOKERS, RINGS, CHANDABALIS..." class="w-full bg-transparent text-xs uppercase tracking-[0.18em] text-obsidian focus:outline-none" />
-        <button type="button" onclick="window.closeModal('search-modal')" class="p-1 text-slate-600 hover:text-obsidian"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="search-3d-bar flex items-center gap-3 px-4 py-3">
+        <span class="w-8 h-8 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </span>
+        <input type="text" id="live-search-input" oninput="window.handleLiveSearch(this.value)" placeholder="SEARCH 92.5 SILVER, CHOKERS, RINGS, CHANDABALIS..." class="w-full bg-transparent text-xs uppercase tracking-[0.14em] text-obsidian font-medium focus:outline-none" />
+        <button type="button" onclick="window.closeModal('search-modal')" class="p-1.5 rounded-full bg-slate-200/70 text-slate-700 hover:bg-obsidian hover:text-white transition"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="search-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-80 overflow-y-auto"></div>
     </div>
@@ -618,6 +790,47 @@
       </div>
     </div>
   </div>
+
+
+  <!-- Mobile Number Capture Popup on Add to Bag -->
+  <div id="lead-capture-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="window.closeModal('lead-capture-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 sm:p-7 z-10 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <span class="royal-display text-xs uppercase tracking-[0.2em] font-bold text-obsidian">Added to Bag • Save Your Cart</span>
+        <button type="button" onclick="window.closeModal('lead-capture-modal')" class="text-slate-500 hover:text-obsidian"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="lead-prod-preview" class="flex items-center gap-3 p-3 rounded-xl bg-silverMist border border-slate-200"></div>
+      <form onsubmit="window.submitAddToBagLead(event)" class="space-y-3 text-xs">
+        <p class="text-slate-600 leading-relaxed">Enter your WhatsApp mobile number so we can send you live product video &amp; reserve your bag:</p>
+        <input type="tel" id="lead-mobile-input" required placeholder="Enter WhatsApp Mobile Number (e.g. +91 98XXXXXXXX)" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-full text-[10px] font-bold uppercase tracking-wider transition">
+            Save &amp; Notify on WhatsApp
+          </button>
+          <button type="button" onclick="window.closeModal('lead-capture-modal'); window.toggleDrawer('cart-drawer', true);" class="btn-silver-primary py-3 text-[10px] font-bold uppercase tracking-wider">
+            Open Bag →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cute Compact Order Confirmation Modal with Party Popper Confetti -->
+  <div id="order-receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="window.closeModal('order-receipt-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[3px]"></div>
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
+    <div id="order-receipt-content" class="relative bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 z-30 space-y-4 shadow-2xl text-center"></div>
+  </div>
+
+  <!-- Floating Automatic Pop-Up WhatsApp Concierge Button -->
+  <a id="floating-wa-btn" href="https://wa.me/918387003453?text=Namaste%20Zaveri%20Heritage%20Jaipur%2C%20mujhe%20jewellery%20collection%20ki%20jankari%20chahiye." target="_blank" rel="noopener"
+    class="wa-float-btn fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40 inline-flex items-center gap-2 bg-gradient-to-r from-obsidian via-charcoal to-obsidian hover:from-charcoal hover:to-obsidian text-white pl-2.5 pr-4 py-2 rounded-full text-[11px] font-semibold shadow-xl border border-slate-500/70 backdrop-blur-md transition">
+    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-white to-slate-200 text-obsidian flex items-center justify-center shrink-0 shadow-inner">
+      <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+    </span>
+    <span class="tracking-wider uppercase text-[10px]">WhatsApp Inquiry</span>
+  </a>
 
   <div id="editorial-toast" class="fixed bottom-20 lg:bottom-6 right-6 z-50 bg-obsidian text-white px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] border border-slate-600 shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     Added to Bag
@@ -976,13 +1189,23 @@
               </div>
 
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="window.openProductPage(${p.id})" class="btn-silver-secondary py-2 text-[9px] uppercase tracking-[0.15em] font-semibold">
+                <a href="products/${p.slug || slugify(p.name)}.html" onclick="if(window.location.protocol==='file:'){event.preventDefault();window.openProductPage(${p.id});}" class="btn-silver-secondary py-2 text-[9px] uppercase tracking-[0.15em] font-semibold text-center flex items-center justify-center">
                   Details
-                </button>
-                <button type="button" onclick="window.addToCart(${p.id}, ${state.commerceMode === 'B2B' ? 10 : 1})" class="btn-silver-primary py-2 text-[9px] uppercase tracking-[0.15em] font-semibold">
-                  ${state.commerceMode === 'B2B' ? '+10 Bulk' : '+ Add to Bag'}
+                </a>
+                <button type="button" onclick="window.handleAddToBagWithLead(${p.id}, ${state.commerceMode === 'B2B' ? 10 : 1})" class="btn-silver-primary py-2 px-2 text-[9px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="#F8FAFC"/>
+                    <rect x="27" y="31" width="10" height="8" rx="2.5" fill="#0F172A"/>
+                  </svg>
+                  <span>${(() => { const inBag = (state.cart.find(c => c.id === p.id) || {}).qty || 0; return inBag > 0 ? 'In Bag (' + inBag + ')' : (state.commerceMode === 'B2B' ? '+10 Bulk' : 'Add to Bag'); })()}</span>
                 </button>
               </div>
+              <button type="button" onclick="window.openProductWhatsApp(${p.id})" class="w-full py-1.5 px-3 rounded-full bg-gradient-to-r from-slate-50 via-white to-slate-100 hover:from-obsidian hover:to-charcoal text-obsidian hover:text-white border border-slate-300/90 hover:border-obsidian text-[10px] font-semibold uppercase tracking-[0.16em] shadow-sm hover:shadow transition-all duration-300 flex items-center justify-center gap-1.5 group/info">
+                <i data-lucide="sparkles" class="w-3 h-3 text-slate-500 group-hover/info:text-slate-200 transition"></i>
+                <span>More Info</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400 group-hover/info:text-white transition"></i>
+              </button>
             </div>
           </article>
         `;
@@ -1148,6 +1371,145 @@
     };
 
     /* Cart, Wishlist, Bulk Estimator, Search */
+
+    const OWNER_WHATSAPP = '918387003453';
+    const OWNER_EMAIL = 'pardeeprathore0999@outlook.com';
+    const CUSTOMER_PROFILE_KEY = 'zaveri_customer_profile_v1';
+    const ORDERS_STORAGE_KEY = 'zaveri_confirmed_orders_v1';
+    const WISHLIST_STORAGE_KEY = 'zaveri_saved_wishlist_v1';
+    const CART_STORAGE_KEY = 'zaveri_active_cart_v1';
+
+    try {
+      const savedWish = JSON.parse(localStorage.getItem(WISHLIST_STORAGE_KEY) || 'null');
+      if (Array.isArray(savedWish)) state.wishlist = savedWish;
+      const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || 'null');
+      if (Array.isArray(savedCart)) state.cart = savedCart;
+    } catch (e) {}
+
+    function persistCartAndWishlist() {
+      try {
+        localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.wishlist));
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function getSavedCustomer() {
+      try { return JSON.parse(localStorage.getItem(CUSTOMER_PROFILE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+
+    function saveCustomerProfile(data) {
+      const cur = Object.assign(getSavedCustomer(), data);
+      localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(cur));
+      if (cur.name && document.getElementById('cust-name')) document.getElementById('cust-name').value = cur.name;
+      if (cur.mobile && document.getElementById('cust-mobile')) document.getElementById('cust-mobile').value = cur.mobile;
+      if (cur.city && document.getElementById('cust-city')) document.getElementById('cust-city').value = cur.city;
+      if (cur.pincode && document.getElementById('cust-pincode')) document.getElementById('cust-pincode').value = cur.pincode;
+      if (cur.address && document.getElementById('cust-address')) document.getElementById('cust-address').value = cur.address;
+    }
+
+    function sendOwnerEmailNotification(subject, payloadObj) {
+      try {
+        fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table' }, payloadObj))
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    window.openProductWhatsApp = function(prodId) {
+      const p = PRODUCTS.find(x => x.id === prodId);
+      if (!p) return;
+      const msg = `Namaste Zaveri Heritage Jaipur! Mujhe is product ki adhik jankari chahiye:%0A*Product:* ${encodeURIComponent(p.name)}%0A*Price:* ${encodeURIComponent(formatPrice(p.baseInr))}%0A*Material:* ${encodeURIComponent(p.material)}`;
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
+    };
+
+    window.handleCatalogWhatsAppJoin = function(e) {
+      e.preventDefault();
+      const rawNum = (document.getElementById('footer-wa-input')?.value || '').trim();
+      if (!rawNum) return;
+      saveCustomerProfile({ mobile: rawNum });
+      sendOwnerEmailNotification('New Catalog WhatsApp Subscriber - Zaveri Heritage', {
+        Customer_WhatsApp: rawNum,
+        Request: 'Send Latest Jewellery Catalog on WhatsApp'
+      });
+      const msg = `Namaste Zaveri Heritage Jaipur! Mera WhatsApp number *${encodeURIComponent(rawNum)}* hai. Kripya mujhe apna latest jewellery catalog bhejiye.`;
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
+      e.target.reset();
+      showToast('WhatsApp Catalog Request Sent!');
+    };
+
+    let lastAddedProdId = null;
+    let lastAddedQty = 1;
+    window.handleAddToBagWithLead = function(id, qty = 1) {
+      window.addToCart(id, qty);
+      lastAddedProdId = id;
+      lastAddedQty = qty;
+      const prod = PRODUCTS.find(p => p.id === id);
+      const saved = getSavedCustomer();
+      const totalPcs = state.cart.reduce((s, i) => s + i.qty, 0);
+      if (prod) {
+        sendOwnerEmailNotification('Customer Added Item to Bag - Zaveri Heritage', {
+          Product: prod.name,
+          Quantity_Added: qty,
+          Total_Bag_Pieces: totalPcs,
+          Customer_Mobile: saved.mobile || 'Pending entry'
+        });
+      }
+      if (!saved.mobile && prod) {
+        document.getElementById('lead-prod-preview').innerHTML = `
+          <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 object-cover rounded-lg border border-slate-300 shrink-0" />
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-emerald-700 font-bold">Added ${qty} Pc(s) to Bag • Total: ${totalPcs} Pcs</p>
+            <p class="font-semibold text-obsidian text-sm">${prod.name}</p>
+            <p class="text-xs text-slate-600">${formatPrice(prod.baseInr)}</p>
+          </div>
+        `;
+        window.openModal('lead-capture-modal');
+      } else if (prod && saved.mobile) {
+        sendOwnerEmailNotification('Bag Update with Customer Mobile - Zaveri Heritage', {
+          Customer_Mobile: saved.mobile,
+          Product: prod.name,
+          Quantity: qty,
+          Total_Bag_Pieces: totalPcs
+        });
+      }
+    };
+
+    window.submitAddToBagLead = function(e) {
+      e.preventDefault();
+      const mob = document.getElementById('lead-mobile-input').value.trim();
+      saveCustomerProfile({ mobile: mob });
+      const prod = PRODUCTS.find(p => p.id === lastAddedProdId) || PRODUCTS[0];
+      const totalPcs = state.cart.reduce((s, i) => s + i.qty, 0);
+      sendOwnerEmailNotification('Add-to-Bag Customer Mobile Captured - Zaveri Heritage', {
+        Customer_Mobile: mob,
+        Product: prod.name,
+        Quantity_Added: lastAddedQty,
+        Total_Bag_Pieces: totalPcs
+      });
+      const waText = `Namaste Zaveri Jaipur! Maine abhi bag me add kiya hai:%0A*Product:* ${encodeURIComponent(prod.name)} (Qty: ${lastAddedQty})%0A*Total Bag Pcs:* ${totalPcs}%0A*Mera Mobile:* ${encodeURIComponent(mob)}`;
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${waText}`, '_blank');
+      window.closeModal('lead-capture-modal');
+      window.toggleDrawer('cart-drawer', true);
+      showToast('Mobile Saved & Notified!');
+    };
+
+    function calculateDeliveryEta(cityText, countryCode) {
+      const c = (cityText || '').toLowerCase();
+      if (c.includes('jaipur')) return '24 Hours Same-Day / Next-Day Express Delivery in Jaipur';
+      if (countryCode === 'IN' || c.includes('delhi') || c.includes('mumbai') || c.includes('bangalore') || c.includes('bengaluru') || c.includes('ahmedabad') || c.includes('udaipur') || c.includes('jodhpur')) {
+        return '2–4 Working Days Insured Air Delivery across India (BlueDart / Sequel)';
+      }
+      return '4–6 Working Days International Insured Express (DHL / FedEx)';
+    }
+
+    window.updateDeliveryEtaPreview = function() {
+      const city = document.getElementById('cust-city')?.value || '';
+      const etaEl = document.getElementById('delivery-eta-text');
+      if (etaEl) etaEl.textContent = city.trim() ? 'Estimated Delivery: ' + calculateDeliveryEta(city, state.country) : 'Enter City to check estimated insured delivery time from Jaipur.';
+    };
+
     window.addToCart = function(id, qty = 1) {
       const existing = state.cart.find(i => i.id === id);
       if (existing) existing.qty += qty;
@@ -1165,9 +1527,13 @@
     };
 
     window.renderCart = function() {
+      persistCartAndWishlist();
       const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById('cart-count-badge').textContent = totalQty;
       document.getElementById('drawer-cart-count').textContent = totalQty;
+      if (document.getElementById('drawer-unique-count')) document.getElementById('drawer-unique-count').textContent = state.cart.length;
+      if (document.getElementById('footer-cart-qty')) document.getElementById('footer-cart-qty').textContent = totalQty;
+      window.renderProductGrid();
       const listEl = document.getElementById('cart-items-list');
       const savingsRow = document.getElementById('cart-bulk-savings-row');
       if (state.cart.length === 0) {
@@ -1222,6 +1588,7 @@
     };
 
     window.renderWishlist = function() {
+      persistCartAndWishlist();
       document.getElementById('wishlist-count-badge').textContent = state.wishlist.length;
       const el = document.getElementById('wishlist-items-list');
       if (!el) return;
@@ -1293,12 +1660,171 @@
       `).join('');
     };
 
-    window.handleCheckout = function() {
-      if (!state.cart.length) return;
+
+    window.launchPartyPopperConfetti = function() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0F172A', '#64748B', '#CBD5E1', '#D4AF37', '#F59E0B', '#EC4899', '#3B82F6'];
+      const pieces = Array.from({ length: 95 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 1.15) * 15,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12
+      }));
+      let frame = 0;
+      function draw() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (frame < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    };
+
+    window.handleCheckout = function(e) {
+      if (e) e.preventDefault();
+      if (!state.cart.length) {
+        showToast('Please add at least 1 item to your bag first');
+        return;
+      }
+      const name = document.getElementById('cust-name').value.trim();
+      const mobile = document.getElementById('cust-mobile').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const pincode = document.getElementById('cust-pincode').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      saveCustomerProfile({ name, mobile, city, pincode, address });
+
+      const orderId = 'ZHJ-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const eta = calculateDeliveryEta(city, state.country);
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      let finalTotalInr = 0;
+      const orderedItems = state.cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        if (!p) return null;
+        const unitInr = getUnitPriceInr(p.baseInr, totalQty);
+        finalTotalInr += unitInr * item.qty;
+        return {
+          id: p.id,
+          name: p.name,
+          qty: item.qty,
+          unitPrice: formatPrice(unitInr),
+          img: p.img
+        };
+      }).filter(Boolean);
+
+      const totalFormatted = formatPrice(finalTotalInr);
+
+      try {
+        const prevOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+        prevOrders.unshift({ orderId, name, mobile, city, pincode, address, eta, totalFormatted, items: orderedItems, date: new Date().toLocaleDateString() });
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(prevOrders));
+      } catch (err) {}
+
+      const itemsSummary = orderedItems.map(i => `${i.name} (x${i.qty} @ ${i.unitPrice})`).join(', ');
+      sendOwnerEmailNotification(`NEW CONFIRMED ORDER ${orderId} - Zaveri Heritage Jaipur`, {
+        Order_ID: orderId,
+        Customer_Name: name,
+        Customer_Mobile: mobile,
+        City: city,
+        PIN_Code: pincode,
+        Full_Address: address,
+        Estimated_Delivery: eta,
+        Total_Pieces: totalQty,
+        Order_Total: totalFormatted,
+        Products: itemsSummary
+      });
+
+      const cleanCustPhone = mobile.replace(/[^0-9]/g, '');
+      const custWaPhone = cleanCustPhone.length === 10 ? '91' + cleanCustPhone : cleanCustPhone;
+      const firstImg = orderedItems[0] ? orderedItems[0].img : '';
+      const custReceiptMsg = `Namaste ${name}! Aapka order Zaveri Heritage Jaipur par CONFIRM ho gaya hai.%0A*Order ID:* ${orderId}%0A*Items (${totalQty} Pcs):* ${encodeURIComponent(itemsSummary)}%0A*Total:* ${encodeURIComponent(totalFormatted)}%0A*Delivery Address:* ${encodeURIComponent(address + ', ' + city + ' - ' + pincode)}%0A*Estimated Delivery:* ${encodeURIComponent(eta)}%0A*Product Photo:* ${encodeURIComponent(firstImg)}`;
+      const ownerOrderMsg = `NEW ORDER CONFIRMED!%0A*Order ID:* ${orderId}%0A*Customer:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(mobile)}%0A*City/PIN:* ${encodeURIComponent(city + ' - ' + pincode)}%0A*Address:* ${encodeURIComponent(address)}%0A*Items (${totalQty} Pcs):* ${encodeURIComponent(itemsSummary)}%0A*Total:* ${encodeURIComponent(totalFormatted)}%0A*ETA:* ${encodeURIComponent(eta)}`;
+
+      document.getElementById('order-receipt-content').innerHTML = `
+        <button type="button" onclick="window.closeModal('order-receipt-modal')" aria-label="Close" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-silverMist text-slate-500 hover:text-obsidian flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="cute-popper-badge pt-1">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-slate-100 via-white to-slate-200 border border-slate-300 shadow-md text-3xl">
+            🎉
+          </div>
+          <div class="flex justify-center gap-2 text-base -mt-2">
+            <span>🎊</span><span>✨</span><span>🥳</span>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Thank You, ${name}! 💖</p>
+          <h2 class="royal-display text-lg sm:text-xl font-bold text-obsidian bg-silverMist border border-slate-300 rounded-2xl py-2 px-3 inline-block">
+            Order No: ${orderId}
+          </h2>
+          <p class="text-[11px] text-slate-600 pt-1">Aapka order confirm ho gaya hai! ✨</p>
+        </div>
+
+        <div class="bg-silverMist/80 border border-slate-200 rounded-2xl p-3 text-left space-y-2 max-h-40 overflow-y-auto">
+          ${orderedItems.map(item => `
+            <div class="flex items-center gap-2.5 bg-white p-2 rounded-xl border border-slate-200/80">
+              <img src="${item.img}" alt="${item.name}" class="w-10 h-11 object-cover rounded-lg border border-slate-200 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p class="font-semibold text-obsidian text-[11px] truncate">${item.name}</p>
+                <p class="text-[10px] text-slate-500">Qty: <strong>${item.qty}</strong> • ${item.unitPrice}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-0.5">
+          <p>🚚 <strong>Delivery:</strong> ${eta}</p>
+          <p>💰 <strong>Total:</strong> ${totalFormatted} (${totalQty} Pcs)</p>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <a href="https://wa.me/${OWNER_WHATSAPP}?text=${ownerOrderMsg}" target="_blank" rel="noopener" class="btn-silver-primary w-full py-3 text-[11px] font-bold uppercase tracking-[0.18em] block text-center">
+            Send Order on WhatsApp ↗
+          </a>
+          <button type="button" onclick="window.closeModal('order-receipt-modal')" class="btn-silver-secondary w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]">
+            Continue Shopping ✨
+          </button>
+        </div>
+      `;
+
+      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${ownerOrderMsg}`;
+      try {
+        const popWin = window.open(waUrl, '_blank', 'noopener');
+        if (!popWin || popWin.closed || typeof popWin.closed === 'undefined') {
+          window.location.href = waUrl;
+        }
+      } catch (err) {
+        window.location.href = waUrl;
+      }
+
       state.cart = [];
       window.renderCart();
       window.toggleDrawer('cart-drawer', false);
-      showToast('Order Confirmed • Dispatching Insured from Jaipur');
+      window.openModal('order-receipt-modal');
+      window.launchPartyPopperConfetti();
+      if (window.lucide) window.lucide.createIcons();
     };
 
     window.handleTrackOrder = function(e) {
@@ -1331,7 +1857,15 @@
 
     window.toggleMobileNav = function() { document.getElementById('mobile-nav-menu').classList.toggle('hidden'); };
     window.toggleDrawer = function(id, open) { document.getElementById(id).classList.toggle('hidden', !open); };
-    window.openModal = function(id) { document.getElementById(id).classList.remove('hidden'); if (id === 'search-modal') window.handleLiveSearch(''); };
+    window.openModal = function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (id === 'search-modal') {
+        window.handleLiveSearch('');
+        setTimeout(() => { const inp = document.getElementById('live-search-input'); if (inp) inp.focus(); }, 60);
+      }
+    };
     window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1355,6 +1889,12 @@
         const matched = PRODUCTS.find(p => (p.slug || slugify(p.name)) === reqSlug);
         if (matched) window.openProductPage(matched.id);
       }
+      const savedCust = getSavedCustomer();
+      if (savedCust.name || savedCust.mobile) saveCustomerProfile(savedCust);
+      setTimeout(() => {
+        const waBtn = document.getElementById('floating-wa-btn');
+        if (waBtn) waBtn.classList.add('ring-4', 'ring-slate-300/60');
+      }, 3500);
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
