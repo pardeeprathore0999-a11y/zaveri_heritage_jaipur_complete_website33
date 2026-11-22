@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaveri Heritage Jaipur — Private Website &amp; SEO Admin Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <style>
+    body { background-color: #F1F5F9; color: #0F172A; font-family: 'Inter', sans-serif; }
+    .royal-display { font-family: 'Cinzel', Georgia, serif; }
+    .btn-dark { background: #0F172A; color: #FFFFFF; transition: all 0.25s ease; }
+    .btn-dark:hover { background: #1E293B; transform: translateY(-1px); }
+    .btn-silver { background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; transition: all 0.25s ease; }
+    .btn-silver:hover { background: #F8FAFC; border-color: #64748B; }
+    .tab-active { background: #0F172A !important; color: #FFFFFF !important; border-color: #0F172A !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Admin Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-slate-400">PRIVATE WEBSITE &amp; MULTI-PAGE SEO STUDIO</p>
+        <h1 class="royal-display text-xl sm:text-2xl font-semibold tracking-wider text-white">ZAVERI HERITAGE JAIPUR — ADMIN CONTROL</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-xs uppercase tracking-wider hover:bg-slate-700 transition inline-flex items-center gap-1.5">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span>Preview Storefront</span>
+        </a>
+        <button type="button" onclick="window.downloadAdminHtml()" class="px-4 py-2.5 rounded-full bg-slate-800 border border-slate-600 text-xs uppercase tracking-wider hover:bg-slate-700 transition inline-flex items-center gap-1.5">
+          <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+          <span>Download admin.html</span>
+        </button>
+        <button type="button" onclick="window.downloadFullSiteZip()" class="px-5 py-2.5 rounded-full bg-white text-slate-950 font-bold text-xs uppercase tracking-wider hover:bg-slate-200 transition inline-flex items-center gap-1.5 shadow">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download Full Site .ZIP (All Pages)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto w-full px-4 sm:px-8 py-8 flex-1 space-y-6">
+
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button type="button" id="tab-btn-products" onclick="window.switchAdminTab('products')" class="tab-active btn-silver px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
+        01. Products &amp; Individual SEO Pages (<span id="count-products">12</span>)
+      </button>
+      <button type="button" id="tab-btn-categories" onclick="window.switchAdminTab('categories')" class="btn-silver px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
+        02. Categories &amp; Subcategories
+      </button>
+      <button type="button" id="tab-btn-slider" onclick="window.switchAdminTab('slider')" class="btn-silver px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
+        03. Home Slider (Photos &amp; Videos)
+      </button>
+      <button type="button" id="tab-btn-content" onclick="window.switchAdminTab('content')" class="btn-silver px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
+        04. Website Headings, Text &amp; Animations
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 01: PRODUCTS & INDIVIDUAL STANDALONE SEO HTML PAGES             -->
+    <!-- =================================================================== -->
+    <section id="panel-products" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left Form: Add or Edit Product -->
+      <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h2 id="prod-form-heading" class="text-sm uppercase tracking-wider font-bold text-slate-900">Add New Product &amp; Create SEO Page</h2>
+          <button type="button" onclick="window.resetProductForm()" class="text-xs text-slate-500 hover:text-slate-900 underline">New Blank Form</button>
+        </div>
+
+        <form onsubmit="window.saveProductForm(event)" class="space-y-3 text-xs">
+          <input type="hidden" id="edit-prod-id" value="" />
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Product Title *</label>
+            <input type="text" id="p-name" required oninput="window.autoFillSlug(this.value)" placeholder="e.g. Amer Fort 92.5 Silver Polki Haar" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Category *</label>
+              <select id="p-category" onchange="window.populateSubcategoryDropdown()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Subcategory</label>
+              <select id="p-subcategory" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Price (INR ₹) *</label>
+              <input type="number" id="p-price" required min="100" value="3500" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Badge Tag</label>
+              <input type="text" id="p-tag" value="92.5 Silver / Gold Polish" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Base Material &amp; Finish</label>
+            <input type="text" id="p-material" value="92.5 Sterling Silver • 22K Gold Polish & Uncut Polki" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-slate-900" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-slate-600 font-semibold mb-1">Product Description</label>
+            <textarea id="p-desc" rows="3" required placeholder="Write natural product details..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900"></textarea>
+          </div>
+
+          <!-- Dedicated Standalone SEO Fields -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-slate-800">Standalone Page &amp; SEO Settings (products/&lt;slug&gt;.html)</p>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-500 mb-1">Page URL Slug</label>
+              <input type="text" id="p-slug" required placeholder="amer-fort-silver-polki-haar" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 font-mono text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-500 mb-1">Custom SEO Meta Title</label>
+              <input type="text" id="p-seo-title" placeholder="Amer Fort Polki Haar | 92.5 Silver — Zaveri Heritage Jaipur" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase text-slate-500 mb-1">Custom SEO Meta Description</label>
+              <input type="text" id="p-seo-desc" placeholder="Handcrafted 92.5 sterling silver Polki necklace from Jaipur..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <!-- 3 Photos + 2 Videos Upload / URL Slots -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <p class="text-[10px] uppercase tracking-wider font-bold text-slate-800">Media Gallery (3 Photos + 2 Videos — Paste URL or Upload File)</p>
+
+            <div class="grid grid-cols-1 gap-2">
+              <div class="flex gap-2 items-center">
+                <input type="text" id="p-img1" required placeholder="Photo 01 URL (Main)" value="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <label class="btn-silver px-2.5 py-1.5 rounded-lg cursor-pointer text-[10px] font-semibold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="window.handleFileUpload(event, 'p-img1')" /></label>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input type="text" id="p-img2" placeholder="Photo 02 URL (Side/Angle)" value="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <label class="btn-silver px-2.5 py-1.5 rounded-lg cursor-pointer text-[10px] font-semibold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="window.handleFileUpload(event, 'p-img2')" /></label>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input type="text" id="p-img3" placeholder="Photo 03 URL (Close-Up)" value="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <label class="btn-silver px-2.5 py-1.5 rounded-lg cursor-pointer text-[10px] font-semibold shrink-0">Upload<input type="file" accept="image/*" class="hidden" onchange="window.handleFileUpload(event, 'p-img3')" /></label>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input type="text" id="p-vid1" placeholder="Video 01 MP4 URL (Daylight)" value="https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <label class="btn-silver px-2.5 py-1.5 rounded-lg cursor-pointer text-[10px] font-semibold shrink-0">Upload<input type="file" accept="video/mp4,video/*" class="hidden" onchange="window.handleFileUpload(event, 'p-vid1')" /></label>
+              </div>
+              <div class="flex gap-2 items-center">
+                <input type="text" id="p-vid2" placeholder="Video 02 MP4 URL (Close-Up)" value="https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <label class="btn-silver px-2.5 py-1.5 rounded-lg cursor-pointer text-[10px] font-semibold shrink-0">Upload<input type="file" accept="video/mp4,video/*" class="hidden" onchange="window.handleFileUpload(event, 'p-vid2')" /></label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="prod-submit-btn" class="btn-dark w-full py-3.5 rounded-full text-xs uppercase tracking-widest font-bold">
+            Save Product &amp; Generate Standalone HTML Page
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: All Products & Standalone Page Generator -->
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <h2 class="text-sm uppercase tracking-wider font-bold text-slate-900">All Products &amp; Separate HTML Pages</h2>
+          <input type="text" id="admin-prod-search" oninput="window.renderAdminProducts()" placeholder="Filter products..." class="bg-slate-50 border border-slate-300 rounded-full px-4 py-1.5 text-xs focus:outline-none" />
+        </div>
+        <div id="admin-products-list" class="space-y-3 max-h-[760px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 02: CATEGORIES & SUBCATEGORIES MANAGER                          -->
+    <!-- =================================================================== -->
+    <section id="panel-categories" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-sm uppercase tracking-wider font-bold text-slate-900 border-b border-slate-200 pb-3">Add Category or Subcategory</h2>
+        <div class="space-y-3 text-xs">
+          <div class="flex gap-2">
+            <input type="text" id="new-cat-name" placeholder="New Category Name (e.g. Temple Silver)" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+            <button type="button" onclick="window.addCategory()" class="btn-dark px-5 py-2.5 rounded-xl font-semibold">Add Category</button>
+          </div>
+          <div class="pt-4 border-t border-slate-200 space-y-2">
+            <label class="block text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Add Subcategory Under Existing Category</label>
+            <div class="flex flex-wrap gap-2">
+              <select id="subcat-parent-select" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5"></select>
+              <input type="text" id="new-subcat-name" placeholder="Subcategory Name" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+              <button type="button" onclick="window.addSubcategory()" class="btn-dark px-5 py-2.5 rounded-xl font-semibold">Add Sub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-sm uppercase tracking-wider font-bold text-slate-900 border-b border-slate-200 pb-3">Manage Existing Categories</h2>
+        <div id="admin-categories-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 03: HOME SLIDER (PHOTOS & VIDEOS)                               -->
+    <!-- =================================================================== -->
+    <section id="panel-slider" class="hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <h2 class="text-sm uppercase tracking-wider font-bold text-slate-900">Edit Home Page Slides (Photos, Videos &amp; Typing Headings)</h2>
+        <button type="button" onclick="window.addNewHeroSlide()" class="btn-dark px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold">+ Add Slide</button>
+      </div>
+      <div id="admin-slides-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 04: ALL WEBSITE HEADINGS, TEXT & TYPING ANIMATION               -->
+    <!-- =================================================================== -->
+    <section id="panel-content" class="hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 class="text-sm uppercase tracking-wider font-bold text-slate-900">Edit All Website Headings, Copy &amp; Animations</h2>
+        <button type="button" onclick="window.saveSiteContent()" class="btn-dark px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-bold">Save All Text Changes</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div>
+          <label class="block text-[10px] uppercase text-slate-500 font-semibold mb-1">Top Announcement Banner</label>
+          <input type="text" id="c-announcement" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase text-slate-500 font-semibold mb-1">Brand Title</label>
+          <input type="text" id="c-brandTitle" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase text-slate-500 font-semibold mb-1">Collection Section Heading (H2)</label>
+          <input type="text" id="c-collectionHeading" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase text-slate-500 font-semibold mb-1">Wholesale Section Heading (H2)</label>
+          <input type="text" id="c-b2bHeading" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-[10px] uppercase text-slate-500 font-semibold mb-1">Footer Workshop Address &amp; Summary</label>
+          <textarea id="c-footerAddress" rows="2" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2"></textarea>
+        </div>
+        <div class="md:col-span-2 flex items-center gap-3 pt-2">
+          <input type="checkbox" id="c-typingAnimation" class="w-4 h-4" />
+          <label for="c-typingAnimation" class="font-semibold text-slate-800">Enable Slow Smooth Typewriter Animation on H1 &amp; H2 Headings</label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal to View/Copy/Download Individual Product HTML Source Code -->
+  <div id="source-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="document.getElementById('source-modal').classList.add('hidden')" class="absolute inset-0 bg-slate-950/60"></div>
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-4xl w-full p-6 z-10 space-y-4 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <h3 id="source-modal-title" class="text-sm font-bold text-slate-900">Standalone HTML Source</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.copyModalSource()" class="btn-silver px-4 py-1.5 rounded-full text-xs font-semibold">Copy Code</button>
+          <button type="button" id="source-modal-dl-btn" class="btn-dark px-4 py-1.5 rounded-full text-xs font-semibold">Download .HTML</button>
+          <button type="button" onclick="document.getElementById('source-modal').classList.add('hidden')" class="p-1 text-slate-500 hover:text-slate-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <textarea id="source-modal-code" readonly rows="18" class="w-full bg-slate-900 text-slate-100 font-mono text-[11px] p-4 rounded-xl focus:outline-none"></textarea>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-6 py-3 rounded-full text-xs uppercase tracking-wider shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    Saved
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zaveri_jaipur_cms_v1';
+    const DEFAULT_PRODUCTS = [{"id": 1, "slug": "hawa-mahal-royal-polki-choker", "name": "Hawa Mahal Royal Polki Choker", "category": "Bridal & Chokers", "subcategory": "Royal Chokers", "tag": "92.5 Silver / Gold Polish", "baseInr": 4800, "material": "92.5 Sterling Silver Base \u2022 22K Antique Gold Polish & Uncut Polki", "dimensions": "Choker Span: 14.5 in + 3 in Adjustable Dori \u2022 Drop Height: 2.2 in \u2022 Weight: 68g", "karigarHours": "42 Hours Hand-Foiling & Jadau Setting in Johari Bazaar, Jaipur", "img": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Hawa Mahal Royal Polki Choker | 92.5 Silver & 22K Gold Polish \u2014 Zaveri Heritage Jaipur", "seoDesc": "Buy Hawa Mahal Royal Polki Choker handcrafted in Johari Bazaar, Jaipur. 92.5 sterling silver & 22K gold-polished bridal choker for C2C collectors and B2B wholesale.", "desc": "Inspired by the honeycombed sandstone jharokhas of Jaipur\u2019s Hawa Mahal, this ceremonial choker pairs mirror-cut Polki stones with 22K antique gold polish and hand-strung pearl drops.", "craftDetails": "Forged on a flexible articulated 92.5 silver-alloy spine so the collar contours naturally to the collarbone without pinching. Reverse features hand-painted Meenakari enamel.", "stylingNote": "Ideal for bridal lehengas, raw silk saris, and evening couture across India, USA, UK, and UAE."}, {"id": 2, "slug": "johari-polki-chandbali-earrings", "name": "Johari Polki Chandbali Earrings", "category": "Jhumkas & Chandbalis", "subcategory": "Polki Chandbalis", "tag": "92.5 Sterling Silver", "baseInr": 3200, "material": "92.5 Sterling Silver \u2022 Uncut Polki & Emerald Cabochons", "dimensions": "Length: 3.1 in \u2022 Width: 1.6 in \u2022 Weight: 19g per earring", "karigarHours": "26 Hours Hand-Engraving & Pearl Cluster Weaving", "img": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Johari Polki Chandbali Earrings | 92.5 Sterling Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Handcrafted Johari Polki Chandbali Earrings in 92.5 sterling silver and 22K gold polish. Worldwide insured delivery from Jaipur.", "desc": "Crescent moon chandbalis hand-set with luminous uncut Polki stones, emerald cabochons, and cascading pearl ghungroo clusters.", "craftDetails": "Engineered with balanced weight distribution and optional ear-chain support for comfortable all-day wear.", "stylingNote": "Pairs effortlessly with low buns or festive silhouettes\u2014wear solo for a bold statement."}, {"id": 3, "slug": "amber-fort-navratna-signet-ring", "name": "Amber Fort Navratna Signet Ring", "category": "92.5 Silver Rings", "subcategory": "Adjustable Signet Rings", "tag": "Adjustable Fit", "baseInr": 2150, "material": "92.5 Sterling Silver \u2022 22K Champagne Gold Polish & Navratna Stones", "dimensions": "Face Diameter: 0.95 in \u2022 Adjustable Inner Band (US 5\u20139 / IN 10\u201320)", "karigarHours": "18 Hours Precision Bezel & Foil Setting", "img": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Amber Fort Navratna Signet Ring | Adjustable 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Adjustable Amber Fort Navratna Signet Ring with uncut Polki and emerald stones in 92.5 silver with 22K gold polish.", "desc": "A regal architectural cocktail ring centering a bezel-set Polki medallion encircled by auspicious Navratna gemstones in brushed 22K gold polish.", "craftDetails": "Features a concealed comfort-fit adjustable shank that eliminates sizing guesswork.", "stylingNote": "Stack alongside minimal silver bands or wear as a signature index ring."}, {"id": 4, "slug": "nahargarh-meenakari-royal-kada", "name": "Nahargarh Meenakari Royal Kada", "category": "Kadas & Bangles", "subcategory": "Hinged Royal Kadas", "tag": "Reverse Meenakari", "baseInr": 3950, "material": "Jeweler Brass & Silver Alloy \u2022 22K Gold Polish & Kiln Enamel", "dimensions": "Inner Diameter: 2.4 in / 2.6 in Hinged Screw Clasp \u2022 Width: 0.85 in", "karigarHours": "34 Hours Kiln-Fired Enamel & Stone Setting", "img": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "seoTitle": "Nahargarh Meenakari Royal Kada | Jaipur Handcrafted Bangle \u2014 Zaveri Heritage", "seoDesc": "Nahargarh Meenakari Royal Kada bangle with hidden screw clasp and 22K gold polish. Direct from Jaipur atelier.", "desc": "Hinged royal wrist kada showcasing bold geometric Kundan work on the exterior and hand-painted lotus Meenakari enamel along the interior rim.", "craftDetails": "Secured with a traditional concealed pin-screw lock that opens smoothly to fit all wrist sizes.", "stylingNote": "Wear as a single sculptural cuff or as a symmetrical bridal pair."}, {"id": 5, "slug": "rani-padmavati-jadau-bridal-haar", "name": "Rani Padmavati Jadau Bridal Haar", "category": "Bridal & Chokers", "subcategory": "Rani Haars", "tag": "Bridal Couture", "baseInr": 6900, "material": "22K Gold-Polished Silver Alloy \u2022 Multi-Strand Pearls & Polki", "dimensions": "Length: 22 in Adjustable \u2022 Central Medallion: 3.4 in \u00d7 2.8 in \u2022 Weight: 112g", "karigarHours": "64 Hours Master Karigar Craftsmanship", "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Rani Padmavati Jadau Bridal Haar | Multi-Strand Pearl Necklace \u2014 Zaveri Heritage", "seoDesc": "Rani Padmavati Jadau Bridal Rani Haar with 5-strand freshwater pearls and 22K gold-polished Kundan pendant.", "desc": "Five-row lustrous pearl rani haar anchored by an heirloom Pichwai-inspired Kundan Jadau medallion and emerald bead tassels.", "craftDetails": "Hand-knotted between every pearl strand for fluid drape and lasting durability.", "stylingNote": "Layer over the Hawa Mahal Choker for a complete bridal suite."}, {"id": 6, "slug": "jantar-mantar-celestial-jhumkas", "name": "Jantar Mantar Celestial Jhumkas", "category": "Jhumkas & Chandbalis", "subcategory": "Temple & Dome Jhumkas", "tag": "92.5 Silver Base", "baseInr": 2650, "material": "92.5 Sterling Silver \u2022 22K Gold Polish & Pearl Fringes", "dimensions": "Height: 2.6 in \u2022 Bell Diameter: 1.1 in \u2022 Weight: 16g per earring", "karigarHours": "22 Hours Dome Filigree & Stone Setting", "img": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Jantar Mantar Celestial Jhumkas | 92.5 Silver Earrings \u2014 Zaveri Heritage Jaipur", "seoDesc": "Handcrafted Jantar Mantar Celestial Jhumka earrings in 92.5 silver with 22K gold polish from Jaipur.", "desc": "Sculpted dome jhumkas inspired by Jaipur\u2019s astronomical observatory, crowned with a star-cut Polki stud and delicate pearl fringe.", "craftDetails": "Hollow-forged silver dome keeps the silhouette grand while remaining feather-light on the ear.", "stylingNote": "Ideal for sangeet nights, festive celebrations, and destination weddings."}, {"id": 7, "slug": "sheesh-mahal-mirror-polki-studs", "name": "Sheesh Mahal Mirror Polki Studs", "category": "Kundan & Polki", "subcategory": "Everyday Polki Studs", "tag": "Everyday Couture", "baseInr": 1850, "material": "92.5 Sterling Silver \u2022 Bezel-Set Uncut Polki", "dimensions": "Diameter: 0.85 in \u2022 Push-Back & Clip Support \u2022 Weight: 9g per earring", "karigarHours": "14 Hours Hand-Bezel Setting", "img": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Sheesh Mahal Mirror Polki Studs | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Sheesh Mahal Mirror Polki Stud Earrings in 92.5 silver with 22K antique gold polish.", "desc": "Radiant floral cluster studs echoing the convex mirror mosaics of Amer\u2019s Sheesh Mahal, framed in warm matte 22K gold polish.", "craftDetails": "Fitted with wide comfort-disc backs so the studs sit upright and flush against the ear.", "stylingNote": "Transitions effortlessly from tailored workwear to evening dinners."}, {"id": 8, "slug": "panna-meena-stepwell-band-ring", "name": "Panna Meena Stepwell Band Ring", "category": "92.5 Silver Rings", "subcategory": "Architectural Bands", "tag": "92.5 Silver + Enamel", "baseInr": 1650, "material": "92.5 Sterling Silver \u2022 Ivory & Emerald Enamel", "dimensions": "Band Width: 0.55 in \u2022 Sizes US 6, 7, 8 & Adjustable", "karigarHours": "16 Hours Geometric Chiterai Engraving", "img": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Panna Meena Stepwell Band Ring | 92.5 Sterling Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Panna Meena Stepwell Band Ring with geometric Kundan inlay and Meenakari enamel in 92.5 silver.", "desc": "Tiered geometric band celebrating the symmetrical staircases of Amer\u2019s historic Panna Meena Ka Kund stepwell.", "craftDetails": "Smooth satin-polished interior prevents snagging on fine silk and chiffon fabrics.", "stylingNote": "A favorite among contemporary silver jewellery collectors."}, {"id": 9, "slug": "city-palace-emerald-polki-set", "name": "City Palace Emerald Polki Set", "category": "Kundan & Polki", "subcategory": "Pendant & Earring Suites", "tag": "Pendant + Studs", "baseInr": 3850, "material": "22K Gold-Polished Brass \u2022 Hydro Emerald & Kundan Foil", "dimensions": "Chain: 18 in \u2022 Pendant: 2.1 in \u2022 Matching Studs Included", "karigarHours": "30 Hours Hand-Setting & Pearl Stringing", "img": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "City Palace Emerald Polki Pendant Set | Zaveri Heritage Jaipur", "seoDesc": "City Palace Emerald Polki Pendant & Earring Set with 22K antique gold polish handcrafted in Jaipur.", "desc": "An octagonal emerald-hued centerpiece haloed by hand-foiled Kundan petals, suspended from a woven pearl chain with matching ear studs.", "craftDetails": "Delivered in a signature presentation box with workshop care instructions.", "stylingNote": "A versatile gift for anniversaries, bridesmaids, and festive occasions."}, {"id": 10, "slug": "aravalli-pachchikam-bangle-pair", "name": "Aravalli Pachchikam Bangle Pair", "category": "Kadas & Bangles", "subcategory": "Pachchikam Bangles", "tag": "Set of 2 \u2022 92.5 Silver", "baseInr": 3450, "material": "92.5 Sterling Silver \u2022 Uncut Polki & Ruby Accents", "dimensions": "Sizes: 2.4, 2.6, 2.8 in \u2022 Width: 0.45 in each (Sold as a Pair)", "karigarHours": "28 Hours Traditional Pachchikam Claw Setting", "img": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Aravalli Pachchikam Bangle Pair | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Aravalli Pachchikam Bangle Pair handcrafted with uncut Polki and ruby accents in 92.5 silver.", "desc": "A matched pair of slender bangles crafted using the traditional Pachchikam technique where silver-gold grooves embrace each stone.", "craftDetails": "Individually hand-grooved without cast molds, giving each bangle subtle artisan character.", "stylingNote": "Frame silk or glass chooda bangles or wear stacked together."}, {"id": 11, "slug": "kishanpole-pearl-satlada-necklace", "name": "Kishanpole Pearl Satlada Necklace", "category": "Bridal & Chokers", "subcategory": "Satlada Necklaces", "tag": "7-Layer Couture", "baseInr": 5400, "material": "22K Gold-Polished Alloy \u2022 Seven-Tier Pearls & Kundan", "dimensions": "Cascading Length: 16 in to 24 in \u2022 Weight: 96g", "karigarHours": "52 Hours Multi-Tier Stringing & Side-Brooch Jadau", "img": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Kishanpole Seven-Layer Pearl Satlada Necklace | Zaveri Heritage Jaipur", "seoDesc": "Kishanpole Seven-Layer Pearl Satlada Necklace with Kundan side brooches handcrafted in Jaipur.", "desc": "Seven graduated cascades of hand-selected pearls joined by twin floral Kundan-emerald side brooches inspired by royal Rajputana courts.", "craftDetails": "Features an adjustable silk-braided tassel dori for custom neckline placement.", "stylingNote": "Creates an effortless silhouette over deep-neck blouses and velvet shawls."}, {"id": 12, "slug": "jaigarh-twin-polki-cocktail-ring", "name": "Jaigarh Twin Polki Cocktail Ring", "category": "92.5 Silver Rings", "subcategory": "Cocktail Rings", "tag": "92.5 Silver + Polki", "baseInr": 1950, "material": "92.5 Sterling Silver \u2022 Dual Uncut Polki Stones", "dimensions": "Span: 1.1 in \u2022 Comfort Adjustable Band", "karigarHours": "19 Hours Twin-Bezel Forging", "img": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Jaigarh Twin Polki Cocktail Ring | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Jaigarh Twin Polki Cocktail Ring in 92.5 sterling silver with 22K champagne gold polish.", "desc": "Toi-et-moi inspired dual-stone ring pairing a pear-cut Polki with an emerald-cut Kundan medallion on an open sculptural silver band.", "craftDetails": "Electroplated with 2 microns of 22K champagne gold polish and sealed with anti-tarnish protection.", "stylingNote": "A modern crossover piece loved by both Indian bridal clients and international editors."}];
+    const DEFAULT_CATEGORIES = [{"name": "Kundan & Polki", "subcategories": ["Everyday Polki Studs", "Pendant & Earring Suites"]}, {"name": "Bridal & Chokers", "subcategories": ["Royal Chokers", "Rani Haars", "Satlada Necklaces"]}, {"name": "Jhumkas & Chandbalis", "subcategories": ["Polki Chandbalis", "Temple & Dome Jhumkas"]}, {"name": "92.5 Silver Rings", "subcategories": ["Adjustable Signet Rings", "Architectural Bands", "Cocktail Rings"]}, {"name": "Kadas & Bangles", "subcategories": ["Hinged Royal Kadas", "Pachchikam Bangles"]}];
+    const DEFAULT_SLIDES = [{"type": "image", "src": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=2000&q=90", "poster": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=2000&q=90", "h1": "Handcrafted 92.5 Silver & Gold-Polished Jewellery from Jaipur", "h2": "Designed in Johari Bazaar for Retail Collectors & Global Boutiques", "desc": "Explore heirloom Kundan chokers, hallmarked 92.5 silver rings, and artificial couture sets crafted by third-generation Jaipur artisans with unedited daylight videos and insured worldwide shipping."}, {"type": "video", "src": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "poster": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=2000&q=90", "h1": "Luminous Bridal Chokers & Multi-Strand Pearl Haars", "h2": "Inspect Every Uncut Polki Stone in Real Daylight Motion", "desc": "Every bridal necklace is hand-strung and set on flexible 92.5 silver-alloy frames for effortless comfort through long wedding celebrations."}, {"type": "image", "src": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=2000&q=90", "poster": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=2000&q=90", "h1": "Feather-Light Chandbalis & Temple Dome Jhumkas", "h2": "Hollow-Forged 92.5 Sterling Silver with 22K Antique Polish", "desc": "Statement earrings engineered for balanced ear comfort\u2014available for single orders across India and bulk boutique lots worldwide."}, {"type": "video", "src": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "poster": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=2000&q=90", "h1": "Adjustable Navratna & Uncut Polki Silver Rings", "h2": "Precision Bezel Setting with Comfort-Fit Shanks", "desc": "No sizing guesswork\u2014each cocktail and stepwell band ring features an adjustable sterling silver shank plated in anti-tarnish 22K polish."}, {"type": "image", "src": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=2000&q=90", "poster": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=2000&q=90", "h1": "Hinged Meenakari Kadas & Pachchikam Bangles", "h2": "Kiln-Fired Enamel Artistry on the Reverse of Every Cuff", "desc": "Concealed screw-clasp royal kadas crafted in Jaipur for effortless wrist fit and enduring shine."}];
+    const DEFAULT_CONTENT = {"announcement": "JAIPUR ATELIER DIRECT \u2022 92.5 STERLING SILVER & 22K GOLD-POLISHED COUTURE \u2022 PAN-INDIA & WORLDWIDE INSURED SHIPPING", "brandTitle": "ZAVERI", "brandSubtitle": "JAIPUR \u2022 92.5 SILVER & COUTURE", "collectionEyebrow": "CURATED JAIPUR WORKSHOP COLLECTION", "collectionHeading": "Explore Our Handcrafted Jewellery", "collectionSub": "Switch between 3 studio photos and 2 unedited workshop videos on every piece, inspect the 360\u00b0 3D view, or open any product's dedicated page.", "b2bEyebrow": "BOUTIQUE & WEDDING WHOLESALE DESK", "b2bHeading": "Direct Workshop Pricing for Bulk & Boutique Orders", "b2bSub": "Order single pieces for personal wear or mix 10 to 500+ units across categories for automatic 15%\u201335% wholesale pricing and custom branding.", "footerAddress": "42 Johari Bazaar, Jaipur 302003, Rajasthan, India. Direct manufacturer of 92.5 Sterling Silver, 22K Gold-Polished & Artificial Couture Jewellery.", "typingAnimation": true};
+
+    function loadAdminState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : DEFAULT_PRODUCTS,
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES,
+            slides: Array.isArray(parsed.slides) && parsed.slides.length ? parsed.slides : DEFAULT_SLIDES,
+            content: Object.assign({}, DEFAULT_CONTENT, parsed.content || {})
+          };
+        }
+      } catch (e) {}
+      return {
+        products: DEFAULT_PRODUCTS,
+        categories: DEFAULT_CATEGORIES,
+        slides: DEFAULT_SLIDES,
+        content: DEFAULT_CONTENT
+      };
+    }
+
+    let cms = loadAdminState();
+
+    function persistCms(msg = 'Changes Saved & Synced to Storefront') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cms));
+      const t = document.getElementById('admin-toast');
+      if (t) {
+        t.textContent = msg;
+        t.classList.remove('translate-y-24', 'opacity-0');
+        setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 2600);
+      }
+    }
+
+    function slugify(text) {
+      return text.toString().toLowerCase().trim()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    window.autoFillSlug = function(val) {
+      if (!document.getElementById('edit-prod-id').value) {
+        document.getElementById('p-slug').value = slugify(val);
+      }
+    };
+
+    window.handleFileUpload = function(event, inputId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(inputId).value = e.target.result;
+        persistCms('Uploaded ' + file.name);
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.switchAdminTab = function(tab) {
+      ['products', 'categories', 'slider', 'content'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-btn-' + t).classList.toggle('tab-active', t === tab);
+      });
+    };
+
+    /* Standalone HTML Generator for Any Product */
+    function buildStandaloneProductHtml(p) {
+      const slug = p.slug || slugify(p.name);
+      const related = cms.products.filter(r => r.id !== p.id).slice(0, 4);
+      const gallery = [
+        { type: 'image', label: 'PHOTO 01', src: p.img },
+        { type: 'image', label: 'PHOTO 02', src: p.img2 || p.img },
+        { type: 'image', label: 'PHOTO 03', src: p.img3 || p.img },
+        { type: 'video', label: 'VIDEO 01', src: p.vid1 || '', poster: p.img },
+        { type: 'video', label: 'VIDEO 02', src: p.vid2 || '', poster: p.img2 || p.img }
+      ];
+      const jsonLd = JSON.stringify({
+        '@context': 'https://schema.org/',
+        '@type': 'Product',
+        name: p.name,
+        image: [p.img, p.img2 || p.img, p.img3 || p.img],
+        description: p.seoDesc || p.desc,
+        brand: { '@type': 'Brand', name: 'Zaveri Heritage Jaipur' },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: p.baseInr,
+          availability: 'https://schema.org/InStock',
+          url: `https://www.zaveriheritagejaipur.com/products/${slug}.html`
+        }
+      }, null, 2);
+
+      return `<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${(p.seoTitle || p.name + ' | Zaveri Heritage Jaipur').replace(/</g, '&lt;')}</title>
+  <meta name="description" content="${(p.seoDesc || p.desc).replace(/"/g, '&quot;')}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.zaveriheritagejaipur.com/products/${slug}.html" />
+  <meta property="og:title" content="${(p.seoTitle || p.name).replace(/"/g, '&quot;')}" />
+  <meta property="og:description" content="${(p.seoDesc || p.desc).replace(/"/g, '&quot;')}" />
+  <meta property="og:image" content="${p.img}" />
+  <meta property="og:type" content="product" />
+  <script type="application/ld+json">${jsonLd}<\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+  <style>
+    body { background-color: #F8FAFC; color: #0F172A; font-family: 'Inter', sans-serif; }
+    .royal-display { font-family: 'Cinzel', Georgia, serif; }
+    .editorial-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="bg-slate-900 text-slate-200 text-[10px] tracking-[0.18em] uppercase py-2 px-4">
+    <div class="max-w-[1360px] mx-auto flex justify-between items-center">
+      <span>JOHARI BAZAAR JAIPUR • 92.5 STERLING SILVER &amp; 22K GOLD-POLISHED COUTURE</span>
+      <a href="../index.html" class="underline hover:text-white">Full Collection →</a>
+    </div>
+  </div>
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="text-xs uppercase tracking-[0.16em] font-semibold text-slate-700 hover:text-slate-950">← Back to Store</a>
+      <a href="../index.html" class="royal-display text-lg sm:text-xl font-semibold tracking-[0.25em] text-slate-900">ZAVERI JAIPUR</a>
+      <a href="../index.html#b2b-bulk-section" class="text-[10px] uppercase tracking-[0.16em] bg-slate-900 text-white px-4 py-1.5 rounded-full">Bulk Desk</a>
+    </div>
+  </header>
+  <main class="max-w-[1360px] mx-auto w-full px-4 sm:px-8 py-10 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-6 space-y-4">
+        <div id="stage-box" class="aspect-[4/5] rounded-2xl overflow-hidden border border-slate-200 bg-white">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+        </div>
+        <div class="grid grid-cols-5 gap-2.5">
+          ${gallery.map((m, i) => `
+            <button type="button" onclick="selectStageMedia(${i})" class="aspect-square rounded-xl overflow-hidden border border-slate-300 relative bg-slate-100">
+              <img src="${m.poster || m.src}" alt="${m.label}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-1 inset-x-1 bg-slate-900/85 text-white text-[8px] uppercase py-0.5 text-center rounded">${m.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6">
+        <span class="inline-block bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1 rounded-full text-[9px] uppercase tracking-[0.2em] font-semibold">${p.category} • ${p.tag}</span>
+        <h1 class="royal-display text-3xl sm:text-4xl font-medium text-slate-900">${p.name}</h1>
+        <p class="text-xs uppercase tracking-[0.16em] text-slate-500 font-semibold">${p.material}</p>
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-[10px] uppercase text-slate-500">Single Piece (C2C)</p>
+            <p class="text-2xl font-bold text-slate-900 mt-0.5">₹${Number(p.baseInr).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="border-l border-slate-200 pl-4">
+            <p class="text-[10px] uppercase text-slate-600 font-semibold">Wholesale (10+ Pcs)</p>
+            <p class="text-lg font-bold text-slate-900 mt-0.5">₹${Math.round(p.baseInr * 0.85).toLocaleString('en-IN')} / pc</p>
+          </div>
+        </div>
+        <p class="editorial-serif text-xl text-slate-700 leading-relaxed">${p.desc}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a href="../index.html?product=${slug}&mode=C2C" class="bg-slate-900 text-white text-center py-4 px-6 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]">Buy 1 Piece (C2C) →</a>
+          <a href="../index.html?product=${slug}&mode=B2B" class="bg-slate-100 text-slate-900 border border-slate-300 text-center py-4 px-6 rounded-full text-[10px] font-semibold uppercase tracking-[0.2em]">Order Bulk Lot (B2B) →</a>
+        </div>
+      </div>
+    </div>
+    <section class="mt-16 pt-12 border-t border-slate-200">
+      <h2 class="royal-display text-2xl text-slate-900 mb-6">More Handcrafted Pieces</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        ${related.map(r => `
+          <a href="${r.slug || slugify(r.name)}.html" class="bg-white border border-slate-200 rounded-2xl p-3.5 block hover:border-slate-400 transition">
+            <img src="${r.img}" alt="${r.name}" class="w-full aspect-[3/4] object-cover rounded-xl mb-3" />
+            <p class="text-[9px] uppercase text-slate-500 font-semibold">${r.category}</p>
+            <h3 class="editorial-serif text-lg font-semibold text-slate-900">${r.name}</h3>
+            <p class="text-xs font-semibold text-slate-800 mt-1">₹${Number(r.baseInr).toLocaleString('en-IN')}</p>
+          </a>
+        `).join('')}
+      </div>
+    </section>
+  </main>
+  <footer class="bg-slate-900 text-slate-300 py-8 px-6 text-center text-xs">
+    <p class="royal-display tracking-[0.25em] text-white">ZAVERI HERITAGE JAIPUR</p>
+  </footer>
+  <script>
+    const GALLERY = ${JSON.stringify(gallery)};
+    function selectStageMedia(idx) {
+      const m = GALLERY[idx] || GALLERY[0];
+      const box = document.getElementById('stage-box');
+      if (m.type === 'video' && m.src) {
+        box.innerHTML = '<video autoplay loop controls playsinline poster="' + (m.poster || '') + '" class="w-full h-full object-cover bg-black"><source src="' + m.src + '" type="video/mp4" /></video>';
+      } else {
+        box.innerHTML = '<img src="' + m.src + '" alt="" class="w-full h-full object-cover" />';
+      }
+    }
+  <\/script>
+</body>
+</html>`;
+    }
+
+    /* Product CRUD */
+    window.populateCategoryDropdowns = function() {
+      const catSel = document.getElementById('p-category');
+      const parentSel = document.getElementById('subcat-parent-select');
+      const opts = cms.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      if (catSel) catSel.innerHTML = opts;
+      if (parentSel) parentSel.innerHTML = opts;
+      window.populateSubcategoryDropdown();
+    };
+
+    window.populateSubcategoryDropdown = function() {
+      const catName = document.getElementById('p-category')?.value;
+      const subSel = document.getElementById('p-subcategory');
+      if (!subSel) return;
+      const catObj = cms.categories.find(c => c.name === catName);
+      const subs = (catObj && catObj.subcategories) ? catObj.subcategories : [];
+      subSel.innerHTML = subs.length
+        ? subs.map(s => `<option value="${s}">${s}</option>`).join('')
+        : '<option value="General">General</option>';
+    };
+
+    window.saveProductForm = function(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('p-name').value.trim();
+      const slug = slugify(document.getElementById('p-slug').value || name);
+      const prodData = {
+        id: editId ? parseInt(editId, 10) : (cms.products.length ? Math.max(...cms.products.map(p => p.id)) + 1 : 1),
+        slug,
+        name,
+        category: document.getElementById('p-category').value,
+        subcategory: document.getElementById('p-subcategory').value,
+        tag: document.getElementById('p-tag').value,
+        baseInr: parseInt(document.getElementById('p-price').value, 10) || 2500,
+        material: document.getElementById('p-material').value,
+        desc: document.getElementById('p-desc').value,
+        seoTitle: document.getElementById('p-seo-title').value || `${name} | Zaveri Heritage Jaipur`,
+        seoDesc: document.getElementById('p-seo-desc').value || document.getElementById('p-desc').value,
+        img: document.getElementById('p-img1').value,
+        img2: document.getElementById('p-img2').value,
+        img3: document.getElementById('p-img3').value,
+        vid1: document.getElementById('p-vid1').value,
+        vid2: document.getElementById('p-vid2').value
+      };
+
+      if (editId) {
+        const idx = cms.products.findIndex(p => p.id === parseInt(editId, 10));
+        if (idx !== -1) cms.products[idx] = Object.assign({}, cms.products[idx], prodData);
+      } else {
+        cms.products.unshift(prodData);
+      }
+
+      persistCms(editId ? `Updated ${name} & Regenerated products/${slug}.html` : `Created ${name} & Standalone Page products/${slug}.html`);
+      window.resetProductForm();
+      window.renderAdminProducts();
+    };
+
+    window.editProduct = function(id) {
+      const p = cms.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('prod-form-heading').textContent = 'Editing: ' + p.name;
+      document.getElementById('prod-submit-btn').textContent = 'Update Product & Regenerate SEO Page';
+      document.getElementById('edit-prod-id').value = p.id;
+      document.getElementById('p-name').value = p.name;
+      document.getElementById('p-category').value = p.category;
+      window.populateSubcategoryDropdown();
+      if (p.subcategory) document.getElementById('p-subcategory').value = p.subcategory;
+      document.getElementById('p-price').value = p.baseInr;
+      document.getElementById('p-tag').value = p.tag || '';
+      document.getElementById('p-material').value = p.material || '';
+      document.getElementById('p-desc').value = p.desc || '';
+      document.getElementById('p-slug').value = p.slug || slugify(p.name);
+      document.getElementById('p-seo-title').value = p.seoTitle || '';
+      document.getElementById('p-seo-desc').value = p.seoDesc || '';
+      document.getElementById('p-img1').value = p.img || '';
+      document.getElementById('p-img2').value = p.img2 || '';
+      document.getElementById('p-img3').value = p.img3 || '';
+      document.getElementById('p-vid1').value = p.vid1 || '';
+      document.getElementById('p-vid2').value = p.vid2 || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.resetProductForm = function() {
+      document.getElementById('prod-form-heading').textContent = 'Add New Product & Create SEO Page';
+      document.getElementById('prod-submit-btn').textContent = 'Save Product & Generate Standalone HTML Page';
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('p-name').value = '';
+      document.getElementById('p-desc').value = '';
+      document.getElementById('p-slug').value = '';
+      document.getElementById('p-seo-title').value = '';
+      document.getElementById('p-seo-desc').value = '';
+    };
+
+    window.deleteProduct = function(id) {
+      cms.products = cms.products.filter(p => p.id !== id);
+      persistCms('Product Deleted');
+      window.renderAdminProducts();
+    };
+
+    window.inspectProductPageSource = function(id) {
+      const p = cms.products.find(x => x.id === id);
+      if (!p) return;
+      const slug = p.slug || slugify(p.name);
+      const html = buildStandaloneProductHtml(p);
+      document.getElementById('source-modal-title').textContent = `products/${slug}.html — Standalone SEO Page Source`;
+      document.getElementById('source-modal-code').value = html;
+      document.getElementById('source-modal-dl-btn').onclick = () => {
+        const blob = new Blob([html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `${slug}.html`;
+        a.click();
+      };
+      document.getElementById('source-modal').classList.remove('hidden');
+    };
+
+    window.copyModalSource = function() {
+      const ta = document.getElementById('source-modal-code');
+      ta.select();
+      document.execCommand('copy');
+      persistCms('HTML Source Copied to Clipboard');
+    };
+
+    window.renderAdminProducts = function() {
+      document.getElementById('count-products').textContent = cms.products.length;
+      const q = (document.getElementById('admin-prod-search')?.value || '').toLowerCase();
+      const filtered = cms.products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      document.getElementById('admin-products-list').innerHTML = filtered.map(p => {
+        const slug = p.slug || slugify(p.name);
+        return `
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${p.img}" alt="${p.name}" class="w-12 h-14 object-cover rounded-lg border border-slate-300 shrink-0" />
+              <div class="min-w-0">
+                <p class="font-bold text-slate-900 text-xs truncate">${p.name}</p>
+                <p class="text-[11px] text-slate-600">${p.category} • ₹${Number(p.baseInr).toLocaleString('en-IN')}</p>
+                <p class="text-[10px] font-mono text-slate-500 truncate">Page: products/${slug}.html</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="window.editProduct(${p.id})" class="btn-silver px-3 py-1.5 rounded-lg text-[10px] font-semibold">Edit</button>
+              <button type="button" onclick="window.inspectProductPageSource(${p.id})" class="btn-dark px-3 py-1.5 rounded-lg text-[10px] font-semibold">HTML Page</button>
+              <button type="button" onclick="window.deleteProduct(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[10px] font-semibold hover:bg-red-600 hover:text-white transition">Del</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    /* Categories & Subcategories */
+    window.addCategory = function() {
+      const val = document.getElementById('new-cat-name').value.trim();
+      if (!val) return;
+      cms.categories.push({ name: val, subcategories: [] });
+      document.getElementById('new-cat-name').value = '';
+      persistCms('Added Category: ' + val);
+      window.populateCategoryDropdowns();
+      window.renderAdminCategories();
+    };
+
+    window.addSubcategory = function() {
+      const parent = document.getElementById('subcat-parent-select').value;
+      const sub = document.getElementById('new-subcat-name').value.trim();
+      if (!parent || !sub) return;
+      const cat = cms.categories.find(c => c.name === parent);
+      if (cat) {
+        cat.subcategories = cat.subcategories || [];
+        cat.subcategories.push(sub);
+      }
+      document.getElementById('new-subcat-name').value = '';
+      persistCms('Added Subcategory: ' + sub);
+      window.populateCategoryDropdowns();
+      window.renderAdminCategories();
+    };
+
+    window.deleteCategory = function(idx) {
+      cms.categories.splice(idx, 1);
+      persistCms('Removed Category');
+      window.populateCategoryDropdowns();
+      window.renderAdminCategories();
+    };
+
+    window.renderAdminCategories = function() {
+      document.getElementById('admin-categories-list').innerHTML = cms.categories.map((c, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <p class="font-bold text-slate-900 text-xs">${c.name}</p>
+            <p class="text-[11px] text-slate-500 mt-1">Subcategories: ${(c.subcategories && c.subcategories.length) ? c.subcategories.join(', ') : 'None'}</p>
+          </div>
+          <button type="button" onclick="window.deleteCategory(${idx})" class="text-xs text-red-600 hover:underline">Delete</button>
+        </div>
+      `).join('');
+    };
+
+    /* Hero Slider Manager */
+    window.renderAdminSlides = function() {
+      document.getElementById('admin-slides-list').innerHTML = cms.slides.map((s, i) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-slate-900">Slide 0${i + 1} (${s.type.toUpperCase()})</span>
+            <select onchange="cms.slides[${i}].type = this.value; persistCms('Updated Slide Type');" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-[11px]">
+              <option value="image" ${s.type === 'image' ? 'selected' : ''}>Photo</option>
+              <option value="video" ${s.type === 'video' ? 'selected' : ''}>Video (MP4)</option>
+            </select>
+          </div>
+          <input type="text" value="${s.src}" onchange="cms.slides[${i}].src = this.value; persistCms('Updated Slide Media');" placeholder="Image or MP4 URL" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-[11px]" />
+          <input type="text" value="${s.h1}" onchange="cms.slides[${i}].h1 = this.value; persistCms('Updated H1 Heading');" placeholder="First Heading (H1)" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 font-semibold" />
+          <input type="text" value="${s.h2}" onchange="cms.slides[${i}].h2 = this.value; persistCms('Updated H2 Heading');" placeholder="Second Heading (H2)" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5" />
+          <textarea rows="2" onchange="cms.slides[${i}].desc = this.value; persistCms('Updated Slide Description');" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5">${s.desc}</textarea>
+        </div>
+      `).join('');
+    };
+
+    window.addNewHeroSlide = function() {
+      cms.slides.push({
+        type: 'image',
+        src: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=2000&q=90',
+        h1: 'New Jaipur Silver & Couture Collection',
+        h2: 'Handcrafted in Johari Bazaar for India & Worldwide',
+        desc: 'Discover hallmarked 92.5 silver and 22K gold-polished jewellery.'
+      });
+      persistCms('Added New Hero Slide');
+      window.renderAdminSlides();
+    };
+
+    /* Site Content Form */
+    window.loadSiteContentForm = function() {
+      document.getElementById('c-announcement').value = cms.content.announcement || '';
+      document.getElementById('c-brandTitle').value = cms.content.brandTitle || '';
+      document.getElementById('c-collectionHeading').value = cms.content.collectionHeading || '';
+      document.getElementById('c-b2bHeading').value = cms.content.b2bHeading || '';
+      document.getElementById('c-footerAddress').value = cms.content.footerAddress || '';
+      document.getElementById('c-typingAnimation').checked = cms.content.typingAnimation !== false;
+    };
+
+    window.saveSiteContent = function() {
+      cms.content.announcement = document.getElementById('c-announcement').value;
+      cms.content.brandTitle = document.getElementById('c-brandTitle').value;
+      cms.content.collectionHeading = document.getElementById('c-collectionHeading').value;
+      cms.content.b2bHeading = document.getElementById('c-b2bHeading').value;
+      cms.content.footerAddress = document.getElementById('c-footerAddress').value;
+      cms.content.typingAnimation = document.getElementById('c-typingAnimation').checked;
+      persistCms('Saved All Website Text & Heading Settings');
+    };
+
+    /* Download admin.html directly */
+    window.downloadAdminHtml = function() {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'admin.html';
+      a.click();
+      persistCms('Downloaded admin.html');
+    };
+
+    /* Download Complete Multi-Page GitHub Pages .ZIP (index.html + admin.html + products/*.html + sitemap.xml) */
+    window.downloadFullSiteZip = async function() {
+      if (!window.JSZip) return;
+      persistCms('Building Full Multi-Page Website .ZIP...');
+      const zip = new window.JSZip();
+      zip.file('.nojekyll', '');
+      zip.file('admin.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+
+      // Fetch or build index.html with latest CMS data baked in
+      let indexSource = '';
+      try {
+        const res = await fetch('index.html');
+        if (res.ok) indexSource = await res.text();
+      } catch (e) {}
+      if (!indexSource) {
+        indexSource = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Zaveri Heritage Jaipur</title></head><body><script>localStorage.setItem('${STORAGE_KEY}', JSON.stringify(${JSON.stringify(cms)})); window.location.href='products/${cms.products[0].slug}.html';<\/script></body></html>`;
+      }
+      zip.file('index.html', indexSource);
+
+      const prodFolder = zip.folder('products');
+      const sitemapUrls = ['  <url><loc>https://www.zaveriheritagejaipur.com/index.html</loc><priority>1.0</priority></url>'];
+      cms.products.forEach(p => {
+        const slug = p.slug || slugify(p.name);
+        prodFolder.file(`${slug}.html`, buildStandaloneProductHtml(p));
+        sitemapUrls.push(`  <url><loc>https://www.zaveriheritagejaipur.com/products/${slug}.html</loc><priority>0.85</priority></url>`);
+      });
+
+      zip.file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join('\n')}\n</urlset>`);
+      zip.file('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: https://www.zaveriheritagejaipur.com/sitemap.xml\n');
+
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'zaveri-heritage-jaipur-complete-site.zip';
+      a.click();
+      persistCms('Downloaded zaveri-heritage-jaipur-complete-site.zip');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.populateCategoryDropdowns();
+      window.renderAdminProducts();
+      window.renderAdminCategories();
+      window.renderAdminSlides();
+      window.loadSiteContentForm();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
