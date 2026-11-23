@@ -2,15 +2,23 @@
 <html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>ZAVERI HERITAGE JAIPUR | 92.5 Sterling Silver &amp; Gold-Polished Jewellery (C2C &amp; B2B)</title>
   <meta name="description" content="Handcrafted 92.5 sterling silver, 22K gold-polished Kundan, Polki, and artificial couture jewellery from Johari Bazaar, Jaipur. Serving individual buyers (C2C) and global boutiques (B2B)." />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zaveri Heritage Jaipur" />
+  <meta property="og:title" content="ZAVERI HERITAGE JAIPUR | 92.5 Sterling Silver & Gold-Polished Jewellery" />
+  <meta property="og:description" content="Direct Johari Bazaar Jaipur workshop for 92.5 sterling silver & 22K gold-polished bridal and couture jewellery. Single pieces & wholesale bulk." />
   <link id="canonical-link" rel="canonical" href="https://www.zaveriheritagejaipur.com/" />
+  <link rel="alternate" hreflang="en-in" href="https://www.zaveriheritagejaipur.com/?country=IN" />
+  <link rel="alternate" hreflang="en-us" href="https://www.zaveriheritagejaipur.com/?country=US" />
+  <link rel="alternate" hreflang="en-gb" href="https://www.zaveriheritagejaipur.com/?country=UK" />
+  <link rel="alternate" hreflang="x-default" href="https://www.zaveriheritagejaipur.com/" />
   <script id="dynamic-json-ld" type="application/ld+json">{}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -37,6 +45,16 @@
     };
   </script>
   <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background-color: #F8FAFC;
       color: #0F172A;
@@ -44,14 +62,22 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+
+    /* Prevent iOS Safari zoom on input focus */
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
     .royal-display { font-family: 'Cinzel', Georgia, serif; }
     .editorial-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     /* Frosted Sterling Silver Header */
     .silver-glass-header {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
       border-bottom: 1px solid #E2E8F0;
       box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
@@ -61,54 +87,140 @@
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 18px;
+      will-change: transform;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
     }
-    .silver-hover-card:hover {
-      transform: translateY(-5px);
-      border-color: #94A3B8;
-      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.12);
+    @media (hover: hover) {
+      .silver-hover-card:hover {
+        transform: translateY(-5px);
+        border-color: #94A3B8;
+        box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.12);
+      }
     }
 
-    .btn-silver-primary {
+    /* ============================================================
+       REALISTIC 3D INFLATED BALLOON & BUBBLE BUTTON SYSTEM
+       Matched strictly to Zaveri Obsidian (#0F172A) & Silver (#F1F5F9)
+       ============================================================ */
+    .btn-silver-primary,
+    .btn-silver-secondary,
+    .category-pill,
+    .balloon-theme-dark,
+    .balloon-theme-silver {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
-      color: #F8FAFC;
-      border: 1px solid #334155;
       border-radius: 9999px;
-      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-    }
-    .btn-silver-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.28);
-      border-color: #64748B;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transform-origin: center center;
+      will-change: transform;
+      --mx: 50%;
+      --my: 35%;
+      --poke: 0;
     }
 
-    .btn-silver-secondary {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+    /* Dark Obsidian Inflated Balloon */
+    .btn-silver-primary,
+    .balloon-theme-dark,
+    .category-pill.active {
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, calc(0.28 + var(--poke) * 0.22)) 0%, rgba(148, 163, 184, 0.08) 38%, transparent 66%),
+        radial-gradient(120% 95% at 50% 10%, #475569 0%, #1E293B 42%, #0F172A 82%, #020617 100%);
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        0 10px 22px -6px rgba(15, 23, 42, 0.38),
+        inset 0 3px 6px rgba(255, 255, 255, 0.34),
+        inset 0 -5px 10px rgba(2, 6, 23, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Sterling Silver Inflated Balloon */
+    .btn-silver-secondary,
+    .balloon-theme-silver,
+    .category-pill:not(.active) {
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.45) 42%, transparent 70%),
+        radial-gradient(120% 95% at 50% 10%, #FFFFFF 0%, #F1F5F9 52%, #E2E8F0 86%, #CBD5E1 100%);
       color: #0F172A;
       border: 1px solid #CBD5E1;
-      border-radius: 9999px;
-      transition: all 0.28s ease;
-    }
-    .btn-silver-secondary:hover {
-      transform: translateY(-2px);
-      background: #E2E8F0;
-      border-color: #64748B;
-      box-shadow: 0 10px 20px -6px rgba(100, 116, 139, 0.2);
+      box-shadow:
+        0 8px 18px -6px rgba(15, 23, 42, 0.14),
+        inset 0 3px 5px rgba(255, 255, 255, 0.98),
+        inset 0 -4px 8px rgba(100, 116, 139, 0.26);
     }
 
-    .category-pill {
-      transition: all 0.25s ease;
+    /* Glossy Top Balloon Specular Rim */
+    .btn-silver-primary::before,
+    .btn-silver-secondary::before,
+    .category-pill::before,
+    .balloon-theme-dark::before,
+    .balloon-theme-silver::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 10%;
+      right: 10%;
+      height: 44%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
     }
-    .category-pill:hover {
-      transform: translateY(-2px);
-      border-color: #475569;
+
+    .btn-silver-secondary::before,
+    .balloon-theme-silver::before,
+    .category-pill:not(.active)::before {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
     }
-    .category-pill.active {
-      background: #0F172A;
-      color: #FFFFFF;
-      border-color: #0F172A;
+
+    /* Cursor/Finger Bubble Dimple Dent */
+    .btn-silver-primary::after,
+    .btn-silver-secondary::after,
+    .category-pill::after,
+    .balloon-theme-dark::after,
+    .balloon-theme-silver::after {
+      content: '';
+      position: absolute;
+      left: var(--mx);
+      top: var(--my);
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%) scale(calc(0.35 + var(--poke) * 0.95));
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.24) 0%, rgba(255, 255, 255, 0.25) 55%, transparent 75%);
+      opacity: var(--poke);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.16s ease;
+    }
+
+    .btn-silver-primary > *,
+    .btn-silver-secondary > *,
+    .category-pill > *,
+    .balloon-theme-dark > *,
+    .balloon-theme-silver > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Real 3D WebGL Balloon Wrapper for Hero/Header Highlights */
+    .balloon-webgl-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 158px;
+      height: 54px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .balloon-webgl-pill canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
     }
 
     .slider-track {
@@ -130,7 +242,7 @@
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
-  
+
     /* 3D Search Bar & 3D Luxury Girls Handbag Icon */
     .search-3d-bar {
       background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
@@ -164,9 +276,6 @@
     .bag-3d-btn:hover {
       transform: translateY(-2px) scale(1.02);
       border-color: #475569;
-      box-shadow:
-        0 14px 26px -6px rgba(15, 23, 42, 0.22),
-        inset 0 2px 4px rgba(255, 255, 255, 1);
     }
     .bag-3d-purse-svg {
       filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.28));
@@ -176,7 +285,63 @@
       transform: rotate(-6deg) scale(1.08);
     }
 
-  
+    /* ============================================================
+       SPOTLIGHT BEAM NAVIGATION DOCK (Hover & Tap Slide Glow)
+       ============================================================ */
+    .spotlight-nav-shell {
+      position: relative;
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow:
+        0 16px 36px -8px rgba(15, 23, 42, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .spotlight-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 6px 9px;
+      color: #94A3B8;
+      transition: color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      cursor: pointer;
+    }
+    .spotlight-nav-btn:hover,
+    .spotlight-nav-btn.active {
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .spotlight-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20%;
+      height: 100%;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .spotlight-bar {
+      width: 34px;
+      height: 3.5px;
+      margin: 0 auto;
+      border-radius: 0 0 999px 999px;
+      background: #F8FAFC;
+      box-shadow: 0 0 12px 2px rgba(248, 250, 252, 0.85);
+    }
+    .spotlight-beam {
+      width: 68px;
+      height: 54px;
+      margin: 0 auto;
+      clip-path: polygon(26% 0, 74% 0, 98% 100%, 2% 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.28) 0%, rgba(203, 213, 225, 0.08) 60%, rgba(15, 23, 42, 0) 100%);
+      filter: blur(2px);
+    }
+
     @keyframes waPulsePop {
       0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 12px 26px -4px rgba(15, 23, 42, 0.28); }
       50% { transform: translateY(-4px) scale(1.04); box-shadow: 0 18px 32px -4px rgba(15, 23, 42, 0.40); }
@@ -185,7 +350,6 @@
       animation: waPulsePop 2.8s ease-in-out infinite;
     }
 
-  
     @keyframes popperBounce {
       0% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
       60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
@@ -194,20 +358,19 @@
     .cute-popper-badge {
       animation: popperBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-pearl text-obsidian pb-16 lg:pb-0">
+<body class="min-h-screen flex flex-col bg-pearl text-obsidian pb-24 lg:pb-0">
 
-  <!-- 1. TOP ANNOUNCEMENT BAR (NO ADMIN LINK ON PUBLIC STOREFRONT) -->
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
   <div class="bg-obsidian text-slate-200 text-[10px] tracking-[0.16em] uppercase py-2 px-4 border-b border-slate-800">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-        <span id="announcement-text">JAIPUR ATELIER DIRECT • 92.5 STERLING SILVER & 22K GOLD-POLISHED COUTURE • PAN-INDIA & WORLDWIDE INSURED SHIPPING</span>
+        <span id="announcement-text">JAIPUR ATELIER DIRECT • 92.5 STERLING SILVER &amp; 22K GOLD-POLISHED COUTURE • PAN-INDIA &amp; WORLDWIDE INSURED SHIPPING</span>
       </div>
       <div class="flex items-center gap-3 sm:gap-4 text-[10px] text-slate-300">
-        <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="bg-slate-800 border border-slate-600 px-3 py-0.5 rounded-full hover:bg-white hover:text-obsidian transition uppercase font-medium">Bulk / B2B Desk</button>
+        <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="balloon-theme-dark px-3.5 py-1 text-[10px] uppercase font-medium"><span>Bulk / B2B Desk</span></button>
         <span class="opacity-40 hidden sm:inline">|</span>
         <button type="button" onclick="window.switchMainView('orders')" class="hover:text-white transition uppercase">Track Parcel</button>
       </div>
@@ -220,12 +383,13 @@
       <div class="flex items-center justify-between gap-3 h-20">
         <!-- Left Menu & Links -->
         <div class="flex items-center gap-3 shrink-0">
-          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="w-10 h-10 rounded-full bg-silverMist border border-slate-300 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition shrink-0">
+          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="balloon-theme-silver w-10 h-10 flex items-center justify-center shrink-0">
             <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]"></i>
           </button>
           <nav class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-[0.14em] font-medium text-slate-700 whitespace-nowrap">
             <button type="button" onclick="window.filterAndJump('All')" class="hover:text-obsidian transition">Collection</button>
             <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="hover:text-obsidian transition">Bulk</button>
+            <button type="button" onclick="window.openModal('quick-enquiry-modal')" class="hover:text-obsidian transition">Enquiry</button>
             <button type="button" onclick="window.navigateToSection('craft-faq-section')" class="hover:text-obsidian transition">Care</button>
           </nav>
         </div>
@@ -234,14 +398,14 @@
         <div class="text-center shrink-0">
           <button type="button" onclick="window.switchMainView('storefront')" class="inline-flex flex-col items-center group">
             <span id="header-brand-title" class="royal-display text-lg sm:text-2xl font-semibold tracking-[0.24em] uppercase text-obsidian group-hover:text-slate-600 transition whitespace-nowrap">ZAVERI</span>
-            <span id="header-brand-sub" class="text-[7px] sm:text-[8px] tracking-[0.24em] uppercase text-silverSlate font-medium mt-0.5 whitespace-nowrap">JAIPUR • 92.5 SILVER & COUTURE</span>
+            <span id="header-brand-sub" class="text-[7px] sm:text-[8px] tracking-[0.24em] uppercase text-silverSlate font-medium mt-0.5 whitespace-nowrap">JAIPUR • 92.5 SILVER &amp; COUTURE</span>
           </button>
         </div>
 
         <!-- Right Controls: Long 3D Search Bar + Currency + Saved + 3D Girls Luxury Handbag -->
         <div class="flex items-center justify-end gap-2 sm:gap-2.5 text-[11px] shrink-0">
           <div class="hidden 2xl:flex items-center bg-silverMist border border-slate-300 rounded-full p-0.5 text-[9px] uppercase tracking-wider shrink-0 whitespace-nowrap">
-            <button type="button" id="mode-btn-c2c" onclick="window.setCommerceMode('C2C')" class="px-3 py-1.5 rounded-full bg-obsidian text-white font-semibold transition whitespace-nowrap">Retail (1 Pc)</button>
+            <button type="button" id="mode-btn-c2c" onclick="window.setCommerceMode('C2C')" class="btn-silver-primary px-3 py-1.5 text-[9px] font-semibold whitespace-nowrap"><span>Retail (1 Pc)</span></button>
             <button type="button" id="mode-btn-b2b" onclick="window.setCommerceMode('B2B')" class="px-3 py-1.5 rounded-full text-slate-700 hover:text-obsidian font-semibold transition whitespace-nowrap">Bulk (-35%)</button>
           </div>
 
@@ -272,7 +436,7 @@
           </select>
 
           <button type="button" onclick="window.toggleDrawer('wishlist-drawer', true)" aria-label="Saved"
-            class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 h-10 rounded-full bg-silverMist border border-slate-300 text-obsidian hover:bg-obsidian hover:text-white transition shrink-0 whitespace-nowrap">
+            class="balloon-theme-silver hidden sm:inline-flex items-center justify-center gap-1.5 px-3.5 h-10 shrink-0 whitespace-nowrap">
             <i data-lucide="heart" class="w-3.5 h-3.5 stroke-[1.8]"></i>
             <span id="wishlist-count-badge" class="text-[11px] font-bold">0</span>
           </button>
@@ -281,7 +445,6 @@
           <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" aria-label="Luxury Shopping Handbag"
             class="bag-3d-btn relative inline-flex items-center gap-2 pl-2.5 pr-3.5 h-10 shrink-0 whitespace-nowrap group">
             <span class="relative flex items-center justify-center">
-              <!-- Realistic 3D Illustrated Luxury Girls Tote Handbag SVG -->
               <svg class="bag-3d-purse-svg w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="purseBody" x1="12" y1="22" x2="52" y2="58" gradientUnits="userSpaceOnUse">
@@ -299,16 +462,11 @@
                     <stop offset="100%" stop-color="#64748B"/>
                   </linearGradient>
                 </defs>
-                <!-- Curved Arch Handle -->
                 <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
                 <path d="M23.5 22V17C23.5 12.306 27.306 8.5 32 8.5C36.694 8.5 40.5 12.306 40.5 17V22" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
-                <!-- 3D Trapezoid Luxury Handbag Body -->
                 <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="url(#purseBody)"/>
-                <!-- Side Gusset 3D Shading -->
                 <path d="M51 24L55 52C55.2 53.8 54 55.6 52.3 56.4L49.5 22.5L51 24Z" fill="#020617" fill-opacity="0.65"/>
-                <!-- Top Structured Flap -->
                 <path d="M13 23.5C13 22.1 14.1 21 15.5 21H48.5C49.9 21 51 22.1 51 23.5L49 33.5C48.7 35 47.4 36 45.9 36H18.1C16.6 36 15.3 35 15 33.5L13 23.5Z" fill="url(#purseFlap)"/>
-                <!-- Metallic Silver Turn-Lock Clasp -->
                 <rect x="27" y="31" width="10" height="8" rx="2.5" fill="url(#silverClasp)"/>
                 <circle cx="32" cy="35" r="1.6" fill="#0F172A"/>
               </svg>
@@ -320,7 +478,7 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (No Admin Link) -->
+    <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-menu" class="hidden bg-white border-b border-slate-200 px-6 py-6 shadow-xl">
       <div class="max-w-3xl mx-auto space-y-4">
         <button type="button" onclick="window.toggleMobileNav(); window.openModal('search-modal');"
@@ -331,14 +489,14 @@
           <span class="text-xs font-medium">Search 92.5 Silver, Chokers, Rings, Chandbalis...</span>
         </button>
         <div class="flex items-center justify-center bg-silverMist border border-slate-300 rounded-full p-1 text-[10px] uppercase tracking-widest max-w-sm mx-auto">
-          <button type="button" id="mob-mode-c2c" onclick="window.setCommerceMode('C2C')" class="flex-1 py-1.5 rounded-full bg-obsidian text-white font-semibold transition">Retail (1 Pc)</button>
+          <button type="button" id="mob-mode-c2c" onclick="window.setCommerceMode('C2C')" class="btn-silver-primary flex-1 py-1.5 text-[10px] font-semibold transition"><span>Retail (1 Pc)</span></button>
           <button type="button" id="mob-mode-b2b" onclick="window.setCommerceMode('B2B')" class="flex-1 py-1.5 rounded-full text-slate-700 font-semibold transition">Bulk (-35%)</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs uppercase tracking-[0.15em] text-obsidian">
-          <button type="button" onclick="window.filterAndJump('All'); window.toggleMobileNav();" class="text-left py-2.5 px-4 rounded-xl bg-silverMist border border-slate-200 hover:border-slate-500">All Jewellery</button>
-          <button type="button" onclick="window.navigateToSection('b2b-bulk-section'); window.toggleMobileNav();" class="text-left py-2.5 px-4 rounded-xl bg-silverMist border border-slate-200 hover:border-slate-500 font-semibold">Wholesale &amp; Bulk Desk</button>
-          <button type="button" onclick="window.navigateToSection('craft-faq-section'); window.toggleMobileNav();" class="text-left py-2.5 px-4 rounded-xl bg-silverMist border border-slate-200 hover:border-slate-500">Silver &amp; Polish Care</button>
-          <button type="button" onclick="window.switchMainView('orders'); window.toggleMobileNav();" class="text-left py-2.5 px-4 rounded-xl bg-silverMist border border-slate-200 hover:border-slate-500">Track Parcel</button>
+          <button type="button" onclick="window.filterAndJump('All'); window.toggleMobileNav();" class="btn-silver-secondary text-left py-2.5 px-4"><span>All Jewellery</span></button>
+          <button type="button" onclick="window.navigateToSection('b2b-bulk-section'); window.toggleMobileNav();" class="btn-silver-secondary text-left py-2.5 px-4 font-semibold"><span>Wholesale &amp; Bulk Desk</span></button>
+          <button type="button" onclick="window.openModal('quick-enquiry-modal'); window.toggleMobileNav();" class="btn-silver-secondary text-left py-2.5 px-4 font-semibold"><span>Quick Enquiry</span></button>
+          <button type="button" onclick="window.switchMainView('orders'); window.toggleMobileNav();" class="btn-silver-secondary text-left py-2.5 px-4"><span>Track Parcel</span></button>
         </div>
       </div>
     </div>
@@ -349,15 +507,15 @@
   <!-- ===================================================================== -->
   <main id="view-storefront" class="flex-1">
 
-    <!-- 3. CLEAN FULL-WIDTH HOME SLIDER (NO CLUTTER OVERLAYS) -->
-    <section id="hero-slider-wrapper" class="relative w-full h-[54vh] sm:h-[68vh] lg:h-[76vh] bg-slate-200 overflow-hidden border-b border-slate-200 group">
+    <!-- 3. CLEAN FULL-WIDTH HOME SLIDER (TOUCH SWIPE SUPPORTED) -->
+    <section id="hero-slider-wrapper" class="relative w-full h-[52vh] sm:h-[68vh] lg:h-[76vh] bg-slate-200 overflow-hidden border-b border-slate-200 group">
       <div id="hero-slides-container" class="w-full h-full relative"></div>
 
-      <!-- Minimal Arrows -->
-      <button type="button" onclick="window.prevHeroSlide()" aria-label="Previous Slide" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 backdrop-blur-md border border-slate-300 text-obsidian flex items-center justify-center hover:bg-obsidian hover:text-white transition shadow-md">
+      <!-- Minimal Balloon Arrows -->
+      <button type="button" onclick="window.prevHeroSlide()" aria-label="Previous Slide" class="balloon-theme-silver absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center">
         <i data-lucide="chevron-left" class="w-5 h-5"></i>
       </button>
-      <button type="button" onclick="window.nextHeroSlide()" aria-label="Next Slide" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/85 backdrop-blur-md border border-slate-300 text-obsidian flex items-center justify-center hover:bg-obsidian hover:text-white transition shadow-md">
+      <button type="button" onclick="window.nextHeroSlide()" aria-label="Next Slide" class="balloon-theme-silver absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center">
         <i data-lucide="chevron-right" class="w-5 h-5"></i>
       </button>
 
@@ -365,26 +523,26 @@
       <div id="hero-dots-bar" class="absolute bottom-5 inset-x-0 z-20 flex justify-center gap-2"></div>
     </section>
 
-    <!-- 4. STRUCTURED H1 & H2 EDITORIAL SECTION BELOW SLIDER (SLOW TYPEWRITER ANIMATION) -->
-    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-12 pb-10 border-b border-slate-200">
+    <!-- 4. STRUCTURED H1 & H2 EDITORIAL SECTION BELOW SLIDER -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-10 sm:pt-12 pb-10 border-b border-slate-200">
       <div class="max-w-4xl space-y-4">
         <p class="text-[10px] uppercase tracking-[0.26em] text-silverSlate font-semibold">JOHARI BAZAAR, JAIPUR • EST. ATELIER</p>
         <h1 id="hero-below-h1" class="royal-display text-2xl sm:text-4xl lg:text-5xl font-medium text-obsidian leading-tight">
-          Handcrafted 92.5 Silver & Gold-Polished Jewellery from Jaipur
+          Handcrafted 92.5 Silver &amp; Gold-Polished Jewellery from Jaipur
         </h1>
         <h2 id="hero-below-h2" class="editorial-serif text-xl sm:text-2xl lg:text-3xl text-slate-700 font-normal leading-snug">
-          Designed in Johari Bazaar for Retail Collectors & Global Boutiques
+          Designed in Johari Bazaar for Retail Collectors &amp; Global Boutiques
         </h2>
         <p id="hero-below-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
           Explore heirloom Kundan chokers, hallmarked 92.5 silver rings, and artificial couture sets crafted by third-generation Jaipur artisans with unedited daylight videos and insured worldwide shipping.
         </p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button type="button" onclick="window.navigateToSection('catalog-grid-section')" class="btn-silver-primary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2">
-            <span>Browse Collection</span>
-            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
-          </button>
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="btn-silver-secondary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em]">
-            Wholesale &amp; Bulk Rates
+            <span>Wholesale &amp; Bulk Rates</span>
+          </button>
+          <button type="button" onclick="window.openModal('quick-enquiry-modal')" class="btn-silver-primary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2">
+            <span>Quick Enquiry</span>
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           </button>
         </div>
       </div>
@@ -414,73 +572,73 @@
       </div>
     </section>
 
-    <!-- 5. PRODUCT COLLECTION GRID (3 PHOTOS + 2 VIDEOS + 360° 3D + DEDICATED PAGE LINK) -->
-    <section id="catalog-grid-section" class="py-16 px-4 sm:px-8 max-w-[1440px] mx-auto">
-      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+    <!-- 5. PRODUCT COLLECTION GRID (CATEGORIES + SUBCATEGORIES + LOW TO HIGH SORTING + 2-COL MOBILE) -->
+    <section id="catalog-grid-section" class="py-12 sm:py-16 px-4 sm:px-8 max-w-[1440px] mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
         <p id="collection-eyebrow" class="text-[10px] uppercase tracking-[0.26em] text-silverSlate font-semibold">CURATED JAIPUR WORKSHOP COLLECTION</p>
-        <h2 id="collection-heading" class="royal-display text-3xl sm:text-4xl font-medium text-obsidian">Explore Our Handcrafted Jewellery</h2>
-        <p id="collection-sub" class="text-sm sm:text-base text-slate-600">Switch between 3 studio photos and 2 unedited workshop videos on every piece, inspect the 360° 3D view, or open any product's dedicated page.</p>
+        <h2 id="collection-heading" class="royal-display text-2xl sm:text-4xl font-medium text-obsidian">Explore Our Handcrafted Jewellery</h2>
+        <p id="collection-sub" class="text-xs sm:text-base text-slate-600">Switch between 3 studio photos and 2 unedited workshop videos on every piece, inspect the 360° 3D view, or open any product's dedicated page.</p>
 
         <div class="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-full p-1 mt-2 shadow-sm">
-          <button type="button" id="grid-mode-c2c" onclick="window.setCommerceMode('C2C')" class="px-5 py-2 rounded-full bg-obsidian text-white text-[10px] uppercase tracking-[0.16em] font-semibold transition">
-            Retail Price (1 Pc)
+          <button type="button" id="grid-mode-c2c" onclick="window.setCommerceMode('C2C')" class="btn-silver-primary px-4 sm:px-5 py-2 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold transition">
+            <span>Retail Price (1 Pc)</span>
           </button>
-          <button type="button" id="grid-mode-b2b" onclick="window.setCommerceMode('B2B')" class="px-5 py-2 rounded-full text-slate-700 text-[10px] uppercase tracking-[0.16em] font-semibold hover:text-obsidian transition">
+          <button type="button" id="grid-mode-b2b" onclick="window.setCommerceMode('B2B')" class="px-4 sm:px-5 py-2 rounded-full text-slate-700 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] font-semibold hover:text-obsidian transition">
             Wholesale Bulk (10+ Pcs • -15% to -35%)
           </button>
         </div>
       </div>
 
-      <!-- Category & Subcategory Filter Bars -->
-      <div class="space-y-3 pb-6 border-b border-slate-200 mb-8">
+      <!-- Category & Subcategory Filter Bars + Low to High Sort -->
+      <div class="space-y-3 pb-6 border-b border-slate-200 mb-6 sm:mb-8">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div id="category-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+          <div id="category-filter-bar" class="slider-track flex items-center gap-2 overflow-x-auto lg:flex-wrap pb-1 lg:pb-0"></div>
           <div class="flex items-center justify-between lg:justify-end gap-3 text-[11px] uppercase tracking-[0.15em] text-slate-600">
             <div>Showing <span id="visible-product-count" class="text-obsidian font-semibold">12</span> Pieces</div>
-            <select id="sort-select" onchange="window.renderProductGrid()" class="bg-white border border-slate-300 rounded-full px-4 py-1.5 text-obsidian text-[11px] uppercase tracking-wider focus:outline-none cursor-pointer">
-              <option value="featured">Featured</option>
+            <select id="sort-select" onchange="window.renderProductGrid()" aria-label="Sort Products" class="bg-white border border-slate-300 rounded-full px-4 py-2 text-obsidian text-[11px] font-medium uppercase tracking-wider focus:outline-none cursor-pointer shadow-sm">
+              <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
               <option value="newest">Newest Arrivals</option>
             </select>
           </div>
         </div>
-        <div id="subcategory-filter-bar" class="hidden flex-wrap items-center gap-2 pt-1"></div>
+        <div id="subcategory-filter-bar" class="hidden slider-track items-center gap-2 overflow-x-auto lg:flex-wrap pt-1"></div>
       </div>
 
-      <!-- Product Grid -->
-      <div id="product-grid-container" class="slider-track flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-6 lg:pb-0"></div>
+      <!-- Responsive 2-Column Mobile / 4-Column Desktop Product Grid -->
+      <div id="product-grid-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6"></div>
     </section>
 
     <!-- 6. WHOLESALE & BULK ORDER CALCULATOR -->
-    <section id="b2b-bulk-section" class="py-12 px-4 sm:px-8 max-w-[1440px] mx-auto">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 lg:p-12 shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <section id="b2b-bulk-section" class="py-10 sm:py-12 px-4 sm:px-8 max-w-[1440px] mx-auto">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div class="lg:col-span-6 space-y-5">
-            <span id="b2b-eyebrow" class="inline-block bg-silverMist text-obsidian border border-slate-300 px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold">BOUTIQUE & WEDDING WHOLESALE DESK</span>
-            <h2 id="b2b-heading" class="royal-display text-2xl sm:text-4xl font-medium text-obsidian leading-tight">Direct Workshop Pricing for Bulk & Boutique Orders</h2>
+            <span id="b2b-eyebrow" class="inline-block bg-silverMist text-obsidian border border-slate-300 px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold">BOUTIQUE &amp; WEDDING WHOLESALE DESK</span>
+            <h2 id="b2b-heading" class="royal-display text-2xl sm:text-4xl font-medium text-obsidian leading-tight">Direct Workshop Pricing for Bulk &amp; Boutique Orders</h2>
             <p id="b2b-sub" class="text-sm sm:text-base text-slate-600 leading-relaxed">Order single pieces for personal wear or mix 10 to 500+ units across categories for automatic 15%–35% wholesale pricing and custom branding.</p>
 
-            <div class="grid grid-cols-3 gap-3.5 pt-2">
-              <div class="silver-hover-card bg-silverMist p-4 text-center">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 pt-2">
+              <div class="silver-hover-card bg-silverMist p-3.5 sm:p-4 text-center">
                 <p class="text-[9px] uppercase tracking-widest text-slate-500">10–24 PCS</p>
-                <p class="royal-display text-xl sm:text-2xl font-bold text-obsidian mt-1">15% OFF</p>
+                <p class="royal-display text-lg sm:text-2xl font-bold text-obsidian mt-1">15% OFF</p>
                 <p class="text-[10px] text-slate-600 mt-0.5">Boutique Starter</p>
               </div>
-              <div class="silver-hover-card bg-silverMist p-4 text-center">
+              <div class="silver-hover-card bg-silverMist p-3.5 sm:p-4 text-center">
                 <p class="text-[9px] uppercase tracking-widest text-slate-500">25–49 PCS</p>
-                <p class="royal-display text-xl sm:text-2xl font-bold text-obsidian mt-1">25% OFF</p>
+                <p class="royal-display text-lg sm:text-2xl font-bold text-obsidian mt-1">25% OFF</p>
                 <p class="text-[10px] text-slate-600 mt-0.5">Showroom Partner</p>
               </div>
-              <div class="silver-hover-card bg-obsidian text-white p-4 text-center">
+              <div class="silver-hover-card bg-obsidian text-white p-3.5 sm:p-4 text-center">
                 <p class="text-[9px] uppercase tracking-widest text-slate-300">50+ PCS</p>
-                <p class="royal-display text-xl sm:text-2xl font-bold text-white mt-1">35% OFF</p>
+                <p class="royal-display text-lg sm:text-2xl font-bold text-white mt-1">35% OFF</p>
                 <p class="text-[10px] text-slate-300 mt-0.5">Export Lot</p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-6 bg-silverMist border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="lg:col-span-6 bg-silverMist border border-slate-200 rounded-2xl p-5 sm:p-8 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
               <h3 class="royal-display text-sm uppercase tracking-[0.18em] font-semibold text-obsidian">Live Bulk Lot Estimator</h3>
               <span class="text-[10px] uppercase tracking-widest text-slate-600 font-semibold">Auto-Applies in Bag</span>
@@ -509,16 +667,63 @@
             </div>
 
             <button type="button" onclick="window.addBulkLotToCoffret()" class="btn-silver-primary w-full py-3.5 px-5 text-[10px] font-bold uppercase tracking-[0.2em]">
-              Add Bulk Lot to Bag
+              <span>Add Bulk Lot to Bag</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. SILVER & POLISH CARE GUIDE -->
-    <section id="craft-faq-section" class="py-12 px-4 sm:px-8 max-w-[1440px] mx-auto">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+    <!-- 7. DIRECT ENQUIRY & SILVER CARE SECTION -->
+    <section id="craft-faq-section" class="py-10 sm:py-12 px-4 sm:px-8 max-w-[1440px] mx-auto space-y-8">
+      <!-- Direct Customer Enquiry Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-block bg-silverMist border border-slate-300 text-obsidian px-3 py-1 rounded-full text-[9px] uppercase tracking-[0.2em] font-semibold">JAIPUR ATELIER CONCIERGE</span>
+            <h2 class="royal-display text-2xl sm:text-3xl font-medium text-obsidian">Custom Design &amp; Direct Enquiry</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Need a live video call from Johari Bazaar, custom stone colors, or bridal/wholesale pricing? Fill out the form and your details reach our Jaipur team immediately.
+            </p>
+          </div>
+          <form onsubmit="window.handleDirectEnquirySubmit(event, 'Section')" class="lg:col-span-7 bg-silverMist border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3.5 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Your Name *</label>
+                <input type="text" id="sec-enq-name" required placeholder="Full Name" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+              </div>
+              <div>
+                <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">WhatsApp / Mobile Number *</label>
+                <input type="tel" id="sec-enq-mobile" required placeholder="+91 98XXXXXXXX" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">City / Country *</label>
+                <input type="text" id="sec-enq-city" required placeholder="e.g. Jaipur, Delhi, Mumbai, USA" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+              </div>
+              <div>
+                <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Requirement Type</label>
+                <select id="sec-enq-type" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian">
+                  <option value="Single Piece / Bridal Purchase">Single Piece / Bridal Purchase</option>
+                  <option value="Wholesale / Boutique Bulk (10+ Pcs)">Wholesale / Boutique Bulk (10+ Pcs)</option>
+                  <option value="Custom Polish / Stone Customization">Custom Polish / Stone Customization</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Message / Product Name</label>
+              <input type="text" id="sec-enq-msg" placeholder="Tell us which piece or design you are looking for..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+            </div>
+            <button type="submit" class="btn-silver-primary w-full py-3.5 px-6 text-[11px] font-bold uppercase tracking-[0.2em]">
+              <span>Send Enquiry</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Silver & Polish Care Guide -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
         <div class="pb-6 border-b border-slate-200">
           <p class="text-[10px] uppercase tracking-[0.24em] text-silverSlate font-semibold">CARE &amp; BUYER INFORMATION</p>
           <h2 class="royal-display text-2xl sm:text-3xl font-medium text-obsidian mt-1">Silver Care, Shipping &amp; Custom Orders</h2>
@@ -560,7 +765,7 @@
         <h1 class="royal-display text-3xl text-obsidian mt-1">Track Your Shipment</h1>
       </div>
       <button type="button" onclick="window.switchMainView('storefront')" class="btn-silver-secondary px-6 py-2.5 text-[11px] uppercase tracking-[0.16em]">
-        ← Return to Store
+        <span>← Return to Store</span>
       </button>
     </div>
 
@@ -568,7 +773,7 @@
       <form onsubmit="window.handleTrackOrder(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <input type="text" id="track-order-id" value="ZHJ-2026-8841" placeholder="Order ID" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" required />
         <input type="email" id="track-order-email" value="client@zaverijaipur.com" placeholder="Email Address" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" required />
-        <button type="submit" class="btn-silver-primary py-3 px-6 text-[11px] uppercase tracking-[0.18em]">Locate Parcel</button>
+        <button type="submit" class="btn-silver-primary py-3 px-6 text-[11px] uppercase tracking-[0.18em]"><span>Locate Parcel</span></button>
       </form>
     </div>
 
@@ -593,20 +798,20 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CLEAN ALIGNED FOOTER (NO PUBLIC ADMIN LINK)                           -->
+  <!-- CLEAN ALIGNED FOOTER                                                  -->
   <!-- ===================================================================== -->
-  <footer class="bg-silverMist border-t border-slate-200 text-obsidian mt-16">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+  <footer class="bg-silverMist border-t border-slate-200 text-obsidian mt-14">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
       <div class="md:col-span-5 space-y-4">
         <p class="royal-display text-xl font-semibold tracking-[0.24em] uppercase text-obsidian">ZAVERI HERITAGE</p>
         <p id="footer-address-text" class="text-xs text-slate-600 leading-relaxed max-w-sm">
-          42 Johari Bazaar, Jaipur 302003, Rajasthan, India. Direct manufacturer of 92.5 Sterling Silver, 22K Gold-Polished & Artificial Couture Jewellery.
+          42 Johari Bazaar, Jaipur 302003, Rajasthan, India. Direct manufacturer of 92.5 Sterling Silver, 22K Gold-Polished &amp; Artificial Couture Jewellery.
         </p>
         <form onsubmit="window.handleCatalogWhatsAppJoin(event)" class="pt-2 flex items-center max-w-sm p-1 rounded-full border border-slate-300 bg-white shadow-sm focus-within:border-obsidian transition">
           <span class="pl-3 pr-1 text-[11px] font-semibold text-slate-500 select-none shrink-0">+91</span>
           <input type="tel" id="footer-wa-input" required placeholder="WhatsApp Number..." class="flex-1 bg-transparent px-1.5 py-1.5 text-[11px] text-obsidian placeholder-slate-400 focus:outline-none min-w-0" />
           <button type="submit" class="btn-silver-primary px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 shadow-sm">
-            Contact on WhatsApp
+            <span>Contact on WhatsApp</span>
           </button>
         </form>
       </div>
@@ -620,6 +825,7 @@
         <p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-semibold">CUSTOMER CARE</p>
         <ul class="space-y-2 text-slate-700">
           <li><button type="button" onclick="window.switchMainView('orders')" class="text-left block w-full hover:text-obsidian transition">Track Shipment</button></li>
+          <li><button type="button" onclick="window.openModal('quick-enquiry-modal')" class="text-left block w-full hover:text-obsidian transition">Direct Enquiry</button></li>
           <li><button type="button" onclick="window.openModal('currency-explainer-modal')" class="text-left block w-full hover:text-obsidian transition">Currency &amp; Export Rates</button></li>
           <li><button type="button" onclick="window.navigateToSection('craft-faq-section')" class="text-left block w-full hover:text-obsidian transition">Silver &amp; Polish Care</button></li>
         </ul>
@@ -637,28 +843,29 @@
     </div>
   </footer>
 
-  <!-- Mobile Bottom Navigation Dock -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 flex items-center justify-around text-[10px] uppercase tracking-wider text-slate-700">
-    <button type="button" onclick="window.switchMainView('storefront')" class="flex flex-col items-center gap-0.5 hover:text-obsidian">
-      <i data-lucide="home" class="w-4 h-4"></i><span>Store</span>
-    </button>
-    <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="flex flex-col items-center gap-0.5 hover:text-obsidian">
-      <i data-lucide="layers" class="w-4 h-4"></i><span>Bulk</span>
-    </button>
-    <button type="button" onclick="window.open3DShowroomModal(1)" class="flex flex-col items-center gap-0.5 hover:text-obsidian">
-      <i data-lucide="box" class="w-4 h-4"></i><span>360° 3D</span>
-    </button>
-    <button type="button" onclick="window.toggleDrawer('wishlist-drawer', true)" class="flex flex-col items-center gap-0.5 hover:text-obsidian">
-      <i data-lucide="heart" class="w-4 h-4"></i><span>Saved</span>
-    </button>
-    <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" class="flex flex-col items-center gap-0.5 text-obsidian font-semibold">
-      <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="#0F172A"/>
-        <rect x="27" y="31" width="10" height="8" rx="2.5" fill="#E2E8F0"/>
-      </svg>
-      <span>Bag</span>
-    </button>
+  <!-- Mobile Bottom Spotlight Navigation Dock (Hover & Tap Slide Glow) -->
+  <nav id="mobile-spotlight-nav" class="lg:hidden fixed bottom-2 inset-x-3 z-40 spotlight-nav-shell rounded-2xl" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div id="mobile-spotlight-indicator" class="spotlight-indicator">
+      <div class="spotlight-bar"></div>
+      <div class="spotlight-beam"></div>
+    </div>
+    <div class="grid grid-cols-5 text-[10px] uppercase tracking-wider">
+      <button type="button" data-spot-idx="0" onmouseenter="window.moveSpotlightNav(0)" onclick="window.moveSpotlightNav(0); window.switchMainView('storefront');" class="spotlight-nav-btn active">
+        <i data-lucide="home" class="w-4 h-4"></i><span>Home</span>
+      </button>
+      <button type="button" data-spot-idx="1" onmouseenter="window.moveSpotlightNav(1)" onclick="window.moveSpotlightNav(1); window.toggleDrawer('wishlist-drawer', true);" class="spotlight-nav-btn">
+        <i data-lucide="heart" class="w-4 h-4"></i><span>Saved</span>
+      </button>
+      <button type="button" data-spot-idx="2" onmouseenter="window.moveSpotlightNav(2)" onclick="window.moveSpotlightNav(2); window.navigateToSection('b2b-bulk-section');" class="spotlight-nav-btn">
+        <i data-lucide="layers" class="w-4 h-4"></i><span>Bulk</span>
+      </button>
+      <button type="button" data-spot-idx="3" onmouseenter="window.moveSpotlightNav(3)" onclick="window.moveSpotlightNav(3); window.openModal('quick-enquiry-modal');" class="spotlight-nav-btn">
+        <i data-lucide="user-check" class="w-4 h-4"></i><span>Enquiry</span>
+      </button>
+      <button type="button" data-spot-idx="4" onmouseenter="window.moveSpotlightNav(4)" onclick="window.moveSpotlightNav(4); window.toggleDrawer('cart-drawer', true);" class="spotlight-nav-btn">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Bag</span>
+      </button>
+    </div>
   </nav>
 
   <!-- ===================================================================== -->
@@ -725,7 +932,7 @@
           <span id="cart-subtotal-display" class="font-bold text-base text-obsidian">₹0</span>
         </div>
         <button type="submit" form="checkout-customer-form" class="btn-silver-primary w-full py-3.5 text-[11px] font-bold uppercase tracking-[0.2em]">
-          Confirm Order &amp; Get Order ID
+          <span>Confirm Order &amp; Get Order ID</span>
         </button>
       </div>
     </div>
@@ -742,6 +949,40 @@
     </div>
   </div>
 
+  <!-- Quick Direct Enquiry Modal (Theme-Matched Obsidian & Silver) -->
+  <div id="quick-enquiry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="window.closeModal('quick-enquiry-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 z-10 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <span class="royal-display text-xs uppercase tracking-[0.2em] font-bold text-obsidian">Jaipur Atelier Direct Enquiry</span>
+        <button type="button" onclick="window.closeModal('quick-enquiry-modal')" class="text-slate-500 hover:text-obsidian"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modal-enq-product-box" class="hidden items-center gap-3 p-3 rounded-xl bg-silverMist border border-slate-200"></div>
+      <form onsubmit="window.handleDirectEnquirySubmit(event, 'Modal')" class="space-y-3 text-xs">
+        <input type="hidden" id="modal-enq-product-name" value="" />
+        <div>
+          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+          <input type="text" id="modal-enq-name" required placeholder="Enter Your Name" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">WhatsApp / Mobile Number *</label>
+          <input type="tel" id="modal-enq-mobile" required placeholder="+91 98XXXXXXXX" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">City / Country *</label>
+          <input type="text" id="modal-enq-city" required placeholder="e.g. Jaipur, Delhi, Mumbai, London" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+        </div>
+        <div>
+          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Your Message / Quantity</label>
+          <input type="text" id="modal-enq-msg" placeholder="Need live video, price details, or bulk quote..." class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
+        </div>
+        <button type="submit" class="btn-silver-primary w-full py-3.5 text-[11px] font-bold uppercase tracking-[0.18em]">
+          <span>Send Enquiry</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <div id="showroom-3d-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="window.closeModal('showroom-3d-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="relative bg-white border border-slate-300 rounded-2xl max-w-xl w-full overflow-hidden z-10 shadow-2xl">
@@ -752,7 +993,7 @@
       <div id="showroom-3d-canvas-box" class="w-full h-80 bg-gradient-to-b from-slate-100 to-slate-200 cursor-grab active:cursor-grabbing"></div>
       <div class="p-5 flex flex-wrap items-center justify-between gap-3 bg-white border-t border-slate-200">
         <span class="text-xs text-slate-600">Drag or touch to rotate 360°</span>
-        <button type="button" id="showroom-3d-open-btn" class="btn-silver-primary px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]">Open Product Page →</button>
+        <button type="button" id="showroom-3d-open-btn" class="btn-silver-primary px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]"><span>Open Product Page →</span></button>
       </div>
     </div>
   </div>
@@ -791,8 +1032,7 @@
     </div>
   </div>
 
-
-  <!-- Mobile Number Capture Popup on Add to Bag -->
+  <!-- Mobile Number Capture Popup on Add to Bag (Theme-Matched Obsidian & Silver) -->
   <div id="lead-capture-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="window.closeModal('lead-capture-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
     <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 sm:p-7 z-10 space-y-4 shadow-2xl">
@@ -802,14 +1042,15 @@
       </div>
       <div id="lead-prod-preview" class="flex items-center gap-3 p-3 rounded-xl bg-silverMist border border-slate-200"></div>
       <form onsubmit="window.submitAddToBagLead(event)" class="space-y-3 text-xs">
-        <p class="text-slate-600 leading-relaxed">Enter your WhatsApp mobile number so we can send you live product video &amp; reserve your bag:</p>
+        <p class="text-slate-600 leading-relaxed">Enter your name &amp; WhatsApp mobile number so we can send you live product video &amp; reserve your bag:</p>
+        <input type="text" id="lead-name-input" placeholder="Your Name (Optional)" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
         <input type="tel" id="lead-mobile-input" required placeholder="Enter WhatsApp Mobile Number (e.g. +91 98XXXXXXXX)" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-full text-[10px] font-bold uppercase tracking-wider transition">
-            Save &amp; Notify on WhatsApp
+          <button type="submit" class="btn-silver-primary py-3 text-[10px] font-bold uppercase tracking-wider">
+            <span>Save &amp; Notify</span>
           </button>
-          <button type="button" onclick="window.closeModal('lead-capture-modal'); window.toggleDrawer('cart-drawer', true);" class="btn-silver-primary py-3 text-[10px] font-bold uppercase tracking-wider">
-            Open Bag →
+          <button type="button" onclick="window.closeModal('lead-capture-modal'); window.toggleDrawer('cart-drawer', true);" class="btn-silver-secondary py-3 text-[10px] font-bold uppercase tracking-wider">
+            <span>Open Bag →</span>
           </button>
         </div>
       </form>
@@ -823,16 +1064,16 @@
     <div id="order-receipt-content" class="relative bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 z-30 space-y-4 shadow-2xl text-center"></div>
   </div>
 
-  <!-- Floating Automatic Pop-Up WhatsApp Concierge Button -->
+  <!-- Floating WhatsApp Concierge Button (Desktop Only so Mobile Spotlight Dock stays clean) -->
   <a id="floating-wa-btn" href="https://wa.me/918387003453?text=Namaste%20Zaveri%20Heritage%20Jaipur%2C%20mujhe%20jewellery%20collection%20ki%20jankari%20chahiye." target="_blank" rel="noopener"
-    class="wa-float-btn fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40 inline-flex items-center gap-2 bg-gradient-to-r from-obsidian via-charcoal to-obsidian hover:from-charcoal hover:to-obsidian text-white pl-2.5 pr-4 py-2 rounded-full text-[11px] font-semibold shadow-xl border border-slate-500/70 backdrop-blur-md transition">
+    class="wa-float-btn hidden lg:inline-flex fixed bottom-6 left-6 z-40 items-center gap-2 bg-gradient-to-r from-obsidian via-charcoal to-obsidian text-white pl-2.5 pr-4 py-2 rounded-full text-[11px] font-semibold shadow-xl border border-slate-500/70 backdrop-blur-md transition">
     <span class="w-7 h-7 rounded-full bg-gradient-to-br from-white to-slate-200 text-obsidian flex items-center justify-center shrink-0 shadow-inner">
       <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
     </span>
     <span class="tracking-wider uppercase text-[10px]">WhatsApp Inquiry</span>
   </a>
 
-  <div id="editorial-toast" class="fixed bottom-20 lg:bottom-6 right-6 z-50 bg-obsidian text-white px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] border border-slate-600 shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="editorial-toast" class="fixed bottom-24 lg:bottom-6 right-6 z-50 bg-obsidian text-white px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] border border-slate-600 shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     Added to Bag
   </div>
 
@@ -934,6 +1175,148 @@
       setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2600);
     }
 
+    /* ============================================================
+       REALISTIC 3D INFLATED BALLOON & BUBBLE SPRING PHYSICS ENGINE
+       Applies tactile squish, dimple dent & harmonic jello bounce
+       ============================================================ */
+    const BALLOON_SELECTOR = '.btn-silver-primary, .btn-silver-secondary, .category-pill, .balloon-theme-dark, .balloon-theme-silver';
+    const balloonSpringMap = new WeakMap();
+
+    function getBalloonPhysics(el) {
+      let p = balloonSpringMap.get(el);
+      if (!p) {
+        p = { sx: 1, sy: 1, vx: 0, vy: 0, ty: 0, vty: 0, raf: null };
+        balloonSpringMap.set(el, p);
+      }
+      return p;
+    }
+
+    function animateBalloonSpring(el, targetSx, targetSy, targetTy) {
+      const p = getBalloonPhysics(el);
+      p.targetSx = targetSx;
+      p.targetSy = targetSy;
+      p.targetTy = targetTy;
+      if (p.raf) return;
+      function step() {
+        const k = 0.24;
+        const damp = 0.72;
+        p.vx = (p.vx + (p.targetSx - p.sx) * k) * damp;
+        p.vy = (p.vy + (p.targetSy - p.sy) * k) * damp;
+        p.vty = (p.vty + (p.targetTy - p.ty) * k) * damp;
+        p.sx += p.vx;
+        p.sy += p.vy;
+        p.ty += p.vty;
+        el.style.transform = `translate3d(0, ${p.ty.toFixed(2)}px, 0) scale(${p.sx.toFixed(4)}, ${p.sy.toFixed(4)})`;
+        if (Math.abs(p.vx) > 0.0005 || Math.abs(p.vy) > 0.0005 || Math.abs(p.targetSx - p.sx) > 0.0008) {
+          p.raf = requestAnimationFrame(step);
+        } else {
+          p.sx = p.targetSx;
+          p.sy = p.targetSy;
+          p.ty = p.targetTy;
+          el.style.transform = p.targetSx === 1 && p.targetTy === 0 ? '' : `translate3d(0, ${p.ty}px, 0) scale(${p.sx}, ${p.sy})`;
+          p.raf = null;
+        }
+      }
+      p.raf = requestAnimationFrame(step);
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      const btn = e.target.closest(BALLOON_SELECTOR);
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const xPct = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      const yPct = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      btn.style.setProperty('--mx', xPct.toFixed(1) + '%');
+      btn.style.setProperty('--my', yPct.toFixed(1) + '%');
+      btn.style.setProperty('--poke', '1');
+      if (!btn.dataset.pressed) {
+        animateBalloonSpring(btn, 1.035, 1.045, -2);
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (e) => {
+      const btn = e.target.closest(BALLOON_SELECTOR);
+      if (!btn || btn.contains(e.relatedTarget)) return;
+      btn.style.setProperty('--poke', '0');
+      delete btn.dataset.pressed;
+      animateBalloonSpring(btn, 1, 1, 0);
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest(BALLOON_SELECTOR);
+      if (!btn) return;
+      btn.dataset.pressed = '1';
+      const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+      btn.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+      btn.style.setProperty('--poke', '1');
+      // Volume-preserving balloon squish (widens slightly when pressed down)
+      animateBalloonSpring(btn, 1.055, 0.89, 2);
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      document.querySelectorAll('[data-pressed="1"]').forEach((btn) => {
+        delete btn.dataset.pressed;
+        const p = getBalloonPhysics(btn);
+        // Elastic balloon rebound overshoot
+        p.vx += 0.045;
+        p.vy += 0.065;
+        animateBalloonSpring(btn, 1, 1, 0);
+      });
+    }, { passive: true });
+
+    /* Spotlight Navigation Indicator Controller */
+    window.moveSpotlightNav = function(idx) {
+      const ind = document.getElementById('mobile-spotlight-indicator');
+      const btns = document.querySelectorAll('#mobile-spotlight-nav .spotlight-nav-btn');
+      if (ind) ind.style.transform = `translateX(${idx * 100}%)`;
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    };
+
+    /* Dynamic Schema.org JSON-LD Updater */
+    function injectStructuredSchema() {
+      const schemaEl = document.getElementById('dynamic-json-ld');
+      if (!schemaEl) return;
+      const schema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            'name': 'Zaveri Heritage Jaipur',
+            'url': 'https://www.zaveriheritagejaipur.com/',
+            'address': {
+              '@type': 'PostalAddress',
+              'streetAddress': '42 Johari Bazaar',
+              'addressLocality': 'Jaipur',
+              'addressRegion': 'Rajasthan',
+              'postalCode': '302003',
+              'addressCountry': 'IN'
+            }
+          },
+          {
+            '@type': 'ItemList',
+            'itemListElement': PRODUCTS.slice(0, 8).map((p, idx) => ({
+              '@type': 'ListItem',
+              'position': idx + 1,
+              'item': {
+                '@type': 'Product',
+                'name': p.name,
+                'image': p.img,
+                'description': p.desc,
+                'offers': {
+                  '@type': 'Offer',
+                  'priceCurrency': 'INR',
+                  'price': p.baseInr,
+                  'availability': 'https://schema.org/InStock'
+                }
+              }
+            }))
+          }
+        ]
+      };
+      schemaEl.textContent = JSON.stringify(schema);
+    }
+
     /* Slow & Smooth Typewriter Animation for H1 & H2 only */
     const typingHandles = new WeakMap();
     function typewriteHeading(el, text) {
@@ -966,7 +1349,7 @@
       typingHandles.set(el, requestAnimationFrame(step));
     }
 
-    /* Hero Slider */
+    /* Hero Slider with Touch Swipe */
     window.buildHeroSlidesDOM = function() {
       const box = document.getElementById('hero-slides-container');
       const dots = document.getElementById('hero-dots-bar');
@@ -983,6 +1366,16 @@
         <button type="button" id="hero-dot-${i}" onclick="window.goHeroSlide(${i})" aria-label="Slide ${i + 1}"
           class="h-2 rounded-full transition-all ${i === 0 ? 'w-7 bg-obsidian' : 'w-2 bg-white/85 border border-slate-400'}"></button>
       `).join('');
+
+      let touchStartX = 0;
+      box.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 45) {
+          if (dx < 0) window.nextHeroSlide();
+          else window.prevHeroSlide();
+        }
+      }, { passive: true });
     };
 
     window.renderHeroSlide = function() {
@@ -1035,10 +1428,10 @@
         const cEl = document.getElementById(cId);
         const bEl = document.getElementById(bId);
         if (cEl && bEl) {
-          cEl.classList.toggle('bg-obsidian', !isB2B);
+          cEl.classList.toggle('btn-silver-primary', !isB2B);
           cEl.classList.toggle('text-white', !isB2B);
           cEl.classList.toggle('text-slate-700', isB2B);
-          bEl.classList.toggle('bg-obsidian', isB2B);
+          bEl.classList.toggle('btn-silver-primary', isB2B);
           bEl.classList.toggle('text-white', isB2B);
           bEl.classList.toggle('text-slate-700', !isB2B);
         }
@@ -1056,8 +1449,8 @@
       if (bar) {
         bar.innerHTML = catNames.map(c => `
           <button type="button" onclick="window.setCategoryFilter('${c}')"
-            class="category-pill ${state.activeCategory === c ? 'active' : 'bg-white text-obsidian border-slate-300'} border rounded-full px-4 py-1.5 text-[10px] uppercase tracking-[0.15em] font-medium">
-            ${c}
+            class="category-pill ${state.activeCategory === c ? 'active' : ''} shrink-0 whitespace-nowrap px-4 py-2 text-[10px] uppercase tracking-[0.15em] font-semibold">
+            <span>${c}</span>
           </button>
         `).join('');
       }
@@ -1072,10 +1465,10 @@
           subBar.classList.remove('hidden');
           subBar.classList.add('flex');
           const subs = ['All', ...activeCatObj.subcategories];
-          subBar.innerHTML = `<span class="text-[9px] uppercase tracking-widest text-slate-500 mr-1">Subcategory:</span>` + subs.map(s => `
+          subBar.innerHTML = `<span class="text-[9px] uppercase tracking-widest text-slate-500 mr-1 shrink-0">Subcategory:</span>` + subs.map(s => `
             <button type="button" onclick="window.setSubcategoryFilter('${s}')"
-              class="category-pill ${state.activeSubcategory === s ? 'active' : 'bg-silverMist text-slate-700 border-slate-300'} border rounded-full px-3.5 py-1 text-[9px] uppercase tracking-[0.14em] font-medium">
-              ${s}
+              class="category-pill ${state.activeSubcategory === s ? 'active' : ''} shrink-0 whitespace-nowrap px-3.5 py-1.5 text-[9px] uppercase tracking-[0.14em] font-semibold">
+              <span>${s}</span>
             </button>
           `).join('');
         } else {
@@ -1140,59 +1533,59 @@
           : `<img src="${activeMedia.src}" alt="${p.name}" loading="lazy" onclick="window.openProductPage(${p.id})" class="w-full h-full object-cover cursor-pointer transition-transform duration-700 hover:scale-105" />`;
 
         return `
-          <article class="silver-hover-card snap-start min-w-[275px] sm:min-w-[300px] lg:min-w-0 p-3.5 flex flex-col justify-between">
+          <article class="silver-hover-card p-2.5 sm:p-3.5 flex flex-col justify-between">
             <div>
-              <div class="relative aspect-[3/4] rounded-xl bg-silverMist overflow-hidden border border-slate-200 mb-3.5">
+              <div class="relative aspect-[3/4] rounded-xl bg-silverMist overflow-hidden border border-slate-200 mb-3">
                 ${mediaHtml}
-                <span class="absolute top-2.5 left-2.5 bg-obsidian/85 text-white rounded-full px-2.5 py-0.5 text-[8px] uppercase tracking-[0.18em]">${activeMedia.label}</span>
+                <span class="absolute top-2 left-2 bg-obsidian/85 text-white rounded-full px-2 py-0.5 text-[7px] sm:text-[8px] uppercase tracking-[0.16em]">${activeMedia.label}</span>
                 <button type="button" onclick="window.toggleWishlist(${p.id})" aria-label="Save"
-                  class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 border border-slate-300 flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition">
+                  class="balloon-theme-silver absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">
                   <i data-lucide="heart" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
                 </button>
                 <button type="button" onclick="window.switchCardMedia(${p.id}, -1)" aria-label="Previous"
-                  class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 text-obsidian border border-slate-300 flex items-center justify-center hover:bg-obsidian hover:text-white transition">
+                  class="balloon-theme-silver absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                   <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
                 </button>
                 <button type="button" onclick="window.switchCardMedia(${p.id}, 1)" aria-label="Next"
-                  class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 text-obsidian border border-slate-300 flex items-center justify-center hover:bg-obsidian hover:text-white transition">
+                  class="balloon-theme-silver absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center">
                   <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                 </button>
-                <div class="absolute bottom-2.5 inset-x-0 flex justify-center gap-1.5">
+                <div class="absolute bottom-2 inset-x-0 flex justify-center gap-1">
                   ${gallery.map((m, i) => `
                     <button type="button" onclick="window.switchCardMedia(${p.id}, 0, ${i})" aria-label="${m.label}"
-                      class="h-1.5 rounded-full transition-all ${i === mediaIdx ? 'w-5 bg-obsidian' : 'w-1.5 bg-white/85 border border-slate-400'}"></button>
+                      class="h-1.5 rounded-full transition-all ${i === mediaIdx ? 'w-4 bg-obsidian' : 'w-1.5 bg-white/85 border border-slate-400'}"></button>
                   `).join('')}
                 </div>
               </div>
 
-              <div class="space-y-1 px-1">
-                <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.16em] text-silverSlate font-semibold">
-                  <span>${p.category}</span>
-                  <span>${state.commerceMode === 'B2B' ? 'BULK (-15%)' : p.tag}</span>
+              <div class="space-y-1 px-0.5">
+                <div class="flex items-center justify-between text-[8px] sm:text-[9px] uppercase tracking-[0.14em] text-silverSlate font-semibold gap-1">
+                  <span class="truncate">${p.category}</span>
+                  <span class="shrink-0 hidden sm:inline">${state.commerceMode === 'B2B' ? 'BULK (-15%)' : p.tag}</span>
                 </div>
-                <h3 onclick="window.openProductPage(${p.id})" class="editorial-serif text-xl font-semibold text-obsidian hover:text-slate-600 cursor-pointer transition leading-snug">
+                <h3 onclick="window.openProductPage(${p.id})" class="editorial-serif text-base sm:text-xl font-semibold text-obsidian hover:text-slate-600 cursor-pointer transition leading-snug line-clamp-2">
                   ${p.name}
                 </h3>
-                <p class="text-[11px] text-slate-500 line-clamp-1">${p.material}</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">${p.material}</p>
               </div>
             </div>
 
-            <div class="pt-3 mt-3 border-t border-slate-200 px-1 space-y-2.5">
-              <div class="flex items-baseline justify-between">
+            <div class="pt-2.5 mt-2.5 border-t border-slate-200 px-0.5 space-y-2">
+              <div class="flex items-baseline justify-between gap-1">
                 <div>
-                  <span class="text-sm font-bold text-obsidian">${formatPrice(unitInr)}</span>
-                  ${state.commerceMode === 'B2B' ? `<span class="text-[10px] text-slate-400 line-through ml-1.5">${formatPrice(p.baseInr)}</span>` : ''}
+                  <span class="text-xs sm:text-sm font-bold text-obsidian">${formatPrice(unitInr)}</span>
+                  ${state.commerceMode === 'B2B' ? `<span class="text-[9px] text-slate-400 line-through ml-1">${formatPrice(p.baseInr)}</span>` : ''}
                 </div>
-                <button type="button" onclick="window.open3DShowroomModal(${p.id})" class="text-[10px] uppercase tracking-[0.15em] text-slate-600 hover:text-obsidian font-semibold">
-                  360° View
+                <button type="button" onclick="window.open3DShowroomModal(${p.id})" class="text-[9px] uppercase tracking-[0.12em] text-slate-600 hover:text-obsidian font-semibold">
+                  360° 3D
                 </button>
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
-                <a href="products/${p.slug || slugify(p.name)}.html" onclick="if(window.location.protocol==='file:'){event.preventDefault();window.openProductPage(${p.id});}" class="btn-silver-secondary py-2 text-[9px] uppercase tracking-[0.15em] font-semibold text-center flex items-center justify-center">
-                  Details
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                <a href="products/${p.slug || slugify(p.name)}.html" onclick="if(window.location.protocol==='file:'){event.preventDefault();window.openProductPage(${p.id});}" class="btn-silver-secondary py-2 text-[9px] uppercase tracking-[0.14em] font-semibold text-center flex items-center justify-center">
+                  <span>Details</span>
                 </a>
-                <button type="button" onclick="window.handleAddToBagWithLead(${p.id}, ${state.commerceMode === 'B2B' ? 10 : 1})" class="btn-silver-primary py-2 px-2 text-[9px] uppercase tracking-[0.14em] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <button type="button" onclick="window.handleAddToBagWithLead(${p.id}, ${state.commerceMode === 'B2B' ? 10 : 1})" class="btn-silver-primary py-2 px-2 text-[9px] uppercase tracking-[0.12em] font-semibold inline-flex items-center justify-center gap-1 whitespace-nowrap">
                   <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M22 23V17C22 11.477 26.477 7 32 7C37.523 7 42 11.477 42 17V23" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
                     <path d="M13 24C13 22.343 14.343 21 16 21H48C49.657 21 51 22.343 51 24L55 52C55.3 54.5 53.3 57 50.8 57H13.2C10.7 57 8.7 54.5 9 52L13 24Z" fill="#F8FAFC"/>
@@ -1201,10 +1594,9 @@
                   <span>${(() => { const inBag = (state.cart.find(c => c.id === p.id) || {}).qty || 0; return inBag > 0 ? 'In Bag (' + inBag + ')' : (state.commerceMode === 'B2B' ? '+10 Bulk' : 'Add to Bag'); })()}</span>
                 </button>
               </div>
-              <button type="button" onclick="window.openProductWhatsApp(${p.id})" class="w-full py-1.5 px-3 rounded-full bg-gradient-to-r from-slate-50 via-white to-slate-100 hover:from-obsidian hover:to-charcoal text-obsidian hover:text-white border border-slate-300/90 hover:border-obsidian text-[10px] font-semibold uppercase tracking-[0.16em] shadow-sm hover:shadow transition-all duration-300 flex items-center justify-center gap-1.5 group/info">
-                <i data-lucide="sparkles" class="w-3 h-3 text-slate-500 group-hover/info:text-slate-200 transition"></i>
-                <span>More Info</span>
-                <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400 group-hover/info:text-white transition"></i>
+              <button type="button" onclick="window.openProductQuickEnquiry(${p.id})" class="btn-silver-secondary w-full py-1.5 px-2.5 text-[9px] font-semibold uppercase tracking-[0.14em] flex items-center justify-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3 h-3 text-slate-600"></i>
+                <span>Quick Enquire</span>
               </button>
             </div>
           </article>
@@ -1231,7 +1623,7 @@
           <span class="text-obsidian font-semibold">${prod.name}</span>
         </div>
         <button type="button" onclick="window.switchMainView('storefront')" class="btn-silver-secondary px-5 py-2 text-[10px]">
-          ← Back to Collection
+          <span>← Back to Collection</span>
         </button>
       `;
 
@@ -1282,11 +1674,11 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <button type="button" onclick="window.addToCart(${prod.id}, 1); window.toggleDrawer('cart-drawer', true);" class="btn-silver-primary py-4 px-6 text-[10px] font-bold uppercase tracking-[0.2em]">
-                Add 1 Piece to Bag
+              <button type="button" onclick="window.handleAddToBagWithLead(${prod.id}, 1)" class="btn-silver-primary py-4 px-6 text-[10px] font-bold uppercase tracking-[0.2em]">
+                <span>Add 1 Piece to Bag</span>
               </button>
-              <button type="button" onclick="window.addToCart(${prod.id}, 10); window.toggleDrawer('cart-drawer', true);" class="btn-silver-secondary py-4 px-6 text-[10px] font-semibold uppercase tracking-[0.2em]">
-                Add 10-Pc Bulk Lot
+              <button type="button" onclick="window.handleAddToBagWithLead(${prod.id}, 10)" class="btn-silver-secondary py-4 px-6 text-[10px] font-semibold uppercase tracking-[0.2em]">
+                <span>Add 10-Pc Bulk Lot</span>
               </button>
             </div>
           </div>
@@ -1294,14 +1686,14 @@
 
         <div class="mt-16 pt-12 border-t border-slate-200">
           <h2 class="royal-display text-2xl text-obsidian mb-6">More Handcrafted Pieces</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             ${related.map(r => `
-              <div onclick="window.openProductPage(${r.id})" class="silver-hover-card p-3.5 cursor-pointer">
+              <div onclick="window.openProductPage(${r.id})" class="silver-hover-card p-3 cursor-pointer">
                 <div class="aspect-[3/4] rounded-xl overflow-hidden bg-silverMist mb-3">
                   <img src="${r.img}" alt="${r.name}" class="w-full h-full object-cover" />
                 </div>
                 <p class="text-[9px] uppercase tracking-widest text-silverSlate font-semibold">${r.category}</p>
-                <h3 class="editorial-serif text-lg font-semibold text-obsidian">${r.name}</h3>
+                <h3 class="editorial-serif text-base sm:text-lg font-semibold text-obsidian">${r.name}</h3>
                 <p class="text-xs font-semibold text-obsidian mt-1">${formatPrice(r.baseInr)}</p>
               </div>
             `).join('')}
@@ -1370,8 +1762,7 @@
       animate();
     };
 
-    /* Cart, Wishlist, Bulk Estimator, Search */
-
+    /* Free Direct Owner Email & WhatsApp Lead/Order Delivery */
     const OWNER_WHATSAPP = '918387003453';
     const OWNER_EMAIL = 'pardeeprathore0999@outlook.com';
     const CUSTOMER_PROFILE_KEY = 'zaveri_customer_profile_v1';
@@ -1400,9 +1791,15 @@
     function saveCustomerProfile(data) {
       const cur = Object.assign(getSavedCustomer(), data);
       localStorage.setItem(CUSTOMER_PROFILE_KEY, JSON.stringify(cur));
-      if (cur.name && document.getElementById('cust-name')) document.getElementById('cust-name').value = cur.name;
-      if (cur.mobile && document.getElementById('cust-mobile')) document.getElementById('cust-mobile').value = cur.mobile;
-      if (cur.city && document.getElementById('cust-city')) document.getElementById('cust-city').value = cur.city;
+      ['cust-name', 'sec-enq-name', 'modal-enq-name', 'lead-name-input'].forEach(id => {
+        if (cur.name && document.getElementById(id)) document.getElementById(id).value = cur.name;
+      });
+      ['cust-mobile', 'sec-enq-mobile', 'modal-enq-mobile', 'lead-mobile-input'].forEach(id => {
+        if (cur.mobile && document.getElementById(id)) document.getElementById(id).value = cur.mobile;
+      });
+      ['cust-city', 'sec-enq-city', 'modal-enq-city'].forEach(id => {
+        if (cur.city && document.getElementById(id)) document.getElementById(id).value = cur.city;
+      });
       if (cur.pincode && document.getElementById('cust-pincode')) document.getElementById('cust-pincode').value = cur.pincode;
       if (cur.address && document.getElementById('cust-address')) document.getElementById('cust-address').value = cur.address;
     }
@@ -1412,16 +1809,58 @@
         fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table' }, payloadObj))
+          body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, payloadObj))
         }).catch(() => {});
       } catch (e) {}
     }
 
-    window.openProductWhatsApp = function(prodId) {
+    window.openProductQuickEnquiry = function(prodId) {
       const p = PRODUCTS.find(x => x.id === prodId);
       if (!p) return;
-      const msg = `Namaste Zaveri Heritage Jaipur! Mujhe is product ki adhik jankari chahiye:%0A*Product:* ${encodeURIComponent(p.name)}%0A*Price:* ${encodeURIComponent(formatPrice(p.baseInr))}%0A*Material:* ${encodeURIComponent(p.material)}`;
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
+      const box = document.getElementById('modal-enq-product-box');
+      const hiddenName = document.getElementById('modal-enq-product-name');
+      if (box && hiddenName) {
+        hiddenName.value = `${p.name} (${formatPrice(p.baseInr)})`;
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        box.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="w-12 h-14 object-cover rounded-lg border border-slate-300 shrink-0" />
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">${p.category}</p>
+            <p class="font-semibold text-obsidian text-xs">${p.name}</p>
+            <p class="text-[11px] font-bold text-obsidian">${formatPrice(p.baseInr)}</p>
+          </div>
+        `;
+      }
+      window.openModal('quick-enquiry-modal');
+    };
+
+    window.handleDirectEnquirySubmit = function(e, source) {
+      e.preventDefault();
+      const prefix = source === 'Modal' ? 'modal-enq-' : 'sec-enq-';
+      const name = document.getElementById(prefix + 'name')?.value.trim() || '';
+      const mobile = document.getElementById(prefix + 'mobile')?.value.trim() || '';
+      const city = document.getElementById(prefix + 'city')?.value.trim() || '';
+      const msg = document.getElementById(prefix + 'msg')?.value.trim() || '';
+      const prodRef = source === 'Modal'
+        ? (document.getElementById('modal-enq-product-name')?.value || 'General Catalogue')
+        : (document.getElementById('sec-enq-type')?.value || 'General Enquiry');
+
+      saveCustomerProfile({ name, mobile, city });
+
+      sendOwnerEmailNotification(`NEW ENQUIRY from ${name} - Zaveri Heritage Jaipur`, {
+        Customer_Name: name,
+        Customer_Mobile: mobile,
+        City_Country: city,
+        Product_Or_Type: prodRef,
+        Message: msg || 'Please share details & live video'
+      });
+
+      const waText = `Namaste Zaveri Heritage Jaipur!%0A*NEW CUSTOMER ENQUIRY*%0A*Name:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(mobile)}%0A*City:* ${encodeURIComponent(city)}%0A*Interest:* ${encodeURIComponent(prodRef)}%0A*Message:* ${encodeURIComponent(msg || 'Please share details')}`;
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${waText}`, '_blank', 'noopener');
+
+      if (source === 'Modal') window.closeModal('quick-enquiry-modal');
+      showToast('Enquiry Sent! Details forwarded to Jaipur Atelier.');
     };
 
     window.handleCatalogWhatsAppJoin = function(e) {
@@ -1434,7 +1873,7 @@
         Request: 'Send Latest Jewellery Catalog on WhatsApp'
       });
       const msg = `Namaste Zaveri Heritage Jaipur! Mera WhatsApp number *${encodeURIComponent(rawNum)}* hai. Kripya mujhe apna latest jewellery catalog bhejiye.`;
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank', 'noopener');
       e.target.reset();
       showToast('WhatsApp Catalog Request Sent!');
     };
@@ -1453,6 +1892,7 @@
           Product: prod.name,
           Quantity_Added: qty,
           Total_Bag_Pieces: totalPcs,
+          Customer_Name: saved.name || 'Visitor',
           Customer_Mobile: saved.mobile || 'Pending entry'
         });
       }
@@ -1460,7 +1900,7 @@
         document.getElementById('lead-prod-preview').innerHTML = `
           <img src="${prod.img}" alt="${prod.name}" class="w-14 h-16 object-cover rounded-lg border border-slate-300 shrink-0" />
           <div>
-            <p class="text-[9px] uppercase tracking-wider text-emerald-700 font-bold">Added ${qty} Pc(s) to Bag • Total: ${totalPcs} Pcs</p>
+            <p class="text-[9px] uppercase tracking-wider text-obsidian font-bold">Added ${qty} Pc(s) to Bag • Total: ${totalPcs} Pcs</p>
             <p class="font-semibold text-obsidian text-sm">${prod.name}</p>
             <p class="text-xs text-slate-600">${formatPrice(prod.baseInr)}</p>
           </div>
@@ -1468,6 +1908,7 @@
         window.openModal('lead-capture-modal');
       } else if (prod && saved.mobile) {
         sendOwnerEmailNotification('Bag Update with Customer Mobile - Zaveri Heritage', {
+          Customer_Name: saved.name || 'Customer',
           Customer_Mobile: saved.mobile,
           Product: prod.name,
           Quantity: qty,
@@ -1478,21 +1919,23 @@
 
     window.submitAddToBagLead = function(e) {
       e.preventDefault();
+      const cname = document.getElementById('lead-name-input')?.value.trim() || 'Customer';
       const mob = document.getElementById('lead-mobile-input').value.trim();
-      saveCustomerProfile({ mobile: mob });
+      saveCustomerProfile({ name: cname, mobile: mob });
       const prod = PRODUCTS.find(p => p.id === lastAddedProdId) || PRODUCTS[0];
       const totalPcs = state.cart.reduce((s, i) => s + i.qty, 0);
       sendOwnerEmailNotification('Add-to-Bag Customer Mobile Captured - Zaveri Heritage', {
+        Customer_Name: cname,
         Customer_Mobile: mob,
         Product: prod.name,
         Quantity_Added: lastAddedQty,
         Total_Bag_Pieces: totalPcs
       });
-      const waText = `Namaste Zaveri Jaipur! Maine abhi bag me add kiya hai:%0A*Product:* ${encodeURIComponent(prod.name)} (Qty: ${lastAddedQty})%0A*Total Bag Pcs:* ${totalPcs}%0A*Mera Mobile:* ${encodeURIComponent(mob)}`;
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${waText}`, '_blank');
+      const waText = `Namaste Zaveri Jaipur! Maine abhi bag me add kiya hai:%0A*Name:* ${encodeURIComponent(cname)}%0A*Product:* ${encodeURIComponent(prod.name)} (Qty: ${lastAddedQty})%0A*Total Bag Pcs:* ${totalPcs}%0A*Mera Mobile:* ${encodeURIComponent(mob)}`;
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${waText}`, '_blank', 'noopener');
       window.closeModal('lead-capture-modal');
       window.toggleDrawer('cart-drawer', true);
-      showToast('Mobile Saved & Notified!');
+      showToast('Details Saved & Sent to Atelier!');
     };
 
     function calculateDeliveryEta(cityText, countryCode) {
@@ -1660,7 +2103,6 @@
       `).join('');
     };
 
-
     window.launchPartyPopperConfetti = function() {
       const canvas = document.getElementById('confetti-canvas');
       if (!canvas) return;
@@ -1754,10 +2196,6 @@
         Products: itemsSummary
       });
 
-      const cleanCustPhone = mobile.replace(/[^0-9]/g, '');
-      const custWaPhone = cleanCustPhone.length === 10 ? '91' + cleanCustPhone : cleanCustPhone;
-      const firstImg = orderedItems[0] ? orderedItems[0].img : '';
-      const custReceiptMsg = `Namaste ${name}! Aapka order Zaveri Heritage Jaipur par CONFIRM ho gaya hai.%0A*Order ID:* ${orderId}%0A*Items (${totalQty} Pcs):* ${encodeURIComponent(itemsSummary)}%0A*Total:* ${encodeURIComponent(totalFormatted)}%0A*Delivery Address:* ${encodeURIComponent(address + ', ' + city + ' - ' + pincode)}%0A*Estimated Delivery:* ${encodeURIComponent(eta)}%0A*Product Photo:* ${encodeURIComponent(firstImg)}`;
       const ownerOrderMsg = `NEW ORDER CONFIRMED!%0A*Order ID:* ${orderId}%0A*Customer:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(mobile)}%0A*City/PIN:* ${encodeURIComponent(city + ' - ' + pincode)}%0A*Address:* ${encodeURIComponent(address)}%0A*Items (${totalQty} Pcs):* ${encodeURIComponent(itemsSummary)}%0A*Total:* ${encodeURIComponent(totalFormatted)}%0A*ETA:* ${encodeURIComponent(eta)}`;
 
       document.getElementById('order-receipt-content').innerHTML = `
@@ -1801,10 +2239,10 @@
 
         <div class="space-y-2 pt-1">
           <a href="https://wa.me/${OWNER_WHATSAPP}?text=${ownerOrderMsg}" target="_blank" rel="noopener" class="btn-silver-primary w-full py-3 text-[11px] font-bold uppercase tracking-[0.18em] block text-center">
-            Send Order on WhatsApp ↗
+            <span>Send Order on WhatsApp ↗</span>
           </a>
           <button type="button" onclick="window.closeModal('order-receipt-modal')" class="btn-silver-secondary w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]">
-            Continue Shopping ✨
+            <span>Continue Shopping ✨</span>
           </button>
         </div>
       `;
@@ -1831,12 +2269,6 @@
       e.preventDefault();
       document.getElementById('tracked-ref-display').textContent = document.getElementById('track-order-id').value;
       showToast('Shipment Status Updated');
-    };
-
-    window.handleNewsletter = function(e) {
-      e.preventDefault();
-      e.target.reset();
-      showToast('Subscribed to Jaipur Catalogs');
     };
 
     window.switchMainView = function(view) {
@@ -1869,6 +2301,7 @@
     window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
 
     document.addEventListener('DOMContentLoaded', () => {
+      injectStructuredSchema();
       window.buildHeroSlidesDOM();
       window.renderHeroSlide();
       window.startHeroAutoplay();
@@ -1884,6 +2317,12 @@
       const params = new URLSearchParams(window.location.search);
       const reqSlug = params.get('product');
       const reqMode = params.get('mode');
+      const reqCountry = params.get('country');
+      if (reqCountry && FX_CONFIG[reqCountry.toUpperCase()]) {
+        const sel = document.getElementById('header-country-select');
+        if (sel) sel.value = reqCountry.toUpperCase();
+        window.setCountryCurrency(reqCountry.toUpperCase());
+      }
       if (reqMode === 'B2B' || reqMode === 'C2C') window.setCommerceMode(reqMode);
       if (reqSlug) {
         const matched = PRODUCTS.find(p => (p.slug || slugify(p.name)) === reqSlug);
@@ -1891,10 +2330,6 @@
       }
       const savedCust = getSavedCustomer();
       if (savedCust.name || savedCust.mobile) saveCustomerProfile(savedCust);
-      setTimeout(() => {
-        const waBtn = document.getElementById('floating-wa-btn');
-        if (waBtn) waBtn.classList.add('ring-4', 'ring-slate-300/60');
-      }, 3500);
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
