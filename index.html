@@ -53,6 +53,8 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -61,12 +63,16 @@
       font-family: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Arabic', sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      max-width: 100%;
     }
 
-    /* Prevent iOS Safari zoom on input focus */
+    /* Prevent iOS Safari zoom on input focus & ensure smooth mobile touch scrolling */
     @media (max-width: 768px) {
       input, select, textarea {
         font-size: 16px !important;
+      }
+      .silver-hover-card:active {
+        transform: scale(0.99);
       }
     }
 
@@ -363,28 +369,28 @@
 <body class="min-h-screen flex flex-col bg-pearl text-obsidian pb-24 lg:pb-0">
 
   <!-- 1. TOP ANNOUNCEMENT BAR -->
-  <div class="bg-obsidian text-slate-200 text-[10px] tracking-[0.16em] uppercase py-2 px-4 border-b border-slate-800">
-    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-        <span id="announcement-text">JAIPUR ATELIER DIRECT • 92.5 STERLING SILVER &amp; 22K GOLD-POLISHED COUTURE • PAN-INDIA &amp; WORLDWIDE INSURED SHIPPING</span>
+  <div class="bg-obsidian text-slate-200 text-[9px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.16em] uppercase py-2 px-3 sm:px-4 border-b border-slate-800">
+    <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0 hidden sm:inline-block"></span>
+        <span id="announcement-text" class="leading-snug">JAIPUR ATELIER DIRECT • 92.5 STERLING SILVER &amp; 22K GOLD-POLISHED COUTURE • PAN-INDIA &amp; WORLDWIDE INSURED SHIPPING</span>
       </div>
-      <div class="flex items-center gap-3 sm:gap-4 text-[10px] text-slate-300">
-        <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="balloon-theme-dark px-3.5 py-1 text-[10px] uppercase font-medium"><span>Bulk / B2B Desk</span></button>
-        <span class="opacity-40 hidden sm:inline">|</span>
-        <button type="button" onclick="window.switchMainView('orders')" class="hover:text-white transition uppercase">Track Parcel</button>
+      <div class="flex items-center justify-center gap-3 sm:gap-4 text-[9px] sm:text-[10px] text-slate-300 shrink-0">
+        <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="balloon-theme-dark px-3 sm:px-3.5 py-1 text-[9px] sm:text-[10px] uppercase font-medium"><span>Bulk / B2B Desk</span></button>
+        <span class="opacity-40">|</span>
+        <button type="button" onclick="window.switchMainView('orders')" class="hover:text-white transition uppercase py-1">Track Parcel</button>
       </div>
     </div>
   </div>
 
   <!-- 2. STICKY FROSTED STERLING SILVER HEADER -->
   <header class="sticky top-0 z-40 silver-glass-header">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
-      <div class="flex items-center justify-between gap-3 h-20">
+    <div class="max-w-[1440px] mx-auto px-2.5 sm:px-8">
+      <div class="flex items-center justify-between gap-1.5 sm:gap-3 h-16 sm:h-20">
         <!-- Left Menu & Links -->
-        <div class="flex items-center gap-3 shrink-0">
-          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="balloon-theme-silver w-10 h-10 flex items-center justify-center shrink-0">
-            <i data-lucide="menu" class="w-5 h-5 stroke-[1.75]"></i>
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button type="button" onclick="window.toggleMobileNav()" aria-label="Menu" class="balloon-theme-silver w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center shrink-0">
+            <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]"></i>
           </button>
           <nav class="hidden lg:flex items-center gap-4 text-[11px] uppercase tracking-[0.14em] font-medium text-slate-700 whitespace-nowrap">
             <button type="button" onclick="window.filterAndJump('All')" class="hover:text-obsidian transition">Collection</button>
@@ -395,15 +401,15 @@
         </div>
 
         <!-- Center Brand Crest -->
-        <div class="text-center shrink-0">
+        <div class="text-center shrink-0 min-w-0">
           <button type="button" onclick="window.switchMainView('storefront')" class="inline-flex flex-col items-center group">
-            <span id="header-brand-title" class="royal-display text-lg sm:text-2xl font-semibold tracking-[0.24em] uppercase text-obsidian group-hover:text-slate-600 transition whitespace-nowrap">ZAVERI</span>
-            <span id="header-brand-sub" class="text-[7px] sm:text-[8px] tracking-[0.24em] uppercase text-silverSlate font-medium mt-0.5 whitespace-nowrap">JAIPUR • 92.5 SILVER &amp; COUTURE</span>
+            <span id="header-brand-title" class="royal-display text-base sm:text-2xl font-semibold tracking-[0.16em] sm:tracking-[0.24em] uppercase text-obsidian group-hover:text-slate-600 transition whitespace-nowrap">ZAVERI</span>
+            <span id="header-brand-sub" class="text-[6.5px] sm:text-[8px] tracking-[0.12em] sm:tracking-[0.24em] uppercase text-silverSlate font-medium mt-0.5 whitespace-nowrap">JAIPUR • 92.5 SILVER &amp; COUTURE</span>
           </button>
         </div>
 
         <!-- Right Controls: Long 3D Search Bar + Currency + Saved + 3D Girls Luxury Handbag -->
-        <div class="flex items-center justify-end gap-2 sm:gap-2.5 text-[11px] shrink-0">
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2.5 text-[11px] shrink-0">
           <div class="hidden 2xl:flex items-center bg-silverMist border border-slate-300 rounded-full p-0.5 text-[9px] uppercase tracking-wider shrink-0 whitespace-nowrap">
             <button type="button" id="mode-btn-c2c" onclick="window.setCommerceMode('C2C')" class="btn-silver-primary px-3 py-1.5 text-[9px] font-semibold whitespace-nowrap"><span>Retail (1 Pc)</span></button>
             <button type="button" id="mode-btn-b2b" onclick="window.setCommerceMode('B2B')" class="px-3 py-1.5 rounded-full text-slate-700 hover:text-obsidian font-semibold transition whitespace-nowrap">Bulk (-35%)</button>
@@ -420,12 +426,12 @@
 
           <!-- Mobile 3D Search Icon -->
           <button type="button" onclick="window.openModal('search-modal')" aria-label="Search"
-            class="search-3d-bar md:hidden w-10 h-10 flex items-center justify-center text-obsidian shrink-0">
+            class="search-3d-bar md:hidden w-9 h-9 flex items-center justify-center text-obsidian shrink-0">
             <i data-lucide="search" class="w-4 h-4 stroke-[2]"></i>
           </button>
 
           <select id="header-country-select" onchange="window.setCountryCurrency(this.value)" aria-label="Currency"
-            class="bg-white text-obsidian text-[11px] font-semibold uppercase tracking-wider border border-slate-300 rounded-full px-3 h-10 hover:border-slate-600 focus:outline-none cursor-pointer shrink-0 whitespace-nowrap">
+            class="bg-white text-obsidian text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider border border-slate-300 rounded-full px-2 sm:px-3 h-9 sm:h-10 hover:border-slate-600 focus:outline-none cursor-pointer shrink-0 whitespace-nowrap">
             <option value="IN">IN / ₹</option>
             <option value="US">US / $</option>
             <option value="UK">UK / £</option>
@@ -443,9 +449,9 @@
 
           <!-- 3D Luxury Girls Handbag Button -->
           <button type="button" onclick="window.toggleDrawer('cart-drawer', true)" aria-label="Luxury Shopping Handbag"
-            class="bag-3d-btn relative inline-flex items-center gap-2 pl-2.5 pr-3.5 h-10 shrink-0 whitespace-nowrap group">
+            class="bag-3d-btn relative inline-flex items-center gap-1 sm:gap-2 pl-2 pr-2 sm:pl-2.5 sm:pr-3.5 h-9 sm:h-10 shrink-0 whitespace-nowrap group">
             <span class="relative flex items-center justify-center">
-              <svg class="bag-3d-purse-svg w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="bag-3d-purse-svg w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="purseBody" x1="12" y1="22" x2="52" y2="58" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#334155"/>
@@ -472,7 +478,7 @@
               </svg>
             </span>
             <span class="hidden xl:inline text-[10px] font-bold uppercase tracking-[0.14em] text-obsidian">Bag</span>
-            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-obsidian text-white text-[10px] font-bold shadow-sm">0</span>
+            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] sm:min-w-[22px] h-[20px] sm:h-[22px] px-1 sm:px-1.5 rounded-full bg-obsidian text-white text-[10px] font-bold shadow-sm">0</span>
           </button>
         </div>
       </div>
@@ -503,12 +509,12 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN STOREFRONT VIEW                                                  -->
+  <!-- MAIN STOREFRONT VIEW (100% ORIGINAL DESIGN PRESERVED)                 -->
   <!-- ===================================================================== -->
   <main id="view-storefront" class="flex-1">
 
     <!-- 3. CLEAN FULL-WIDTH HOME SLIDER (TOUCH SWIPE SUPPORTED) -->
-    <section id="hero-slider-wrapper" class="relative w-full h-[52vh] sm:h-[68vh] lg:h-[76vh] bg-slate-200 overflow-hidden border-b border-slate-200 group">
+    <section id="hero-slider-wrapper" class="relative w-full min-h-[290px] h-[46vh] sm:h-[68vh] lg:h-[76vh] bg-slate-200 overflow-hidden border-b border-slate-200 group">
       <div id="hero-slides-container" class="w-full h-full relative"></div>
 
       <!-- Minimal Balloon Arrows -->
@@ -536,13 +542,13 @@
         <p id="hero-below-desc" class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
           Explore heirloom Kundan chokers, hallmarked 92.5 silver rings, and artificial couture sets crafted by third-generation Jaipur artisans with unedited daylight videos and insured worldwide shipping.
         </p>
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <button type="button" onclick="window.navigateToSection('b2b-bulk-section')" class="btn-silver-secondary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em]">
-            <span>Wholesale &amp; Bulk Rates</span>
+        <div class="inline-flex items-center gap-1 bg-white border border-slate-300 rounded-full p-1 mt-2 shadow-sm max-w-full">
+          <button type="button" id="grid-mode-c2c" onclick="window.setCommerceMode('C2C')" class="btn-silver-primary px-3.5 sm:px-5 py-2 text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] font-semibold transition whitespace-nowrap">
+            <span>Retail (1 Pc)</span>
           </button>
-          <button type="button" onclick="window.openModal('quick-enquiry-modal')" class="btn-silver-primary px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] inline-flex items-center gap-2">
-            <span>Quick Enquiry</span>
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <button type="button" id="grid-mode-b2b" onclick="window.setCommerceMode('B2B')" class="px-3.5 sm:px-5 py-2 rounded-full text-slate-700 text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.14em] font-semibold hover:text-obsidian transition whitespace-nowrap">
+            <span class="hidden sm:inline">Wholesale Bulk (10+ Pcs • -15% to -35%)</span>
+            <span class="sm:hidden">Bulk (10+ • -35%)</span>
           </button>
         </div>
       </div>
@@ -756,7 +762,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: ORDER TRACKING PORTAL                                         -->
+  <!-- VIEW 2: LIVE GOOGLE SHEETS ORDER TRACKING PORTAL                      -->
   <!-- ===================================================================== -->
   <section id="view-orders" class="hidden flex-1 py-16 px-4 sm:px-8 max-w-4xl mx-auto w-full">
     <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 mb-10">
@@ -771,9 +777,9 @@
 
     <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8 shadow-sm">
       <form onsubmit="window.handleTrackOrder(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <input type="text" id="track-order-id" value="ZHJ-2026-8841" placeholder="Order ID" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" required />
-        <input type="email" id="track-order-email" value="client@zaverijaipur.com" placeholder="Email Address" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" required />
-        <button type="submit" class="btn-silver-primary py-3 px-6 text-[11px] uppercase tracking-[0.18em]"><span>Locate Parcel</span></button>
+        <input type="text" id="track-order-id" value="" placeholder="Enter Order ID (e.g. ZHJ-2026-8841)" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" required />
+        <input type="text" id="track-order-email" value="" placeholder="Mobile or Email (Optional)" class="bg-silverMist border border-slate-300 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-obsidian" />
+        <button type="submit" id="track-submit-btn" class="btn-silver-primary py-3 px-6 text-[11px] uppercase tracking-[0.18em]"><span>Locate Parcel</span></button>
       </form>
     </div>
 
@@ -782,17 +788,18 @@
         <div>
           <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500">ORDER REFERENCE</span>
           <p id="tracked-ref-display" class="text-lg font-semibold text-obsidian mt-0.5">ZHJ-2026-8841</p>
+          <p id="tracked-meta-display" class="text-xs text-slate-500 mt-1">Enter your Order ID above to fetch live Jaipur Workshop status.</p>
         </div>
         <div class="sm:text-right">
-          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500">CARRIER</span>
-          <p class="text-xs font-medium uppercase tracking-wider text-slate-700 mt-0.5">BLUEDART / DHL EXPRESS INSURED</p>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-slate-500">LIVE STATUS</span>
+          <p id="tracked-status-badge" class="text-xs font-bold uppercase tracking-wider text-obsidian bg-silverMist border border-slate-300 rounded-full px-3.5 py-1.5 mt-1 inline-block">BLUEDART / DHL EXPRESS INSURED</p>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-obsidian text-white"><p class="text-[10px] uppercase text-slate-300">STEP 01 • DONE</p><p class="font-medium mt-1">Jaipur QC &amp; Packing Video</p></div>
-        <div class="p-4 rounded-xl bg-obsidian text-white"><p class="text-[10px] uppercase text-slate-300">STEP 02 • DONE</p><p class="font-medium mt-1">Dispatched from Jaipur</p></div>
-        <div class="p-4 rounded-xl bg-silverMist border border-slate-400 text-obsidian"><p class="text-[10px] uppercase text-slate-600">STEP 03 • IN TRANSIT</p><p class="font-medium mt-1">Arrived at Destination Hub</p></div>
-        <div class="p-4 rounded-xl border border-slate-200 text-slate-500"><p class="text-[10px] uppercase">STEP 04 • SCHEDULED</p><p class="font-medium mt-1">Doorstep Delivery</p></div>
+      <div id="tracked-steps-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+        <div id="track-step-1" class="p-4 rounded-xl bg-obsidian text-white"><p class="text-[10px] uppercase text-slate-300">STEP 01 • DONE</p><p class="font-medium mt-1">Order Confirmed &amp; Jaipur QC</p></div>
+        <div id="track-step-2" class="p-4 rounded-xl bg-silverMist border border-slate-300 text-obsidian"><p class="text-[10px] uppercase text-slate-600">STEP 02 • PENDING</p><p class="font-medium mt-1">Dispatched from Jaipur</p></div>
+        <div id="track-step-3" class="p-4 rounded-xl border border-slate-200 text-slate-500"><p class="text-[10px] uppercase">STEP 03 • UPCOMING</p><p class="font-medium mt-1">Arrived at Destination Hub</p></div>
+        <div id="track-step-4" class="p-4 rounded-xl border border-slate-200 text-slate-500"><p class="text-[10px] uppercase">STEP 04 • SCHEDULED</p><p class="font-medium mt-1">Doorstep Delivery</p></div>
       </div>
     </div>
   </section>
@@ -873,16 +880,16 @@
   <!-- ===================================================================== -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="window.toggleDrawer('cart-drawer', false)" class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
-    <div class="absolute top-0 right-0 bottom-0 w-full max-w-lg bg-white border-l border-slate-200 flex flex-col">
-      <div class="px-6 py-4 bg-obsidian text-white flex items-center justify-between">
+    <div class="absolute top-0 right-0 bottom-0 w-full max-w-lg h-[100dvh] max-h-[100dvh] bg-white border-l border-slate-200 flex flex-col">
+      <div class="px-4 sm:px-6 py-4 bg-obsidian text-white flex items-center justify-between shrink-0">
         <div>
           <span class="royal-display text-xs uppercase tracking-[0.2em] block">Shopping Bag • <span id="drawer-cart-count">0</span> Pcs (<span id="drawer-unique-count">0</span> Designs)</span>
           <span id="cart-tier-status" class="text-[9px] uppercase tracking-[0.15em] text-slate-300">Add 10+ pcs for 15%–35% Wholesale Savings</span>
         </div>
-        <button type="button" onclick="window.toggleDrawer('cart-drawer', false)" class="p-1 text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="window.toggleDrawer('cart-drawer', false)" class="p-2 text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5">
         <div id="cart-items-list" class="space-y-4"></div>
 
         <!-- Mandatory Customer Delivery & Notification Details Form -->
@@ -908,7 +915,7 @@
             </div>
             <div>
               <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">PIN / ZIP Code *</label>
-              <input type="text" id="cust-pincode" required placeholder="e.g. 302003" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
+              <input type="text" id="cust-pincode" required oninput="window.handlePinAutoLookup(this.value)" placeholder="e.g. 302003" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-obsidian" />
             </div>
           </div>
           <div>
@@ -917,12 +924,12 @@
           </div>
           <div id="delivery-eta-banner" class="p-2.5 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-700 flex items-center gap-2">
             <i data-lucide="truck" class="w-4 h-4 text-obsidian shrink-0"></i>
-            <span id="delivery-eta-text">Enter City to check estimated insured delivery time from Jaipur.</span>
+            <span id="delivery-eta-text">Enter City or 6-digit PIN to check estimated insured delivery time from Jaipur.</span>
           </div>
         </form>
       </div>
 
-      <div class="p-5 border-t border-slate-200 bg-silverMist space-y-2.5">
+      <div class="p-4 sm:p-5 border-t border-slate-200 bg-silverMist space-y-2.5 shrink-0" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
         <div id="cart-bulk-savings-row" class="hidden flex items-center justify-between text-xs uppercase tracking-[0.15em] text-emerald-700 font-semibold">
           <span>Wholesale Volume Savings</span>
           <span id="cart-savings-display">-₹0</span>
@@ -940,46 +947,46 @@
 
   <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="window.toggleDrawer('wishlist-drawer', false)" class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
-    <div class="absolute top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-slate-200 flex flex-col">
-      <div class="px-6 py-5 bg-obsidian text-white flex items-center justify-between">
+    <div class="absolute top-0 right-0 bottom-0 w-full max-w-md h-[100dvh] max-h-[100dvh] bg-white border-l border-slate-200 flex flex-col">
+      <div class="px-5 sm:px-6 py-4 sm:py-5 bg-obsidian text-white flex items-center justify-between shrink-0">
         <span class="royal-display text-xs uppercase tracking-[0.2em]">Saved Pieces</span>
-        <button type="button" onclick="window.toggleDrawer('wishlist-drawer', false)" class="p-1 text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="window.toggleDrawer('wishlist-drawer', false)" class="p-2 text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+      <div id="wishlist-items-list" class="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-6"></div>
     </div>
   </div>
 
   <!-- Quick Direct Enquiry Modal (Theme-Matched Obsidian & Silver) -->
-  <div id="quick-enquiry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+  <div id="quick-enquiry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div onclick="window.closeModal('quick-enquiry-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 z-10 space-y-4 shadow-2xl">
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain p-5 sm:p-6 z-10 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-        <span class="royal-display text-xs uppercase tracking-[0.2em] font-bold text-obsidian">Jaipur Atelier Direct Enquiry</span>
-        <button type="button" onclick="window.closeModal('quick-enquiry-modal')" class="text-slate-500 hover:text-obsidian"><i data-lucide="x" class="w-4 h-4"></i></button>
+  <div id="showroom-3d-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="window.closeModal('showroom-3d-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto z-10 shadow-2xl">
+      <div class="px-5 sm:px-6 py-4 bg-obsidian text-white flex items-center justify-between">
+        <span id="showroom-3d-title" class="royal-display text-xs uppercase tracking-[0.2em] truncate pr-2">360° Interactive 3D Preview</span>
+        <button type="button" onclick="window.closeModal('showroom-3d-modal')" class="text-slate-300 hover:text-white p-1 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="modal-enq-product-box" class="hidden items-center gap-3 p-3 rounded-xl bg-silverMist border border-slate-200"></div>
-      <form onsubmit="window.handleDirectEnquirySubmit(event, 'Modal')" class="space-y-3 text-xs">
-        <input type="hidden" id="modal-enq-product-name" value="" />
-        <div>
-          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
-          <input type="text" id="modal-enq-name" required placeholder="Enter Your Name" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
-        </div>
-        <div>
-          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">WhatsApp / Mobile Number *</label>
-          <input type="tel" id="modal-enq-mobile" required placeholder="+91 98XXXXXXXX" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
-        </div>
-        <div>
-          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">City / Country *</label>
-          <input type="text" id="modal-enq-city" required placeholder="e.g. Jaipur, Delhi, Mumbai, London" class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
-        </div>
-        <div>
-          <label class="block text-[9px] uppercase tracking-wider text-slate-600 mb-1">Your Message / Quantity</label>
-          <input type="text" id="modal-enq-msg" placeholder="Need live video, price details, or bulk quote..." class="w-full bg-silverMist border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-obsidian" />
-        </div>
-        <button type="submit" class="btn-silver-primary w-full py-3.5 text-[11px] font-bold uppercase tracking-[0.18em]">
-          <span>Send Enquiry</span>
-        </button>
-      </form>
+      <div id="showroom-3d-canvas-box" class="w-full h-64 sm:h-80 bg-gradient-to-b from-slate-100 to-slate-200 cursor-grab active:cursor-grabbing touch-none"></div>
+      <div class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 bg-white border-t border-slate-200">
+        <span class="text-xs text-slate-600">Drag or touch to rotate 360°</span>
+        <button type="button" id="showroom-3d-open-btn" class="btn-silver-primary px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]"><span>Open Product Page →</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-modal" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-12 sm:pt-20 p-3 sm:p-4">
+    <div onclick="window.closeModal('search-modal')" class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-2xl w-full max-h-[85dvh] flex flex-col p-4 sm:p-8 z-10 space-y-4 sm:space-y-6 shadow-2xl">
+      <div class="search-3d-bar flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-obsidian text-white flex items-center justify-center shrink-0">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </span>
+        <input type="text" id="live-search-input" oninput="window.handleLiveSearch(this.value)" placeholder="SEARCH 92.5 SILVER, CHOKERS, RINGS..." class="w-full bg-transparent text-xs uppercase tracking-[0.12em] text-obsidian font-medium focus:outline-none min-w-0" />
+        <button type="button" onclick="window.closeModal('search-modal')" class="p-1.5 rounded-full bg-slate-200/70 text-slate-700 hover:bg-obsidian hover:text-white transition shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="search-results-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 overflow-y-auto overscroll-contain flex-1"></div>
     </div>
   </div>
 
@@ -1020,7 +1027,7 @@
         <button type="button" onclick="window.closeModal('currency-explainer-modal')" class="text-obsidian"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <p class="text-xs text-slate-600 leading-relaxed">
-        All pieces are handcrafted in Jaipur and priced transparently by destination region to cover insured courier shipping and export documentation.
+        All pieces are handcrafted in Jaipur and priced transparently by destination region using live daily exchange rates to cover insured courier shipping and export documentation.
       </p>
       <div class="border border-slate-200 rounded-xl divide-y divide-slate-200 text-xs bg-silverMist">
         <div class="p-3 flex justify-between"><span>India (INR ₹)</span><span>Base Workshop Rate (1.00x)</span></div>
@@ -1033,9 +1040,9 @@
   </div>
 
   <!-- Mobile Number Capture Popup on Add to Bag (Theme-Matched Obsidian & Silver) -->
-  <div id="lead-capture-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+  <div id="lead-capture-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div onclick="window.closeModal('lead-capture-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]"></div>
-    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 sm:p-7 z-10 space-y-4 shadow-2xl">
+    <div class="relative bg-white border border-slate-300 rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain p-5 sm:p-7 z-10 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
         <span class="royal-display text-xs uppercase tracking-[0.2em] font-bold text-obsidian">Added to Bag • Save Your Cart</span>
         <button type="button" onclick="window.closeModal('lead-capture-modal')" class="text-slate-500 hover:text-obsidian"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -1057,11 +1064,11 @@
     </div>
   </div>
 
-  <!-- Cute Compact Order Confirmation Modal with Party Popper Confetti -->
-  <div id="order-receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-    <div onclick="window.closeModal('order-receipt-modal')" class="absolute inset-0 bg-slate-950/60 backdrop-blur-[3px]"></div>
+  <!-- Cute Couple Order Confirmation Modal with Party Popper Confetti (NO WHATSAPP REDIRECT) -->
+  <div id="order-receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="window.closeModal('order-receipt-modal')" class="absolute inset-0 bg-slate-950/65 backdrop-blur-[4px]"></div>
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-20"></canvas>
-    <div id="order-receipt-content" class="relative bg-white border border-slate-200 rounded-3xl max-w-sm w-full p-6 z-30 space-y-4 shadow-2xl text-center"></div>
+    <div id="order-receipt-content" class="relative bg-white border border-slate-200 rounded-3xl max-w-md w-full p-5 sm:p-6 z-30 space-y-3.5 shadow-2xl text-center max-h-[90dvh] overflow-y-auto overscroll-contain"></div>
   </div>
 
   <!-- Floating WhatsApp Concierge Button (Desktop Only so Mobile Spotlight Dock stays clean) -->
@@ -1073,11 +1080,24 @@
     <span class="tracking-wider uppercase text-[10px]">WhatsApp Inquiry</span>
   </a>
 
-  <div id="editorial-toast" class="fixed bottom-24 lg:bottom-6 right-6 z-50 bg-obsidian text-white px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.18em] border border-slate-600 shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="editorial-toast" class="fixed bottom-24 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-obsidian text-white px-5 sm:px-6 py-3.5 rounded-full text-[11px] uppercase tracking-[0.16em] text-center border border-slate-600 shadow-xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     Added to Bag
   </div>
 
   <script>
+    /* =========================================================================
+       LIFETIME FREE API CONFIGURATION
+       1. Google Sheets + Apps Script (Orders Save + Live Parcel Tracking)
+          -> Paste your deployed Google Apps Script Web App URL below:
+       ========================================================================= */
+    const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+
+    /* 2. Free Daily Currency Rates API (No API Key Needed, Lifetime Free) */
+    const FREE_FX_API_URL = 'https://open.er-api.com/v6/latest/INR';
+
+    /* 3. Free India Post PIN Code Auto-City API (No API Key Needed, Lifetime Free) */
+    const FREE_INDIA_PIN_API = 'https://api.postalpincode.in/pincode/';
+
     const STORAGE_KEY = 'zaveri_jaipur_cms_v1';
     const DEFAULT_PRODUCTS = [{"id": 1, "slug": "hawa-mahal-royal-polki-choker", "name": "Hawa Mahal Royal Polki Choker", "category": "Bridal & Chokers", "subcategory": "Royal Chokers", "tag": "92.5 Silver / Gold Polish", "baseInr": 4800, "material": "92.5 Sterling Silver Base \u2022 22K Antique Gold Polish & Uncut Polki", "dimensions": "Choker Span: 14.5 in + 3 in Adjustable Dori \u2022 Drop Height: 2.2 in \u2022 Weight: 68g", "karigarHours": "42 Hours Hand-Foiling & Jadau Setting in Johari Bazaar, Jaipur", "img": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Hawa Mahal Royal Polki Choker | 92.5 Silver & 22K Gold Polish \u2014 Zaveri Heritage Jaipur", "seoDesc": "Buy Hawa Mahal Royal Polki Choker handcrafted in Johari Bazaar, Jaipur. 92.5 sterling silver & 22K gold-polished bridal choker for C2C collectors and B2B wholesale.", "desc": "Inspired by the honeycombed sandstone jharokhas of Jaipur\u2019s Hawa Mahal, this ceremonial choker pairs mirror-cut Polki stones with 22K antique gold polish and hand-strung pearl drops.", "craftDetails": "Forged on a flexible articulated 92.5 silver-alloy spine so the collar contours naturally to the collarbone without pinching. Reverse features hand-painted Meenakari enamel.", "stylingNote": "Ideal for bridal lehengas, raw silk saris, and evening couture across India, USA, UK, and UAE."}, {"id": 2, "slug": "johari-polki-chandbali-earrings", "name": "Johari Polki Chandbali Earrings", "category": "Jhumkas & Chandbalis", "subcategory": "Polki Chandbalis", "tag": "92.5 Sterling Silver", "baseInr": 3200, "material": "92.5 Sterling Silver \u2022 Uncut Polki & Emerald Cabochons", "dimensions": "Length: 3.1 in \u2022 Width: 1.6 in \u2022 Weight: 19g per earring", "karigarHours": "26 Hours Hand-Engraving & Pearl Cluster Weaving", "img": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Johari Polki Chandbali Earrings | 92.5 Sterling Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Handcrafted Johari Polki Chandbali Earrings in 92.5 sterling silver and 22K gold polish. Worldwide insured delivery from Jaipur.", "desc": "Crescent moon chandbalis hand-set with luminous uncut Polki stones, emerald cabochons, and cascading pearl ghungroo clusters.", "craftDetails": "Engineered with balanced weight distribution and optional ear-chain support for comfortable all-day wear.", "stylingNote": "Pairs effortlessly with low buns or festive silhouettes\u2014wear solo for a bold statement."}, {"id": 3, "slug": "amber-fort-navratna-signet-ring", "name": "Amber Fort Navratna Signet Ring", "category": "92.5 Silver Rings", "subcategory": "Adjustable Signet Rings", "tag": "Adjustable Fit", "baseInr": 2150, "material": "92.5 Sterling Silver \u2022 22K Champagne Gold Polish & Navratna Stones", "dimensions": "Face Diameter: 0.95 in \u2022 Adjustable Inner Band (US 5\u20139 / IN 10\u201320)", "karigarHours": "18 Hours Precision Bezel & Foil Setting", "img": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Amber Fort Navratna Signet Ring | Adjustable 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Adjustable Amber Fort Navratna Signet Ring with uncut Polki and emerald stones in 92.5 silver with 22K gold polish.", "desc": "A regal architectural cocktail ring centering a bezel-set Polki medallion encircled by auspicious Navratna gemstones in brushed 22K gold polish.", "craftDetails": "Features a concealed comfort-fit adjustable shank that eliminates sizing guesswork.", "stylingNote": "Stack alongside minimal silver bands or wear as a signature index ring."}, {"id": 4, "slug": "nahargarh-meenakari-royal-kada", "name": "Nahargarh Meenakari Royal Kada", "category": "Kadas & Bangles", "subcategory": "Hinged Royal Kadas", "tag": "Reverse Meenakari", "baseInr": 3950, "material": "Jeweler Brass & Silver Alloy \u2022 22K Gold Polish & Kiln Enamel", "dimensions": "Inner Diameter: 2.4 in / 2.6 in Hinged Screw Clasp \u2022 Width: 0.85 in", "karigarHours": "34 Hours Kiln-Fired Enamel & Stone Setting", "img": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "seoTitle": "Nahargarh Meenakari Royal Kada | Jaipur Handcrafted Bangle \u2014 Zaveri Heritage", "seoDesc": "Nahargarh Meenakari Royal Kada bangle with hidden screw clasp and 22K gold polish. Direct from Jaipur atelier.", "desc": "Hinged royal wrist kada showcasing bold geometric Kundan work on the exterior and hand-painted lotus Meenakari enamel along the interior rim.", "craftDetails": "Secured with a traditional concealed pin-screw lock that opens smoothly to fit all wrist sizes.", "stylingNote": "Wear as a single sculptural cuff or as a symmetrical bridal pair."}, {"id": 5, "slug": "rani-padmavati-jadau-bridal-haar", "name": "Rani Padmavati Jadau Bridal Haar", "category": "Bridal & Chokers", "subcategory": "Rani Haars", "tag": "Bridal Couture", "baseInr": 6900, "material": "22K Gold-Polished Silver Alloy \u2022 Multi-Strand Pearls & Polki", "dimensions": "Length: 22 in Adjustable \u2022 Central Medallion: 3.4 in \u00d7 2.8 in \u2022 Weight: 112g", "karigarHours": "64 Hours Master Karigar Craftsmanship", "img": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Rani Padmavati Jadau Bridal Haar | Multi-Strand Pearl Necklace \u2014 Zaveri Heritage", "seoDesc": "Rani Padmavati Jadau Bridal Rani Haar with 5-strand freshwater pearls and 22K gold-polished Kundan pendant.", "desc": "Five-row lustrous pearl rani haar anchored by an heirloom Pichwai-inspired Kundan Jadau medallion and emerald bead tassels.", "craftDetails": "Hand-knotted between every pearl strand for fluid drape and lasting durability.", "stylingNote": "Layer over the Hawa Mahal Choker for a complete bridal suite."}, {"id": 6, "slug": "jantar-mantar-celestial-jhumkas", "name": "Jantar Mantar Celestial Jhumkas", "category": "Jhumkas & Chandbalis", "subcategory": "Temple & Dome Jhumkas", "tag": "92.5 Silver Base", "baseInr": 2650, "material": "92.5 Sterling Silver \u2022 22K Gold Polish & Pearl Fringes", "dimensions": "Height: 2.6 in \u2022 Bell Diameter: 1.1 in \u2022 Weight: 16g per earring", "karigarHours": "22 Hours Dome Filigree & Stone Setting", "img": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Jantar Mantar Celestial Jhumkas | 92.5 Silver Earrings \u2014 Zaveri Heritage Jaipur", "seoDesc": "Handcrafted Jantar Mantar Celestial Jhumka earrings in 92.5 silver with 22K gold polish from Jaipur.", "desc": "Sculpted dome jhumkas inspired by Jaipur\u2019s astronomical observatory, crowned with a star-cut Polki stud and delicate pearl fringe.", "craftDetails": "Hollow-forged silver dome keeps the silhouette grand while remaining feather-light on the ear.", "stylingNote": "Ideal for sangeet nights, festive celebrations, and destination weddings."}, {"id": 7, "slug": "sheesh-mahal-mirror-polki-studs", "name": "Sheesh Mahal Mirror Polki Studs", "category": "Kundan & Polki", "subcategory": "Everyday Polki Studs", "tag": "Everyday Couture", "baseInr": 1850, "material": "92.5 Sterling Silver \u2022 Bezel-Set Uncut Polki", "dimensions": "Diameter: 0.85 in \u2022 Push-Back & Clip Support \u2022 Weight: 9g per earring", "karigarHours": "14 Hours Hand-Bezel Setting", "img": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Sheesh Mahal Mirror Polki Studs | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Sheesh Mahal Mirror Polki Stud Earrings in 92.5 silver with 22K antique gold polish.", "desc": "Radiant floral cluster studs echoing the convex mirror mosaics of Amer\u2019s Sheesh Mahal, framed in warm matte 22K gold polish.", "craftDetails": "Fitted with wide comfort-disc backs so the studs sit upright and flush against the ear.", "stylingNote": "Transitions effortlessly from tailored workwear to evening dinners."}, {"id": 8, "slug": "panna-meena-stepwell-band-ring", "name": "Panna Meena Stepwell Band Ring", "category": "92.5 Silver Rings", "subcategory": "Architectural Bands", "tag": "92.5 Silver + Enamel", "baseInr": 1650, "material": "92.5 Sterling Silver \u2022 Ivory & Emerald Enamel", "dimensions": "Band Width: 0.55 in \u2022 Sizes US 6, 7, 8 & Adjustable", "karigarHours": "16 Hours Geometric Chiterai Engraving", "img": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Panna Meena Stepwell Band Ring | 92.5 Sterling Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Panna Meena Stepwell Band Ring with geometric Kundan inlay and Meenakari enamel in 92.5 silver.", "desc": "Tiered geometric band celebrating the symmetrical staircases of Amer\u2019s historic Panna Meena Ka Kund stepwell.", "craftDetails": "Smooth satin-polished interior prevents snagging on fine silk and chiffon fabrics.", "stylingNote": "A favorite among contemporary silver jewellery collectors."}, {"id": 9, "slug": "city-palace-emerald-polki-set", "name": "City Palace Emerald Polki Set", "category": "Kundan & Polki", "subcategory": "Pendant & Earring Suites", "tag": "Pendant + Studs", "baseInr": 3850, "material": "22K Gold-Polished Brass \u2022 Hydro Emerald & Kundan Foil", "dimensions": "Chain: 18 in \u2022 Pendant: 2.1 in \u2022 Matching Studs Included", "karigarHours": "30 Hours Hand-Setting & Pearl Stringing", "img": "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "City Palace Emerald Polki Pendant Set | Zaveri Heritage Jaipur", "seoDesc": "City Palace Emerald Polki Pendant & Earring Set with 22K antique gold polish handcrafted in Jaipur.", "desc": "An octagonal emerald-hued centerpiece haloed by hand-foiled Kundan petals, suspended from a woven pearl chain with matching ear studs.", "craftDetails": "Delivered in a signature presentation box with workshop care instructions.", "stylingNote": "A versatile gift for anniversaries, bridesmaids, and festive occasions."}, {"id": 10, "slug": "aravalli-pachchikam-bangle-pair", "name": "Aravalli Pachchikam Bangle Pair", "category": "Kadas & Bangles", "subcategory": "Pachchikam Bangles", "tag": "Set of 2 \u2022 92.5 Silver", "baseInr": 3450, "material": "92.5 Sterling Silver \u2022 Uncut Polki & Ruby Accents", "dimensions": "Sizes: 2.4, 2.6, 2.8 in \u2022 Width: 0.45 in each (Sold as a Pair)", "karigarHours": "28 Hours Traditional Pachchikam Claw Setting", "img": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Aravalli Pachchikam Bangle Pair | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Aravalli Pachchikam Bangle Pair handcrafted with uncut Polki and ruby accents in 92.5 silver.", "desc": "A matched pair of slender bangles crafted using the traditional Pachchikam technique where silver-gold grooves embrace each stone.", "craftDetails": "Individually hand-grooved without cast molds, giving each bangle subtle artisan character.", "stylingNote": "Frame silk or glass chooda bangles or wear stacked together."}, {"id": 11, "slug": "kishanpole-pearl-satlada-necklace", "name": "Kishanpole Pearl Satlada Necklace", "category": "Bridal & Chokers", "subcategory": "Satlada Necklaces", "tag": "7-Layer Couture", "baseInr": 5400, "material": "22K Gold-Polished Alloy \u2022 Seven-Tier Pearls & Kundan", "dimensions": "Cascading Length: 16 in to 24 in \u2022 Weight: 96g", "karigarHours": "52 Hours Multi-Tier Stringing & Side-Brooch Jadau", "img": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "seoTitle": "Kishanpole Seven-Layer Pearl Satlada Necklace | Zaveri Heritage Jaipur", "seoDesc": "Kishanpole Seven-Layer Pearl Satlada Necklace with Kundan side brooches handcrafted in Jaipur.", "desc": "Seven graduated cascades of hand-selected pearls joined by twin floral Kundan-emerald side brooches inspired by royal Rajputana courts.", "craftDetails": "Features an adjustable silk-braided tassel dori for custom neckline placement.", "stylingNote": "Creates an effortless silhouette over deep-neck blouses and velvet shawls."}, {"id": 12, "slug": "jaigarh-twin-polki-cocktail-ring", "name": "Jaigarh Twin Polki Cocktail Ring", "category": "92.5 Silver Rings", "subcategory": "Cocktail Rings", "tag": "92.5 Silver + Polki", "baseInr": 1950, "material": "92.5 Sterling Silver \u2022 Dual Uncut Polki Stones", "dimensions": "Span: 1.1 in \u2022 Comfort Adjustable Band", "karigarHours": "19 Hours Twin-Bezel Forging", "img": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85", "img2": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85", "img3": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85", "vid1": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "vid2": "https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4", "seoTitle": "Jaigarh Twin Polki Cocktail Ring | 92.5 Silver \u2014 Zaveri Heritage Jaipur", "seoDesc": "Jaigarh Twin Polki Cocktail Ring in 92.5 sterling silver with 22K champagne gold polish.", "desc": "Toi-et-moi inspired dual-stone ring pairing a pear-cut Polki with an emerald-cut Kundan medallion on an open sculptural silver band.", "craftDetails": "Electroplated with 2 microns of 22K champagne gold polish and sealed with anti-tarnish protection.", "stylingNote": "A modern crossover piece loved by both Indian bridal clients and international editors."}];
     const DEFAULT_CATEGORIES = [{"name": "Kundan & Polki", "subcategories": ["Everyday Polki Studs", "Pendant & Earring Suites"]}, {"name": "Bridal & Chokers", "subcategories": ["Royal Chokers", "Rani Haars", "Satlada Necklaces"]}, {"name": "Jhumkas & Chandbalis", "subcategories": ["Polki Chandbalis", "Temple & Dome Jhumkas"]}, {"name": "92.5 Silver Rings", "subcategories": ["Adjustable Signet Rings", "Architectural Bands", "Cocktail Rings"]}, {"name": "Kadas & Bangles", "subcategories": ["Hinged Royal Kadas", "Pachchikam Bangles"]}];
@@ -1111,14 +1131,65 @@
     let HERO_SLIDES = CMS.slides;
     let SITE_CONTENT = CMS.content;
 
+    /* Exchange Rates (Auto-Updated Daily via Lifetime Free Open ExchangeRate API) */
     const FX_CONFIG = {
-      IN: { label: 'India (₹ INR)', symbol: '₹', rate: 1, mult: 1.0 },
-      US: { label: 'USA ($ USD)', symbol: '$', rate: 0.012, mult: 1.35 },
-      UK: { label: 'UK (£ GBP)', symbol: '£', rate: 0.0095, mult: 1.35 },
-      CA: { label: 'Canada (CA$)', symbol: 'CA$', rate: 0.0165, mult: 1.35 },
-      AU: { label: 'Australia (A$)', symbol: 'A$', rate: 0.0185, mult: 1.35 },
-      AE: { label: 'UAE (AED)', symbol: 'AED ', rate: 0.044, mult: 1.25 },
-      EU: { label: 'Europe (€ EUR)', symbol: '€', rate: 0.011, mult: 1.35 }
+      IN: { label: 'India (₹ INR)', symbol: '₹', code: 'INR', rate: 1, mult: 1.0 },
+      US: { label: 'USA ($ USD)', symbol: '$', code: 'USD', rate: 0.012, mult: 1.35 },
+      UK: { label: 'UK (£ GBP)', symbol: '£', code: 'GBP', rate: 0.0095, mult: 1.35 },
+      CA: { label: 'Canada (CA$)', symbol: 'CA$', code: 'CAD', rate: 0.0165, mult: 1.35 },
+      AU: { label: 'Australia (A$)', symbol: 'A$', code: 'AUD', rate: 0.0185, mult: 1.35 },
+      AE: { label: 'UAE (AED)', symbol: 'AED ', code: 'AED', rate: 0.044, mult: 1.25 },
+      EU: { label: 'Europe (€ EUR)', symbol: '€', code: 'EUR', rate: 0.011, mult: 1.35 }
+    };
+
+    /* Fetch Live Daily Currency Rates (100% Free, No API Key Required) */
+    async function fetchLiveExchangeRates() {
+      try {
+        const res = await fetch(FREE_FX_API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.rates) {
+          Object.keys(FX_CONFIG).forEach(k => {
+            const iso = FX_CONFIG[k].code;
+            if (iso && data.rates[iso]) {
+              FX_CONFIG[k].rate = data.rates[iso];
+            }
+          });
+          if (state.country !== 'IN') {
+            window.renderProductGrid();
+            window.renderCart();
+            window.renderWishlist();
+            window.recalcBulkEstimator();
+          }
+        }
+      } catch (e) {
+        // Silently keep fallback rates if offline
+      }
+    }
+
+    /* Auto-Fill City & State from 6-Digit Indian PIN Code (100% Free India Post API) */
+    let pinLookupTimer = null;
+    window.handlePinAutoLookup = function(rawPin) {
+      const cleanPin = (rawPin || '').replace(/\D/g, '');
+      if (pinLookupTimer) clearTimeout(pinLookupTimer);
+      if (cleanPin.length !== 6) return;
+      pinLookupTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(FREE_INDIA_PIN_API + cleanPin);
+          if (!res.ok) return;
+          const json = await res.json();
+          if (Array.isArray(json) && json[0] && json[0].Status === 'Success' && json[0].PostOffice && json[0].PostOffice.length) {
+            const po = json[0].PostOffice[0];
+            const autoCity = `${po.District}, ${po.State}`;
+            const cityInput = document.getElementById('cust-city');
+            if (cityInput) {
+              cityInput.value = autoCity;
+              window.updateDeliveryEtaPreview();
+              showToast('City Detected: ' + autoCity);
+            }
+          }
+        } catch (e) {}
+      }, 350);
     };
 
     let state = {
@@ -1174,6 +1245,37 @@
       toast.classList.remove('translate-y-24', 'opacity-0');
       setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2600);
     }
+
+    /* Copy Order ID Helper */
+    window.copyOrderIdToClipboard = function(orderId, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(orderId).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = orderId;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      if (btnEl) {
+        const prev = btnEl.innerText;
+        btnEl.innerText = 'Copied ✓';
+        setTimeout(() => { btnEl.innerText = prev; }, 2000);
+      }
+      showToast('Order ID Copied: ' + orderId);
+    };
+
+    /* Quick Jump to Live Tracking from Order Confirmation Popup */
+    window.openTrackingWithOrderId = function(orderId) {
+      window.closeModal('order-receipt-modal');
+      window.switchMainView('orders');
+      const input = document.getElementById('track-order-id');
+      if (input) {
+        input.value = orderId;
+        window.handleTrackOrder(null, orderId);
+      }
+    };
 
     /* ============================================================
        REALISTIC 3D INFLATED BALLOON & BUBBLE SPRING PHYSICS ENGINE
@@ -1250,17 +1352,24 @@
       btn.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
       btn.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
       btn.style.setProperty('--poke', '1');
-      // Volume-preserving balloon squish (widens slightly when pressed down)
       animateBalloonSpring(btn, 1.055, 0.89, 2);
     }, { passive: true });
 
     window.addEventListener('pointerup', () => {
       document.querySelectorAll('[data-pressed="1"]').forEach((btn) => {
         delete btn.dataset.pressed;
+        btn.style.setProperty('--poke', '0');
         const p = getBalloonPhysics(btn);
-        // Elastic balloon rebound overshoot
         p.vx += 0.045;
         p.vy += 0.065;
+        animateBalloonSpring(btn, 1, 1, 0);
+      });
+    }, { passive: true });
+
+    window.addEventListener('pointercancel', () => {
+      document.querySelectorAll('[data-pressed="1"]').forEach((btn) => {
+        delete btn.dataset.pressed;
+        btn.style.setProperty('--poke', '0');
         animateBalloonSpring(btn, 1, 1, 0);
       });
     }, { passive: true });
@@ -1731,8 +1840,16 @@
       const camera = new THREE.PerspectiveCamera(42, box.clientWidth / box.clientHeight, 0.1, 100);
       camera.position.z = 4.2;
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(box.clientWidth, box.clientHeight);
       box.appendChild(renderer.domElement);
+      const handle3DResize = () => {
+        if (!box.clientWidth || !box.clientHeight) return;
+        camera.aspect = box.clientWidth / box.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(box.clientWidth, box.clientHeight);
+      };
+      window.addEventListener('resize', handle3DResize);
       scene.add(new THREE.AmbientLight(0xffffff, 1.2));
       const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
       dirLight.position.set(4, 6, 5);
@@ -1810,6 +1927,19 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, payloadObj))
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    /* Send Order to Lifetime Free Google Sheets via Google Apps Script */
+    function saveOrderToGoogleSheet(orderPayload) {
+      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith('https://')) return;
+      try {
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload)
         }).catch(() => {});
       } catch (e) {}
     }
@@ -1931,11 +2061,9 @@
         Quantity_Added: lastAddedQty,
         Total_Bag_Pieces: totalPcs
       });
-      const waText = `Namaste Zaveri Jaipur! Maine abhi bag me add kiya hai:%0A*Name:* ${encodeURIComponent(cname)}%0A*Product:* ${encodeURIComponent(prod.name)} (Qty: ${lastAddedQty})%0A*Total Bag Pcs:* ${totalPcs}%0A*Mera Mobile:* ${encodeURIComponent(mob)}`;
-      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${waText}`, '_blank', 'noopener');
       window.closeModal('lead-capture-modal');
       window.toggleDrawer('cart-drawer', true);
-      showToast('Details Saved & Sent to Atelier!');
+      showToast('Details Saved! Complete your order in Bag.');
     };
 
     function calculateDeliveryEta(cityText, countryCode) {
@@ -1950,7 +2078,7 @@
     window.updateDeliveryEtaPreview = function() {
       const city = document.getElementById('cust-city')?.value || '';
       const etaEl = document.getElementById('delivery-eta-text');
-      if (etaEl) etaEl.textContent = city.trim() ? 'Estimated Delivery: ' + calculateDeliveryEta(city, state.country) : 'Enter City to check estimated insured delivery time from Jaipur.';
+      if (etaEl) etaEl.textContent = city.trim() ? 'Estimated Delivery: ' + calculateDeliveryEta(city, state.country) : 'Enter City or 6-digit PIN to check estimated insured delivery time from Jaipur.';
     };
 
     window.addToCart = function(id, qty = 1) {
@@ -2142,6 +2270,12 @@
       draw();
     };
 
+    /* =========================================================================
+       CONFIRM ORDER HANDLER
+       - NO WhatsApp Redirect!
+       - Opens Cute Couple Holding Shopping Bag Popup with Thank You & Order ID
+       - Saves Order to Lifetime Free Google Sheets + Email + LocalStorage
+       ========================================================================= */
     window.handleCheckout = function(e) {
       if (e) e.preventDefault();
       if (!state.cart.length) {
@@ -2175,14 +2309,40 @@
       }).filter(Boolean);
 
       const totalFormatted = formatPrice(finalTotalInr);
+      const itemsSummary = orderedItems.map(i => `${i.name} (x${i.qty} @ ${i.unitPrice})`).join(', ');
+      const orderDateStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 
+      // 1. Save locally so instant order tracking works immediately
       try {
         const prevOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-        prevOrders.unshift({ orderId, name, mobile, city, pincode, address, eta, totalFormatted, items: orderedItems, date: new Date().toLocaleDateString() });
+        prevOrders.unshift({
+          orderId,
+          name,
+          mobile,
+          city,
+          pincode,
+          address,
+          eta,
+          totalFormatted,
+          items: orderedItems,
+          status: 'Order Confirmed (Jaipur Workshop)',
+          date: orderDateStr
+        });
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(prevOrders));
       } catch (err) {}
 
-      const itemsSummary = orderedItems.map(i => `${i.name} (x${i.qty} @ ${i.unitPrice})`).join(', ');
+      // 2. Save to Lifetime Free Google Sheets API
+      saveOrderToGoogleSheet({
+        orderId: orderId,
+        name: name,
+        phone: mobile,
+        city: city,
+        pincode: pincode,
+        address: address + ' | Items: ' + itemsSummary,
+        total: totalFormatted
+      });
+
+      // 3. Free Owner Email Notification (Backup)
       sendOwnerEmailNotification(`NEW CONFIRMED ORDER ${orderId} - Zaveri Heritage Jaipur`, {
         Order_ID: orderId,
         Customer_Name: name,
@@ -2196,31 +2356,41 @@
         Products: itemsSummary
       });
 
-      const ownerOrderMsg = `NEW ORDER CONFIRMED!%0A*Order ID:* ${orderId}%0A*Customer:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(mobile)}%0A*City/PIN:* ${encodeURIComponent(city + ' - ' + pincode)}%0A*Address:* ${encodeURIComponent(address)}%0A*Items (${totalQty} Pcs):* ${encodeURIComponent(itemsSummary)}%0A*Total:* ${encodeURIComponent(totalFormatted)}%0A*ETA:* ${encodeURIComponent(eta)}`;
-
+      // 4. Render Cute Couple Holding Shopping Bag Thank You Popup (NO WHATSAPP OPEN)
       document.getElementById('order-receipt-content').innerHTML = `
-        <button type="button" onclick="window.closeModal('order-receipt-modal')" aria-label="Close" class="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-silverMist text-slate-500 hover:text-obsidian flex items-center justify-center transition">
+        <button type="button" onclick="window.closeModal('order-receipt-modal')" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-silverMist text-slate-500 hover:text-obsidian flex items-center justify-center transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
 
+        <!-- Cute Couple Shopping Image (Upload thankyou-couple.jpg in same folder as index.html) -->
         <div class="cute-popper-badge pt-1">
-          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-slate-100 via-white to-slate-200 border border-slate-300 shadow-md text-3xl">
-            🎉
-          </div>
-          <div class="flex justify-center gap-2 text-base -mt-2">
-            <span>🎊</span><span>✨</span><span>🥳</span>
-          </div>
+          <img
+            src="thankyou-couple.jpg"
+            alt="Thank You for Shopping with Zaveri Heritage Jaipur"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x360/FFF7ED/0F172A?text=Thank+You+ZHJ';"
+            class="w-44 sm:w-52 h-auto mx-auto object-contain rounded-2xl select-none"
+          />
         </div>
 
         <div class="space-y-1">
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Thank You, ${name}! 💖</p>
-          <h2 class="royal-display text-lg sm:text-xl font-bold text-obsidian bg-silverMist border border-slate-300 rounded-2xl py-2 px-3 inline-block">
-            Order No: ${orderId}
-          </h2>
-          <p class="text-[11px] text-slate-600 pt-1">Aapka order confirm ho gaya hai! ✨</p>
+          <h2 class="royal-display text-xl sm:text-2xl font-bold text-obsidian">Thank You, ${name}! 💖</h2>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Aapka order <strong>Zaveri Heritage Jaipur</strong> me confirm ho gaya hai. Niche di gayi Order ID save kar lein taaki aap apna parcel aasani se track kar sakein.
+          </p>
         </div>
 
-        <div class="bg-silverMist/80 border border-slate-200 rounded-2xl p-3 text-left space-y-2 max-h-40 overflow-y-auto">
+        <!-- Copyable Order ID Box -->
+        <div class="bg-silverMist border-2 border-dashed border-slate-300 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="text-left">
+            <p class="text-[9px] uppercase tracking-[0.18em] text-slate-500 font-bold">Your Order ID</p>
+            <p class="royal-display text-lg sm:text-xl font-bold text-obsidian tracking-wider">${orderId}</p>
+          </div>
+          <button type="button" onclick="window.copyOrderIdToClipboard('${orderId}', this)" class="btn-silver-primary px-4 py-2 text-[10px] font-bold uppercase tracking-wider shrink-0">
+            <span>Copy ID</span>
+          </button>
+        </div>
+
+        <div class="bg-silverMist/80 border border-slate-200 rounded-2xl p-3 text-left space-y-2 max-h-36 overflow-y-auto">
           ${orderedItems.map(item => `
             <div class="flex items-center gap-2.5 bg-white p-2 rounded-xl border border-slate-200/80">
               <img src="${item.img}" alt="${item.name}" class="w-10 h-11 object-cover rounded-lg border border-slate-200 shrink-0" />
@@ -2237,25 +2407,15 @@
           <p>💰 <strong>Total:</strong> ${totalFormatted} (${totalQty} Pcs)</p>
         </div>
 
-        <div class="space-y-2 pt-1">
-          <a href="https://wa.me/${OWNER_WHATSAPP}?text=${ownerOrderMsg}" target="_blank" rel="noopener" class="btn-silver-primary w-full py-3 text-[11px] font-bold uppercase tracking-[0.18em] block text-center">
-            <span>Send Order on WhatsApp ↗</span>
-          </a>
-          <button type="button" onclick="window.closeModal('order-receipt-modal')" class="btn-silver-secondary w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="window.openTrackingWithOrderId('${orderId}')" class="btn-silver-primary py-3 text-[10px] font-bold uppercase tracking-[0.16em]">
+            <span>Track My Order</span>
+          </button>
+          <button type="button" onclick="window.closeModal('order-receipt-modal')" class="btn-silver-secondary py-3 text-[10px] font-semibold uppercase tracking-[0.16em]">
             <span>Continue Shopping ✨</span>
           </button>
         </div>
       `;
-
-      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${ownerOrderMsg}`;
-      try {
-        const popWin = window.open(waUrl, '_blank', 'noopener');
-        if (!popWin || popWin.closed || typeof popWin.closed === 'undefined') {
-          window.location.href = waUrl;
-        }
-      } catch (err) {
-        window.location.href = waUrl;
-      }
 
       state.cart = [];
       window.renderCart();
@@ -2265,10 +2425,109 @@
       if (window.lucide) window.lucide.createIcons();
     };
 
-    window.handleTrackOrder = function(e) {
-      e.preventDefault();
-      document.getElementById('tracked-ref-display').textContent = document.getElementById('track-order-id').value;
-      showToast('Shipment Status Updated');
+    /* =========================================================================
+       LIVE PARCEL TRACKING (GOOGLE SHEETS API + LOCALSTORAGE FALLBACK)
+       ========================================================================= */
+    function updateTrackingStepsUI(statusText) {
+      const s = (statusText || '').toLowerCase();
+      let activeStep = 1;
+      if (s.includes('deliver')) activeStep = 4;
+      else if (s.includes('transit') || s.includes('hub') || s.includes('out for')) activeStep = 3;
+      else if (s.includes('dispatch') || s.includes('ship') || s.includes('courier') || s.includes('pack')) activeStep = 2;
+
+      const stepLabels = [
+        { num: '01', title: 'Order Confirmed & Jaipur QC' },
+        { num: '02', title: 'Dispatched from Jaipur' },
+        { num: '03', title: 'Arrived at Destination Hub' },
+        { num: '04', title: 'Doorstep Delivery' }
+      ];
+
+      stepLabels.forEach((st, idx) => {
+        const el = document.getElementById('track-step-' + (idx + 1));
+        if (!el) return;
+        const stepNum = idx + 1;
+        if (stepNum < activeStep || (activeStep === 4 && stepNum === 4)) {
+          el.className = 'p-4 rounded-xl bg-obsidian text-white';
+          el.innerHTML = `<p class="text-[10px] uppercase text-slate-300">STEP ${st.num} • DONE</p><p class="font-medium mt-1">${st.title}</p>`;
+        } else if (stepNum === activeStep) {
+          el.className = 'p-4 rounded-xl bg-silverMist border-2 border-obsidian text-obsidian';
+          el.innerHTML = `<p class="text-[10px] uppercase text-slate-600 font-bold">STEP ${st.num} • CURRENT</p><p class="font-semibold mt-1">${st.title}</p>`;
+        } else {
+          el.className = 'p-4 rounded-xl border border-slate-200 text-slate-500';
+          el.innerHTML = `<p class="text-[10px] uppercase">STEP ${st.num} • UPCOMING</p><p class="font-medium mt-1">${st.title}</p>`;
+        }
+      });
+    }
+
+    window.handleTrackOrder = async function(e, forcedOrderId = null) {
+      if (e) e.preventDefault();
+      const rawId = (forcedOrderId || document.getElementById('track-order-id')?.value || '').trim().toUpperCase();
+      if (!rawId) {
+        showToast('Please enter a valid Order ID');
+        return;
+      }
+
+      const refEl = document.getElementById('tracked-ref-display');
+      const metaEl = document.getElementById('tracked-meta-display');
+      const badgeEl = document.getElementById('tracked-status-badge');
+      const btnEl = document.getElementById('track-submit-btn');
+
+      if (refEl) refEl.textContent = rawId;
+      if (btnEl) btnEl.innerHTML = '<span>Checking...</span>';
+
+      let foundRecord = null;
+
+      // 1. Try Live Google Sheets API First
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith('https://')) {
+        try {
+          const res = await fetch(GOOGLE_SCRIPT_URL + '?orderId=' + encodeURIComponent(rawId));
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.found) {
+              foundRecord = {
+                orderId: data.orderId,
+                name: data.name,
+                city: data.city,
+                total: data.total,
+                date: data.date,
+                status: data.status || 'Order Confirmed (Jaipur Workshop)'
+              };
+            }
+          }
+        } catch (err) {}
+      }
+
+      // 2. Fallback to Local Confirmed Orders
+      if (!foundRecord) {
+        try {
+          const localOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+          const match = localOrders.find(o => (o.orderId || '').toUpperCase() === rawId);
+          if (match) {
+            foundRecord = {
+              orderId: match.orderId,
+              name: match.name,
+              city: match.city,
+              total: match.totalFormatted,
+              date: match.date,
+              status: match.status || 'Order Confirmed (Jaipur Workshop)'
+            };
+          }
+        } catch (err) {}
+      }
+
+      if (btnEl) btnEl.innerHTML = '<span>Locate Parcel</span>';
+
+      if (foundRecord) {
+        if (metaEl) metaEl.textContent = `Customer: ${foundRecord.name} • City: ${foundRecord.city} • Total: ${foundRecord.total}`;
+        if (badgeEl) badgeEl.textContent = foundRecord.status;
+        updateTrackingStepsUI(foundRecord.status);
+        showToast('Live Parcel Status Loaded');
+      } else {
+        if (metaEl) metaEl.textContent = 'Order ID not found yet. Please double-check your Order ID or contact our Jaipur desk.';
+        if (badgeEl) badgeEl.textContent = 'NOT FOUND';
+        updateTrackingStepsUI('confirmed');
+        showToast('Order ID not found');
+      }
     };
 
     window.switchMainView = function(view) {
@@ -2288,20 +2547,31 @@
     };
 
     window.toggleMobileNav = function() { document.getElementById('mobile-nav-menu').classList.toggle('hidden'); };
-    window.toggleDrawer = function(id, open) { document.getElementById(id).classList.toggle('hidden', !open); };
+    window.toggleDrawer = function(id, open) {
+      document.getElementById(id).classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
     window.openModal = function(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
       if (id === 'search-modal') {
         window.handleLiveSearch('');
         setTimeout(() => { const inp = document.getElementById('live-search-input'); if (inp) inp.focus(); }, 60);
       }
     };
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+      const anyOpen = ['cart-drawer', 'wishlist-drawer', 'quick-enquiry-modal', 'showroom-3d-modal', 'search-modal', 'currency-explainer-modal', 'lead-capture-modal', 'order-receipt-modal']
+        .some(mid => !document.getElementById(mid)?.classList.contains('hidden'));
+      if (!anyOpen) document.body.style.overflow = '';
+    };
     window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
 
     document.addEventListener('DOMContentLoaded', () => {
       injectStructuredSchema();
+      fetchLiveExchangeRates();
       window.buildHeroSlidesDOM();
       window.renderHeroSlide();
       window.startHeroAutoplay();
