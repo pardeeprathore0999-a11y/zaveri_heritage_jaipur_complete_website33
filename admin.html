@@ -22,6 +22,267 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+<!-- === ZAVERI HERITAGE JAIPUR: FULL ADMIN AUTH SYSTEM === -->
+<style>
+  #zhj-lock-overlay, #zhj-change-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: radial-gradient(circle at top, #1e1810 0%, #090807 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 20px;
+  }
+  #zhj-lock-overlay.hidden, #zhj-change-modal.hidden { display: none; }
+  #zhj-change-modal { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); }
+
+  .zhj-card {
+    width: 100%;
+    max-width: 390px;
+    background: linear-gradient(145deg, #1c1812, #0e0c0a);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    padding: 32px 26px;
+    text-align: center;
+    color: #f8f5ec;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(212, 175, 55, 0.12);
+  }
+
+  .zhj-crest {
+    width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%;
+    background: linear-gradient(135deg, #f3d27a, #b8860b); color: #14100a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800;
+  }
+
+  .zhj-title {
+    margin: 0 0 4px; font-size: 20px; letter-spacing: 1px; text-transform: uppercase;
+    color: #f3d27a;
+  }
+  .zhj-sub { margin: 0 0 20px; font-size: 12px; color: #9e9177; }
+
+  .zhj-input {
+    width: 100%; padding: 12px 14px; margin-bottom: 12px; border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.3); background: #0a0908;
+    color: #fff; font-size: 14px; box-sizing: border-box; outline: none;
+  }
+  .zhj-input:focus { border-color: #d4af37; }
+
+  .zhj-btn {
+    width: 100%; padding: 12px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #e5c158, #b8860b); color: #14100a;
+    font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+  }
+  .zhj-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .zhj-link {
+    display: inline-block; margin-top: 14px; font-size: 13px; color: #d4af37;
+    background: none; border: none; cursor: pointer; text-decoration: underline;
+  }
+
+  .zhj-msg { margin: 12px 0 0; font-size: 13px; min-height: 18px; color: #f87171; }
+  .zhj-msg.ok { color: #4ade80; }
+
+  /* Top-right Floating Admin Controls */
+  #zhj-admin-bar {
+    position: fixed; top: 14px; right: 16px; z-index: 99999;
+    display: none; gap: 8px; font-family: 'Segoe UI', sans-serif;
+  }
+  .zhj-pill-btn {
+    padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(212, 175, 55, 0.5); background: #14110c;
+    color: #f3d27a; font-size: 12px; font-weight: 600;
+  }
+  .zhj-pill-btn:hover { background: #d4af37; color: #14100a; }
+</style>
+
+<!-- 1. LOGIN & FORGOT PASSWORD OVERLAY -->
+<div id="zhj-lock-overlay">
+  <div class="zhj-card">
+    <div class="zhj-crest">ZH</div>
+    <h2 class="zhj-title">Zaveri Heritage</h2>
+    <p class="zhj-sub" id="zhj-view-sub">Admin Panel Login</p>
+
+    <!-- Login View -->
+    <div id="zhj-login-view">
+      <input type="text" id="zhj-user" class="zhj-input" placeholder="Username (e.g. admin)" />
+      <input type="password" id="zhj-pass" class="zhj-input" placeholder="Password" />
+      <button type="button" class="zhj-btn" id="zhj-login-btn" onclick="zhjLogin()">Login</button>
+      <button type="button" class="zhj-link" onclick="showForgotView()">Forgot Password? (Gmail OTP)</button>
+    </div>
+
+    <!-- Forgot Password View -->
+    <div id="zhj-forgot-view" style="display:none;">
+      <button type="button" class="zhj-btn" id="zhj-otp-btn" onclick="zhjSendOtp()" style="margin-bottom:14px;">
+        Send OTP to My Gmail
+      </button>
+      <input type="text" id="zhj-otp-code" class="zhj-input" placeholder="Enter 6-Digit Gmail OTP" />
+      <input type="text" id="zhj-reset-user" class="zhj-input" placeholder="New Username (min 3 chars)" />
+      <input type="password" id="zhj-reset-pass" class="zhj-input" placeholder="New Password (min 4 chars)" />
+      <button type="button" class="zhj-btn" onclick="zhjResetPassword()">Verify OTP & Save</button>
+      <button type="button" class="zhj-link" onclick="showLoginView()">Back to Login</button>
+    </div>
+
+    <p id="zhj-auth-msg" class="zhj-msg"></p>
+  </div>
+</div>
+
+<!-- 2. TOP BAR (Login hone ke baad dikhega) -->
+<div id="zhj-admin-bar">
+  <button type="button" class="zhj-pill-btn" onclick="openChangeModal()">Change Password</button>
+  <button type="button" class="zhj-pill-btn" onclick="zhjLogout()">Logout</button>
+</div>
+
+<!-- 3. CHANGE PASSWORD MODAL -->
+<div id="zhj-change-modal" class="hidden">
+  <div class="zhj-card">
+    <h2 class="zhj-title">Update Login</h2>
+    <p class="zhj-sub">Naya Username aur Password set karein</p>
+    <input type="password" id="zhj-old-pass" class="zhj-input" placeholder="Purana Password" />
+    <input type="text" id="zhj-new-user" class="zhj-input" placeholder="Naya Username (min 3 chars)" />
+    <input type="password" id="zhj-new-pass" class="zhj-input" placeholder="Naya Password (min 4 chars)" />
+    <button type="button" class="zhj-btn" onclick="zhjChangePassword()">Update Now</button>
+    <button type="button" class="zhj-link" onclick="closeChangeModal()">Cancel</button>
+    <p id="zhj-change-msg" class="zhj-msg"></p>
+  </div>
+</div>
+
+<script>
+  // YAHAN APNA GOOGLE APPS SCRIPT WEB APP URL PASTE KAREIN
+  const SCRIPT_URL = "YAHAN_APNA_WEB_APP_URL_PASTE_KAREIN";
+  const SESSION_KEY = "zhj_admin_logged_in";
+
+  const overlay = document.getElementById("zhj-lock-overlay");
+  const adminBar = document.getElementById("zhj-admin-bar");
+  const authMsg = document.getElementById("zhj-auth-msg");
+
+  function setMsg(el, text, isOk = false) {
+    el.textContent = text;
+    el.className = isOk ? "zhj-msg ok" : "zhj-msg";
+  }
+
+  function unlockUI() {
+    overlay.classList.add("hidden");
+    adminBar.style.display = "flex";
+    document.body.style.overflow = "";
+  }
+
+  function lockUI() {
+    overlay.classList.remove("hidden");
+    adminBar.style.display = "none";
+    document.body.style.overflow = "hidden";
+  }
+
+  if (sessionStorage.getItem(SESSION_KEY) === "yes") {
+    unlockUI();
+  } else {
+    document.body.style.overflow = "hidden";
+  }
+
+  async function callApi(payload) {
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function zhjLogin() {
+    const username = document.getElementById("zhj-user").value.trim();
+    const password = document.getElementById("zhj-pass").value.trim();
+    if (!username || !password) return setMsg(authMsg, "Username aur Password dono dalein.");
+
+    setMsg(authMsg, "Checking...", true);
+    try {
+      const res = await callApi({ action: "login", username, password });
+      if (res.success) {
+        sessionStorage.setItem(SESSION_KEY, "yes");
+        setMsg(authMsg, "");
+        unlockUI();
+      } else {
+        setMsg(authMsg, res.message);
+      }
+    } catch {
+      setMsg(authMsg, "Server se connect nahi ho paya.");
+    }
+  }
+
+  function showForgotView() {
+    document.getElementById("zhj-login-view").style.display = "none";
+    document.getElementById("zhj-forgot-view").style.display = "block";
+    document.getElementById("zhj-view-sub").textContent = "Reset via Gmail OTP";
+    setMsg(authMsg, "");
+  }
+
+  function showLoginView() {
+    document.getElementById("zhj-forgot-view").style.display = "none";
+    document.getElementById("zhj-login-view").style.display = "block";
+    document.getElementById("zhj-view-sub").textContent = "Admin Panel Login";
+    setMsg(authMsg, "");
+  }
+
+  async function zhjSendOtp() {
+    setMsg(authMsg, "OTP bheja ja raha hai...", true);
+    try {
+      const res = await callApi({ action: "send_otp" });
+      setMsg(authMsg, res.message, res.success);
+    } catch {
+      setMsg(authMsg, "OTP bhejne mein error aaya.");
+    }
+  }
+
+  async function zhjResetPassword() {
+    const otp = document.getElementById("zhj-otp-code").value.trim();
+    const newUsername = document.getElementById("zhj-reset-user").value.trim();
+    const newPassword = document.getElementById("zhj-reset-pass").value.trim();
+    if (!otp || !newUsername || !newPassword) return setMsg(authMsg, "Sabhi fields bharein.");
+
+    setMsg(authMsg, "Verifying OTP...", true);
+    try {
+      const res = await callApi({ action: "reset_password", otp, newUsername, newPassword });
+      setMsg(authMsg, res.message, res.success);
+      if (res.success) setTimeout(showLoginView, 1500);
+    } catch {
+      setMsg(authMsg, "Reset karne mein error aaya.");
+    }
+  }
+
+  function openChangeModal() {
+    document.getElementById("zhj-change-modal").classList.remove("hidden");
+    setMsg(document.getElementById("zhj-change-msg"), "");
+  }
+
+  function closeChangeModal() {
+    document.getElementById("zhj-change-modal").classList.add("hidden");
+  }
+
+  async function zhjChangePassword() {
+    const msgEl = document.getElementById("zhj-change-msg");
+    const oldPassword = document.getElementById("zhj-old-pass").value.trim();
+    const newUsername = document.getElementById("zhj-new-user").value.trim();
+    const newPassword = document.getElementById("zhj-new-pass").value.trim();
+    if (!oldPassword || !newUsername || !newPassword) return setMsg(msgEl, "Sabhi fields bharein.");
+
+    setMsg(msgEl, "Updating...", true);
+    try {
+      const res = await callApi({ action: "change_password", oldPassword, newUsername, newPassword });
+      setMsg(msgEl, res.message, res.success);
+      if (res.success) setTimeout(closeChangeModal, 1200);
+    } catch {
+      setMsg(msgEl, "Update karne mein error aaya.");
+    }
+  }
+
+  function zhjLogout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById("zhj-pass").value = "";
+    lockUI();
+  }
+</script>
+<!-- === END FULL ADMIN AUTH SYSTEM === -->
 
   <!-- Top Admin Header -->
   <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
