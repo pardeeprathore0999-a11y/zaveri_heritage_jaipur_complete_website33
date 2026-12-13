@@ -289,7 +289,7 @@
         <!-- Center: Brand Crest -->
         <div class="text-center min-w-0 flex-1 lg:flex-none px-1">
           <button type="button" onclick="window.switchMainView('storefront')" class="inline-flex flex-col items-center group max-w-full">
-            <span class="font-display text-base sm:text-2xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-obsidian group-hover:text-silverSlate transition leading-tight">ZAVERI</span>
+            <span class="font-display text-base sm:text-2xl font-semibold tracking-[0.14em] sm:tracking-[0.22em] text-obsidian group-hover:text-silverSlate transition leading-tight cms-brand-title">ZAVERI</span>
             <span class="text-[6.5px] sm:text-[8px] tracking-[0.14em] sm:tracking-[0.26em] uppercase text-silverSlate whitespace-nowrap">JAIPUR • 92.5 SILVER</span>
           </button>
         </div>
@@ -344,7 +344,7 @@
     <div class="absolute top-0 left-0 bottom-0 w-[82%] max-w-xs bg-white h-full flex flex-col shadow-2xl border-r border-slate-200">
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-silverMist">
         <div>
-          <span class="font-display text-base font-semibold tracking-[0.2em] text-obsidian block">ZAVERI</span>
+          <span class="font-display text-base font-semibold tracking-[0.2em] text-obsidian block cms-brand-title">ZAVERI</span>
           <span class="text-[8px] tracking-[0.22em] uppercase text-silverSlate">JOHARI BAZAAR, JAIPUR</span>
         </div>
         <button type="button" onclick="window.toggleMobileNav(false)" class="balloon-theme-silver w-8 h-8 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -559,7 +559,7 @@
       <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-7">
           <p class="text-[10px] uppercase tracking-[0.24em] text-silverSlate font-semibold">COMPLETE CATALOGUE</p>
-          <h2 class="section-heading-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-1">Explore All Handcrafted Jewellery</h2>
+          <h2 class="section-heading-serif text-3xl sm:text-4xl font-semibold text-obsidian mt-1 cms-col-heading">Explore All Handcrafted Jewellery</h2>
         </div>
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-200">
@@ -586,7 +586,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
           <div class="lg:col-span-6 space-y-4 text-center lg:text-left">
             <span class="inline-block bg-silverMist border border-slate-300 text-matteBlack px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold">BOUTIQUE &amp; WEDDING WHOLESALE</span>
-            <h2 class="section-heading-serif text-3xl sm:text-4xl font-semibold text-obsidian">Direct Jaipur Workshop Bulk Pricing</h2>
+            <h2 class="section-heading-serif text-3xl sm:text-4xl font-semibold text-obsidian cms-b2b-heading">Direct Jaipur Workshop Bulk Pricing</h2>
             <p class="text-sm text-slate-600 leading-relaxed">Mix 10 to 500+ units across categories for automatic 15%–35% wholesale pricing, custom stone colours, and insured global shipping.</p>
             <div class="grid grid-cols-3 gap-2.5 pt-2">
               <div class="silver-hover-card bg-silverMist p-3 text-center">
@@ -1025,7 +1025,7 @@
     const OWNER_NOTIFICATION_EMAIL = 'pardeeprathore0999@outlook.com';
     const FORMSUBMIT_AJAX_ENDPOINT = 'https://formsubmit.co/ajax/' + OWNER_NOTIFICATION_EMAIL;
 
-    const PRODUCTS = [
+    let PRODUCTS = [
       { id: 1, name: 'Hawa Mahal Royal Polki Choker', category: 'Bridal & Chokers', tag: '92.5 Silver / Gold Polish', baseInr: 4800, material: '92.5 Sterling Silver Base • 22K Antique Gold Polish & Uncut Polki', dimensions: '14.5 in + Adjustable Dori • Weight: 68g', karigarHours: '42 Hours Hand-Foiling in Johari Bazaar', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=85', img2: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85', img3: 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=900&q=85', vid1: 'https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4', vid2: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4', desc: 'Inspired by Jaipur’s Hawa Mahal jharokhas, pairing mirror-cut Polki stones with 22K antique gold polish and hand-strung pearl drops.', isNewArrival: true, isBestseller: true },
       { id: 2, name: 'Johari Polki Chandbali Earrings', category: 'Jhumkas & Chandbalis', tag: '92.5 Sterling Silver', baseInr: 3200, material: '92.5 Sterling Silver • Uncut Polki & Emerald Cabochons', dimensions: 'Length: 3.1 in • Weight: 19g per earring', karigarHours: '26 Hours Hand-Engraving & Pearl Weaving', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85', img2: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85', img3: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85', vid1: 'https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4', vid2: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4', desc: 'Crescent moon chandbalis hand-set with luminous uncut Polki stones, emerald cabochons, and cascading pearl ghungroo clusters.', isNewArrival: true, isBestseller: true },
       { id: 3, name: 'Amber Fort Navratna Signet Ring', category: '92.5 Silver Rings', tag: 'Adjustable Fit', baseInr: 2150, material: '92.5 Sterling Silver • 22K Gold Polish & Navratna Stones', dimensions: 'Face: 0.95 in • Adjustable Band (US 5–9)', karigarHours: '18 Hours Precision Bezel Setting', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85', img2: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85', img3: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85', vid1: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4', vid2: 'https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4', desc: 'Regal architectural cocktail ring centering a bezel-set Polki medallion encircled by auspicious Navratna gemstones.', isNewArrival: true, isBestseller: true },
@@ -1040,7 +1040,7 @@
       { id: 12, name: 'Jaigarh Twin Polki Cocktail Ring', category: '92.5 Silver Rings', tag: '92.5 Silver + Polki', baseInr: 1950, material: '92.5 Sterling Silver • Dual Uncut Polki Stones', dimensions: 'Span: 1.1 in • Comfort Adjustable Band', karigarHours: '19 Hours Twin-Bezel Forging', img: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85', img2: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=85', img3: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=900&q=85', vid1: 'https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4', vid2: 'https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-jeweler-working-on-a-ring-42597-large.mp4', desc: 'Toi-et-moi inspired dual-stone ring pairing pear-cut Polki with an emerald-cut Kundan medallion.', isNewArrival: false, isBestseller: false }
     ];
 
-    const HERO_SLIDES = [
+    let HERO_SLIDES = [
       { type: 'image', src: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1800&q=90', subtitle: 'JOHARI BAZAAR, JAIPUR', title: 'Royal 92.5 Silver & Polki Heritage' },
       { type: 'video', src: 'https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4', poster: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=90', subtitle: 'BRIDAL COUTURE 2026', title: 'Luminous Chokers & Pearl Haars' },
       { type: 'image', src: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1800&q=90', subtitle: 'HANDCRAFTED ARTISTRY', title: 'Feather-Light Polki Chandbalis' },
@@ -1800,36 +1800,20 @@
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(saved));
       } catch (err) {}
 
-      // Send direct instant email notification to pardeeprathore0999@outlook.com
-      let emailDelivered = false;
-      try {
-        const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `New Confirmed Order ${orderRef} - ${prod.name} (${qty} Pcs)`,
-            _template: 'table',
-            _captcha: 'false',
-            Order_Reference: orderRef,
-            Product_Name: prod.name,
-            Category: prod.category,
-            Quantity: `${qty} Piece(s)`,
-            Total_Amount: formatPrice(totalInr) + ` (INR ${totalInr})`,
-            Customer_Name: customerName,
-            Customer_Mobile_WhatsApp: customerPhone,
-            Customer_Email: customerEmail,
-            City_PIN: customerCity,
-            Delivery_Address: customerAddress,
-            Order_Time: timestamp
-          })
-        });
-        if (response.ok) emailDelivered = true;
-      } catch (err) {
-        // Fallback silently so Thank You pop-up always displays smoothly
-      }
+      // Email notification to owner (FormSubmit / Web3Forms, both free)
+      const emailDelivered = await window.notifyOwner(`New Confirmed Order ${orderRef} - ${prod.name} (${qty} Pcs)`, {
+        Order_Reference: orderRef,
+        Product_Name: prod.name,
+        Category: prod.category,
+        Quantity: `${qty} Piece(s)`,
+        Total_Amount: formatPrice(totalInr) + ` (INR ${totalInr})`,
+        Customer_Name: customerName,
+        Customer_Mobile_WhatsApp: customerPhone,
+        Customer_Email: customerEmail,
+        City_PIN: customerCity,
+        Delivery_Address: customerAddress,
+        Order_Time: timestamp
+      });
 
       // Reset submit button & form for next order
       if (submitBtn) {
@@ -1846,7 +1830,7 @@
 
       const statusBadge = document.getElementById('ty-email-status');
       if (statusBadge) {
-        statusBadge.textContent = emailDelivered ? '✓ Notification Sent' : '✓ Order Recorded';
+        statusBadge.textContent = emailDelivered ? '✓ Notification Sent' : '✓ Order Recorded (email retrying)';
       }
 
       document.getElementById('confirm-order-form-step')?.classList.add('hidden');
@@ -2090,6 +2074,14 @@
       if (!lineItems.length) return showToast('Your bag is empty');
       const name = document.getElementById('cust-name').value.trim();
       const orderId = 'ZHJ-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const _cf = {};
+      document.querySelectorAll('#checkout-customer-form input, #checkout-customer-form textarea, #checkout-customer-form select').forEach((el) => { if (el.id) _cf[el.id.replace('cust-', 'Customer_')] = el.value; });
+      window.notifyOwner(`New Cart Order ${orderId} - ${lineItems.length} item(s)`, {
+        Order_Reference: orderId,
+        Items: lineItems.map((it) => `${it.name} x ${it.qty}`).join(' | '),
+        Total_Amount: formatPrice(payableInr) + ` (INR ${Math.round(payableInr)})`,
+        ..._cf
+      });
 
       try {
         const saved = safeLoadJSON(ORDERS_STORAGE_KEY, []);
@@ -2156,10 +2148,132 @@
       document.getElementById(id)?.classList.add('hidden');
     };
 
+
+    // =========================================================================
+    // CMS LOADER (admin panel -> website) + DEEP LINKS + OWNER EMAIL NOTIFY
+    // =========================================================================
+    const CMS_STORAGE_KEY = 'zaveri_jaipur_cms_v2';
+    const PENDING_NOTIFY_KEY = 'zaveri_pending_notifications_v1';
+
+    function slugify(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+
+    function normalizeProduct(p) {
+      const img = p.img || '';
+      return Object.assign({}, p, {
+        id: Number(p.id),
+        slug: p.slug || slugify(p.name),
+        baseInr: Number(p.baseInr) || 0,
+        img, img2: p.img2 || img, img3: p.img3 || img,
+        desc: p.desc || '',
+        tag: p.tag || '',
+        material: p.material || '',
+        dimensions: p.dimensions || '',
+        karigarHours: p.karigarHours || ''
+      });
+    }
+
+    function setMetaTag(name, val) {
+      if (!val) return;
+      let m = document.querySelector('meta[name="' + name + '"]');
+      if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
+      m.setAttribute('content', val);
+    }
+
+    async function loadCMS() {
+      let remote = null, local = null;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch('cms-data.json?v=' + Date.now(), { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(timer);
+        if (r.ok) remote = await r.json();
+      } catch (e) {}
+      try { local = JSON.parse(localStorage.getItem(CMS_STORAGE_KEY) || 'null'); } catch (e) {}
+      let src = remote;
+      if (local && (!remote || (local.updatedAt == null ? 1 : local.updatedAt) > (remote.updatedAt || 0))) src = local;
+      if (!src) return;
+      if (Array.isArray(src.products) && src.products.length) PRODUCTS = src.products.map(normalizeProduct);
+      if (Array.isArray(src.slides) && src.slides.length) {
+        HERO_SLIDES = src.slides.map((x) => ({ type: x.type || 'image', src: x.src, poster: x.poster || x.src, subtitle: x.h2 || x.subtitle || '', title: x.h1 || x.title || '' }));
+      }
+      const c = src.content || {};
+      window.SITE_CMS = c;
+      if (c.brandTitle) document.querySelectorAll('.cms-brand-title').forEach((el) => { el.textContent = c.brandTitle; });
+      if (c.colHeading) document.querySelectorAll('.cms-col-heading').forEach((el) => { el.textContent = c.colHeading; });
+      if (c.b2bHeading) document.querySelectorAll('.cms-b2b-heading').forEach((el) => { el.textContent = c.b2bHeading; });
+      if (c.seoTitle) document.title = c.seoTitle;
+      setMetaTag('description', c.seoDesc);
+      setMetaTag('keywords', c.seoKeywords);
+    }
+
+    function handleDeepLink() {
+      const q = new URLSearchParams(location.search);
+      const mode = q.get('mode');
+      if (mode === 'B2B' || mode === 'C2C') window.setCommerceMode(mode);
+      const slug = q.get('product');
+      if (slug) {
+        const p = PRODUCTS.find((x) => x.slug === slug);
+        if (p) { window.openProductPage(p.id); return; }
+      }
+      if (location.hash.length > 1) {
+        const id = decodeURIComponent(location.hash.slice(1));
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 350);
+      }
+    }
+
+    async function sendViaFormSubmit(subject, fields) {
+      const r = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields))
+      });
+      const d = await r.json().catch(() => ({}));
+      return r.ok && (d.success === true || d.success === 'true');
+    }
+
+    async function sendViaWeb3Forms(key, subject, fields) {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.assign({ access_key: key, subject, from_name: 'Zaveri Heritage Website' }, fields))
+      });
+      const d = await r.json().catch(() => ({}));
+      return r.ok && d.success === true;
+    }
+
+    window.notifyOwner = async function(subject, fields, opts) {
+      const queue = !(opts && opts.queue === false);
+      const key = (window.SITE_CMS && window.SITE_CMS.web3formsKey) || '';
+      let ok = false;
+      if (key) { try { ok = await sendViaWeb3Forms(key, subject, fields); } catch (e) {} }
+      if (!ok) { try { ok = await sendViaFormSubmit(subject, fields); } catch (e) {} }
+      if (!ok && queue) {
+        try {
+          const q = safeLoadJSON(PENDING_NOTIFY_KEY, []);
+          q.push({ subject, fields, t: Date.now() });
+          localStorage.setItem(PENDING_NOTIFY_KEY, JSON.stringify(q.slice(-20)));
+        } catch (e) {}
+      }
+      return ok;
+    };
+
+    async function retryPendingNotifications() {
+      const q = safeLoadJSON(PENDING_NOTIFY_KEY, []);
+      if (!q.length) return;
+      const left = [];
+      for (const it of q) {
+        const ok = await window.notifyOwner(it.subject, it.fields, { queue: false });
+        if (!ok) left.push(it);
+      }
+      try { localStorage.setItem(PENDING_NOTIFY_KEY, JSON.stringify(left)); } catch (e) {}
+    }
+
     // =========================================================================
     // INITIALIZATION
     // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      PRODUCTS = PRODUCTS.map(normalizeProduct);
+      try { await loadCMS(); } catch (e) {}
       buildHeroSlider();
       window.renderHeroSlide();
       window.startHeroAutoplay();
@@ -2169,6 +2283,8 @@
       window.populateBulkCalculator();
       initFooterAnimations();
       if (window.lucide) window.lucide.createIcons();
+      handleDeepLink();
+      retryPendingNotifications();
     });
   </script>
 </body>

@@ -82,7 +82,7 @@
     <nav aria-label="Breadcrumb" class="text-[11px] uppercase tracking-[0.16em] text-slate-500 mb-8 flex flex-wrap gap-2">
       <a href="index.html" class="hover:text-slate-900">Home</a>
       <span>/</span>
-      <a href="index.html#catalog-grid-section" class="hover:text-slate-900">Jhumkas & Chandbalis</a>
+      <a href="index.html#full-catalog-section" class="hover:text-slate-900">Jhumkas & Chandbalis</a>
       <span>/</span>
       <span class="text-slate-900 font-semibold">Jantar Mantar Celestial Jhumkas</span>
     </nav>
@@ -213,8 +213,8 @@
   </footer>
 
   <script>
-    const BASE_INR = 2650;
-    const GALLERY = [{"type": "image", "label": "PHOTO 01", "src": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"}, {"type": "image", "label": "PHOTO 02", "src": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"}, {"type": "image", "label": "PHOTO 03", "src": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85"}, {"type": "video", "label": "VIDEO 01", "src": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "poster": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"}, {"type": "video", "label": "VIDEO 02", "src": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "poster": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"}];
+    let BASE_INR = 2650;
+    let GALLERY = [{"type": "image", "label": "PHOTO 01", "src": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"}, {"type": "image", "label": "PHOTO 02", "src": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"}, {"type": "image", "label": "PHOTO 03", "src": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=900&q=85"}, {"type": "video", "label": "VIDEO 01", "src": "https://assets.mixkit.co/videos/preview/mixkit-golden-necklace-on-a-woman-neck-39879-large.mp4", "poster": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85"}, {"type": "video", "label": "VIDEO 02", "src": "https://assets.mixkit.co/videos/preview/mixkit-close-up-of-a-gold-ring-with-diamonds-42601-large.mp4", "poster": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=85"}];
     const FX = {
       IN: { sym: '₹', r: 1, m: 1.0 },
       US: { sym: '$', r: 0.012, m: 1.35 },
@@ -243,5 +243,26 @@
       }
     }
   </script>
+<script>
+(function () {
+  var slug = location.pathname.split('/').pop().replace('.html', '');
+  function apply(p) {
+    if (!p) return;
+    if (p.baseInr) { BASE_INR = Number(p.baseInr); var sel = document.getElementById('pdp-currency'); updateCurrency(sel ? sel.value : 'IN'); }
+    var g = [[p.img, 'image'], [p.img2 || p.img, 'image'], [p.img3 || p.img, 'image'], [p.vid1, 'video'], [p.vid2, 'video']];
+    GALLERY = g.map(function (x, i) { return { type: x[1], label: (i < 3 ? 'PHOTO 0' + (i + 1) : 'VIDEO 0' + (i - 2)), src: x[0], poster: p.img }; });
+    var thumbs = document.querySelectorAll('button[onclick^="selectStageMedia"] img');
+    thumbs.forEach(function (im, i) { if (GALLERY[i]) im.src = (GALLERY[i].type === 'video' ? p.img : GALLERY[i].src); });
+    selectStageMedia(0);
+    var h = document.querySelector('h1'); if (h && p.name) { h.textContent = p.name; document.title = p.seoTitle || (p.name + ' | Zaveri Heritage Jaipur'); }
+  }
+  fetch('cms-data.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var src = d, local = null;
+    try { local = JSON.parse(localStorage.getItem('zaveri_jaipur_cms_v2') || 'null'); } catch (e) {}
+    if (local && (!d || (local.updatedAt == null ? 1 : local.updatedAt) > (d.updatedAt || 0))) src = local;
+    if (src && src.products) apply(src.products.find(function (x) { return x.slug === slug; }));
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
